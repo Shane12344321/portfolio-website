@@ -60,10 +60,10 @@ const VS_UV = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatr
    drop is a tiny lens showing a sharp, upside-down copy of the city. */
 function rainMaterial(aspect) {
   return new THREE.ShaderMaterial({
-    uniforms: { time: U.time, asp: { value: aspect } },
+    uniforms: { time: U.time, asp: { value: aspect }, wet: { value: 1 }, night: { value: 0 }, dawn: { value: 0 } },
     vertexShader: VS_UV,
     fragmentShader: `
-uniform float time; uniform float asp; varying vec2 vUv;
+uniform float time; uniform float asp; uniform float wet, night, dawn; varying vec2 vUv;
 ${GLSL_NOISE}
 vec3 h3(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); q+=dot(q,q.yxz+33.33); return fract((q.xxy+q.yzz)*q.zyx); }
 float skyH(float x, float dens, float base, float amp, float seed, float soft){
@@ -97,16 +97,25 @@ vec3 traffic(vec2 p, float blur){
 vec3 city(vec2 p, float blur){
   float bw=mix(.003,.035,blur), soft=mix(.04,.5,blur);
   vec3 col=mix(vec3(.42,.2,.13),vec3(.02,.03,.075),smoothstep(.12,.55,p.y));
-  col+=vec3(.16,.07,.04)*fbm(vec2(p.x*2.2+time*.006,p.y*4.))*smoothstep(.7,.2,p.y);
+  /* the weather: night drains the dusk glow; sunrise brings a gold horizon under a blue sky */
+  col=mix(col,mix(vec3(.05,.045,.08),vec3(.007,.009,.026),smoothstep(.1,.5,p.y)),night);
+  vec3 dsk=mix(vec3(.95,.4,.14),vec3(.92,.56,.4),smoothstep(.02,.16,p.y));
+  dsk=mix(dsk,vec3(.66,.6,.7),smoothstep(.16,.36,p.y)); dsk=mix(dsk,vec3(.3,.46,.8),smoothstep(.36,.62,p.y));
+  dsk+=vec3(1.,.55,.22)*smoothstep(.24,0.,length((p-vec2(.74*asp,.08))*vec2(1.,1.7)))*.85;
+  col=mix(col,dsk,dawn);
+  col+=vec3(.16,.07,.04)*fbm(vec2(p.x*2.2+time*.006,p.y*4.))*smoothstep(.7,.2,p.y)*(1.-night)*(1.-dawn*.5);
+  vec2 sg=floor(p*vec2(150.,150.)); float star=step(.9965,hq_h2(sg))*smoothstep(.42,.85,p.y)*(.6+.4*sin(time*2.+hq_h2(sg+7.)*40.));
+  col+=vec3(.85,.88,1.)*star*night*(1.-wet)*.8;
+  float lamps=1.-.92*dawn;
   float fh=skyH(p.x,9.,.2,.2,3.,soft);
-  col=mix(col,vec3(.07,.055,.09),smoothstep(fh+bw,fh-bw,p.y)*.92);
+  col=mix(col,mix(vec3(.07,.055,.09),vec3(.5,.3,.22),dawn),smoothstep(fh+bw,fh-bw,p.y)*.92);
   float nh=skyH(p.x,4.5,.09,.15,7.,soft);
-  col=mix(col,vec3(.014,.016,.024),smoothstep(nh+bw,nh-bw,p.y));
-  col+=bokeh(p,blur,.028,1.,9.,.2,.2,3.)*.4;
-  col+=bokeh(p,blur,.045,2.,4.5,.09,.15,7.);
-  col+=vec3(1.,.5,.22)*smoothstep(.07,0.,p.y)*.28;
-  for(int k=0;k<3;k++){ float fk=float(k); vec2 c=vec2((.12+.34*fk)*asp,.055+.012*fk); col+=vec3(1.,.7,.35)*smoothstep(mix(.008,.04,blur),0.,length(p-c))*mix(2.,.6,blur); }
-  col+=traffic(p,blur);
+  col=mix(col,mix(vec3(.014,.016,.024),vec3(.13,.085,.07),dawn),smoothstep(nh+bw,nh-bw,p.y));
+  col+=bokeh(p,blur,.028,1.,9.,.2,.2,3.)*.4*lamps;
+  col+=bokeh(p,blur,.045,2.,4.5,.09,.15,7.)*lamps;
+  col+=vec3(1.,.5,.22)*smoothstep(.07,0.,p.y)*.28*lamps;
+  for(int k=0;k<3;k++){ float fk=float(k); vec2 c=vec2((.12+.34*fk)*asp,.055+.012*fk); col+=vec3(1.,.7,.35)*smoothstep(mix(.008,.04,blur),0.,length(p-c))*mix(2.,.6,blur)*lamps; }
+  col+=traffic(p,blur)*lamps;
   vec2 av=vec2(.61*asp,skyH(.61*asp,9.,.2,.2,3.,0.)+.012);
   col+=vec3(1.,.08,.04)*smoothstep(mix(.004,.022,blur),0.,length(p-av))*step(.55,fract(time*.45))*2.;
   return col;
@@ -135,10 +144,14 @@ Drop slide(vec2 st, float t, float cols, float seed, out float trail, out Drop t
 void main(){
   vec2 uv=vUv, st=vec2(uv.x*asp,uv.y);
   float t1, t2; Drop d1, d2;
-  Drop D=beads(st,48.,1.); D=pick(D,beads(st+3.7,30.,2.));
-  D=pick(D,slide(st,time,16.,1.,t1,d1)); D=pick(D,d1);
-  D=pick(D,slide(st,time*1.07,23.,2.,t2,d2)); D=pick(D,d2);
-  float trail=max(t1,t2);
+  Drop D; D.m=0.; t1=0.; t2=0.;
+  if(wet>.01){
+    D=beads(st,48.,1.); D=pick(D,beads(st+3.7,30.,2.));
+    D=pick(D,slide(st,time,16.,1.,t1,d1)); D=pick(D,d1);
+    D=pick(D,slide(st,time*1.07,23.,2.,t2,d2)); D=pick(D,d2);
+    D.m*=wet;
+  }
+  float trail=max(t1,t2)*wet;
   vec3 col=city(st,1.);
   if(D.m>.002){
     /* each drop is a tiny fisheye: it holds the whole street, upside down, lights at the top */
@@ -151,7 +164,7 @@ void main(){
     lens+=vec3(.55,.66,1.)*smoothstep(.22,0.,length(D.n-vec2(-.42,-.46)))*.1;
     col=mix(col,lens,D.m);
   }
-  float fog=(1.-D.m)*(1.-trail*.85)*(.42+.3*smoothstep(.45,0.,uv.y));
+  float fog=(1.-D.m)*(1.-trail*.85)*(.42+.3*smoothstep(.45,0.,uv.y))*(.3+.7*wet)*(1.-.5*dawn*(1.-wet));
   col=mix(col,col*.72+vec3(.022,.024,.032),fog);
   float edge=smoothstep(0.,.04,uv.x)*smoothstep(1.,.96,uv.x)*smoothstep(0.,.03,uv.y)*smoothstep(1.,.97,uv.y);
   col*=mix(.6,1.,edge);

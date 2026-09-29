@@ -140,7 +140,7 @@ const music = (() => {
     const now = ctx.currentTime;
     if (next < now) next = now + 0.05;
     while (next < now + 1.2) { scheduleBar(next, bar++); next += 4 * beat; }
-    rainG.gain.setTargetAtTime(HQ.on ? 0.1 : 0, now, 0.8);
+    rainG.gain.setTargetAtTime(HQ.on && HQ.rainy ? 0.1 : 0, now, 0.8);
   }
   return {
     get on() { return on; },

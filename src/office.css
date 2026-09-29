@@ -1,12 +1,12 @@
 /* ───────── The studio: evening, lamp on ───────── */
 body{background:#18201b}
-body::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(120% 95% at 50% 42%,transparent 52%,rgba(6,8,7,.55));transition:opacity 1s}
+body::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(12,7,3,.6));transition:opacity 1s}
 body.zoomed::after{opacity:0}
 
-.wall{position:absolute;left:-2500px;top:-2500px;width:6600px;height:3492px;background-color:#24302a;background-image:
-  radial-gradient(1100px 820px at 4120px 3160px,rgba(255,186,104,.26),rgba(255,186,104,0) 70%),
-  radial-gradient(900px 900px at 2330px 2900px,rgba(140,165,215,.09),rgba(140,165,215,0) 70%),
-  linear-gradient(#1c251f 0,#1c251f 2200px,#33453a 3492px)}
+.wall{position:absolute;left:-2500px;top:-2500px;width:6600px;height:3492px;background-color:#211b15;background-image:
+  radial-gradient(1200px 900px at 4120px 3160px,rgba(255,176,96,.32),rgba(255,176,96,0) 70%),
+  radial-gradient(900px 900px at 2330px 2900px,rgba(150,160,215,.07),rgba(150,160,215,0) 70%),
+  linear-gradient(#17130f 0,#17130f 2200px,#2e241b 3492px)}
 .wall::after{content:"";position:absolute;inset:0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* Steel-framed window onto a Brooklyn dusk */
@@ -53,3 +53,17 @@ body.zoomed::after{opacity:0}
 @media (prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.6}}
 html.mobile .wall,html.mobile .window,html.mobile .sill,html.mobile .poster,html.mobile .floor,html.mobile .plant,html.mobile .lamp,html.mobile .mug,html.mobile .pad-wrap,html.mobile body::after{display:none}
 @media (max-height:760px){.placard{padding:12px 14px 10px}.placard p{display:none}.placard h1{font-size:26px;margin-top:6px}.placard .role{margin-bottom:0}}
+
+/* The same desk, lamplit: the Mac catches warm light from the right */
+.mac-face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(100deg,#c9ab8f,#efd2b4 55%,#f6c79e)}
+/* Desk objects: the poster opens About Me, the mug Now; the lamp switches, the window changes the sky */
+body.lamp-off .lamp>path:first-of-type{opacity:0}
+body.lamp-off .lamp g ellipse{fill:#2c2824}
+body.lamp-off .bezel{border-color:#51493c #5a5144 #6a604f #5a5144}
+body.lamp-off .wall,body.lamp-off .desk,body.lamp-off .floor,body.lamp-off .poster,body.lamp-off .plant,body.lamp-off .mug,body.lamp-off .kbd-wrap,body.lamp-off .pad-wrap,body.lamp-off .mouse-wrap,body.lamp-off .mac-face,body.lamp-off .mac-lid,body.lamp-off .mac-foot,body.lamp-off .lamp{filter:brightness(.42)}
+body.sky-night .sky{background:linear-gradient(#05070f 0%,#0b1124 45%,#18203c 80%,#232640 100%)}
+body.sky-night #city g:last-child{opacity:1}
+body.sky-dawn .sky{background:linear-gradient(#5d80b9 0%,#a3b5d6 36%,#f0c6a2 68%,#f6a466 86%,#f28c4c 100%)}
+body.sky-dawn .moon,body.sky-dawn .stars{opacity:0}
+body.sky-dawn #city g:last-child{opacity:.12}
+body.sky-dawn #city g:first-child{fill:#8a6f7a}

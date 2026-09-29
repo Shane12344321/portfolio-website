@@ -5,7 +5,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap">
+<meta name="description" content="Shane Sarosh is a computer science undergraduate at VIT working on AI interpretability, developer tools and applied AI. His portfolio runs on a 1984 Macintosh.">
+<link rel="canonical" href="https://shanesarosh.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shanesarosh.xyz/">
+<meta property="og:title" content="Shane Sarosh's Macintosh">
+<meta property="og:description" content="A portfolio you browse on a 1984 Macintosh: AI interpretability research, tools and projects by Shane Sarosh.">
+<meta property="og:image" content="https://shanesarosh.xyz/social.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 1984 Macintosh on a walnut desk under a lamp at dusk, beside a museum-style label reading Shane Sarosh">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shane Sarosh","url":"https://shanesarosh.xyz/","jobTitle":"CS Student, AI and Software Engineering","affiliation":{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology"},"sameAs":["https://github.com/Shane12344321","https://www.linkedin.com/in/shanesarosh"]}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>/* Desktops will want three.js for the room: start fetching it now (phones never load it) */
+if (innerWidth >= 720) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.crossOrigin = 'anonymous'; l.href = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'; document.head.append(l); }</script>
 <style>
 /* ───────── Room & hardware ───────── */
 :root{
@@ -86,6 +99,11 @@ body.zoomed .hit{display:none}
 .placard .cta{margin-top:12px;padding-top:10px;border-top:1px solid var(--plac-rule);font:500 11px/1.4 var(--mono);display:flex;gap:9px;align-items:center}
 .placard .cta::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 3px rgba(196,67,47,.18);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(196,67,47,0)}}
+.placard .links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font:500 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.placard .links a{color:var(--plac-ink);text-decoration:none;border-bottom:1px solid var(--plac-rule)}
+.placard .links a:hover,.placard .links a:focus-visible{border-color:var(--plac-ink);outline:0}
+.skip{position:fixed;left:14px;top:14px;z-index:60;padding:9px 14px;border-radius:999px;background:var(--plac);color:var(--plac-ink);font:500 12px/1 var(--mono);text-decoration:none;transform:translateY(-300%)}
+.skip:focus{transform:none;outline:2px solid var(--signal);outline-offset:2px}
 body.zoomed .placard{opacity:0;transform:translateY(10px);pointer-events:none}
 .hud{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:10;display:flex;gap:8px}
 .hud button{font:500 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--hud-ink);background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:999px;padding:8px 13px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -108,13 +126,13 @@ body.lit .hud{animation:fade .8s ease 1s backwards}
 @media (prefers-reduced-motion:reduce){.placard .cta::before{animation:none}body.lit .placard,body.lit .hud{animation-name:fade}}
 /* ───────── The studio: evening, lamp on ───────── */
 body{background:#18201b}
-body::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(120% 95% at 50% 42%,transparent 52%,rgba(6,8,7,.55));transition:opacity 1s}
+body::after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(12,7,3,.6));transition:opacity 1s}
 body.zoomed::after{opacity:0}
 
-.wall{position:absolute;left:-2500px;top:-2500px;width:6600px;height:3492px;background-color:#24302a;background-image:
-  radial-gradient(1100px 820px at 4120px 3160px,rgba(255,186,104,.26),rgba(255,186,104,0) 70%),
-  radial-gradient(900px 900px at 2330px 2900px,rgba(140,165,215,.09),rgba(140,165,215,0) 70%),
-  linear-gradient(#1c251f 0,#1c251f 2200px,#33453a 3492px)}
+.wall{position:absolute;left:-2500px;top:-2500px;width:6600px;height:3492px;background-color:#211b15;background-image:
+  radial-gradient(1200px 900px at 4120px 3160px,rgba(255,176,96,.32),rgba(255,176,96,0) 70%),
+  radial-gradient(900px 900px at 2330px 2900px,rgba(150,160,215,.07),rgba(150,160,215,0) 70%),
+  linear-gradient(#17130f 0,#17130f 2200px,#2e241b 3492px)}
 .wall::after{content:"";position:absolute;inset:0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* Steel-framed window onto a Brooklyn dusk */
@@ -161,6 +179,20 @@ body.zoomed::after{opacity:0}
 @media (prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.6}}
 html.mobile .wall,html.mobile .window,html.mobile .sill,html.mobile .poster,html.mobile .floor,html.mobile .plant,html.mobile .lamp,html.mobile .mug,html.mobile .pad-wrap,html.mobile body::after{display:none}
 @media (max-height:760px){.placard{padding:12px 14px 10px}.placard p{display:none}.placard h1{font-size:26px;margin-top:6px}.placard .role{margin-bottom:0}}
+
+/* The same desk, lamplit: the Mac catches warm light from the right */
+.mac-face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(100deg,#c9ab8f,#efd2b4 55%,#f6c79e)}
+/* Desk objects: the poster opens About Me, the mug Now; the lamp switches, the window changes the sky */
+body.lamp-off .lamp>path:first-of-type{opacity:0}
+body.lamp-off .lamp g ellipse{fill:#2c2824}
+body.lamp-off .bezel{border-color:#51493c #5a5144 #6a604f #5a5144}
+body.lamp-off .wall,body.lamp-off .desk,body.lamp-off .floor,body.lamp-off .poster,body.lamp-off .plant,body.lamp-off .mug,body.lamp-off .kbd-wrap,body.lamp-off .pad-wrap,body.lamp-off .mouse-wrap,body.lamp-off .mac-face,body.lamp-off .mac-lid,body.lamp-off .mac-foot,body.lamp-off .lamp{filter:brightness(.42)}
+body.sky-night .sky{background:linear-gradient(#05070f 0%,#0b1124 45%,#18203c 80%,#232640 100%)}
+body.sky-night #city g:last-child{opacity:1}
+body.sky-dawn .sky{background:linear-gradient(#5d80b9 0%,#a3b5d6 36%,#f0c6a2 68%,#f6a466 86%,#f28c4c 100%)}
+body.sky-dawn .moon,body.sky-dawn .stars{opacity:0}
+body.sky-dawn #city g:last-child{opacity:.12}
+body.sky-dawn #city g:first-child{fill:#8a6f7a}
 /* ───────── The 1-bit screen ───────── */
 #screen{position:absolute;left:10px;top:10px;width:640px;height:428px;border-radius:16px/18px;overflow:hidden;z-index:1;color:#000;font:400 13px/1.35 var(--ui);isolation:isolate;-webkit-font-smoothing:none;touch-action:manipulation;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 #screen *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"clig" 0}
@@ -180,6 +212,8 @@ html.mobile .wall,html.mobile .window,html.mobile .sill,html.mobile .poster,html
 .ph-role{font:italic 400 17px/1.3 var(--serif);color:rgba(239,233,220,.62);text-wrap:balance}
 .ph-cta{display:flex;gap:10px;align-items:center;margin-top:26px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(239,233,220,.78)}
 .ph-cta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 3px rgba(196,67,47,.18);animation:pulse 1.8s ease-in-out infinite}
+.ph-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:22px;font:500 10.5px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ph-links a{color:rgba(239,233,220,.8);text-decoration:none;border-bottom:1px solid rgba(239,233,220,.25)}
 @media (prefers-reduced-motion:reduce){.ph-cta::before{animation:none}}
 /* The tube: multiplied over the picture, a faintly blue-white phosphor that falls off toward the corners, plus scanlines */
 .fx{--tube:radial-gradient(ellipse 82% 78% at 50% 47%,#f5f8fd 56%,#dde1ea 92%,#cfd3de);position:absolute;inset:0;z-index:100;pointer-events:none;border-radius:inherit;mix-blend-mode:multiply;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.075) 0 1px,transparent 1px 3px),var(--tube);box-shadow:inset 0 0 38px rgba(0,0,0,.3),inset 0 0 5px rgba(0,0,0,.5)}
@@ -255,7 +289,7 @@ body.noscan .fx{background:var(--tube)}
 .stat span{font-size:11px}
 .art{display:block;width:100%;height:auto;margin:0 0 10px;border:1px solid #000;image-rendering:pixelated}
 .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.portrait{flex:0 0 72px;width:72px;height:72px;border:1px solid #000;image-rendering:pixelated}
+.portrait{flex:0 0 80px;width:80px;height:96px;border:1px solid #000;image-rendering:pixelated}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:10px 0}
 .kv dt{font-weight:600}
 .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
@@ -292,6 +326,14 @@ a.lnk:hover,a.lnk:focus-visible{background:#000;color:#fff;text-decoration:none;
 .doc .row2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .doc .dim{font-size:11px;border:1px solid #000;padding:4px 8px;margin-bottom:12px}
 .heat{display:block;max-width:100%;margin:8px 0 4px;image-rendering:pixelated}
+/* Finder icon views */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px 2px;padding:6px 0 2px}
+.ficon{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;background:none;border:0;border-radius:0;font:500 12px/1.2 var(--ui);color:#000;text-align:center}
+.ficon img{width:32px;height:32px;image-rendering:pixelated}
+.ficon span{padding:1px 3px}
+.ficon.sel img{filter:invert(1)}
+.ficon.sel span{background:#000;color:#fff}
+.ficon:focus-visible span{outline:1px dotted #000;outline-offset:1px}
 
 /* Desk accessories */
 .np{display:block;width:100%;height:100%;box-sizing:border-box;margin:0;padding:1px 8px;border:0;border-radius:0;resize:none;outline:none;background:repeating-linear-gradient(#fff 0 17px,#000 17px 18px);background-attachment:local;color:#000;font:500 13px/18px var(--ui)}
@@ -337,6 +379,99 @@ html.mobile .menubar{padding:0 2px}
 html.mobile .mtitle{padding:0 6px}
 html.mobile .hud{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 html.mobile body.zoomed .hud{display:none}
+/* ───────── Demos and desk accessories ───────── */
+#screen canvas{image-rendering:pixelated}
+
+/* Chessboards: dithered dark squares, 1-bit pieces */
+.board{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid #000;box-shadow:1px 1px 0 #000}
+.board .sq{display:flex;align-items:center;justify-content:center;aspect-ratio:1;margin:0;padding:0;border:0;border-radius:0;background:#fff}
+.board .sq.dk{background:var(--checker) 0 0/2px 2px}
+.board img{image-rendering:pixelated}
+.board.mini{width:128px}.board.mini img{width:13px;height:13px}
+.board.big{width:256px;margin:0 auto}.board.big img{width:26px;height:26px}
+.board.big .sq{position:relative}
+.board.big .sq.sel,.board.big .sq.last{box-shadow:inset 0 0 0 2px #000}
+.board.big .sq.sel{box-shadow:inset 0 0 0 2px #000,inset 0 0 0 4px #fff}
+.board.big .sq.tgt::after{content:"";position:absolute;width:8px;height:8px;background:#000;box-shadow:0 0 0 2px #fff}
+.board.big .sq.tgt:has(img)::after{inset:2px;width:auto;height:auto;background:none;box-shadow:inset 0 0 0 2px #000}
+.board.big .sq:focus-visible{outline:2px dotted #000;outline-offset:-4px}
+.chess{padding:2px 0 0}
+.ch-status{min-height:18px;margin:8px 0 0;text-align:center;font-size:12px}
+.chess+.ch-status+.actions{justify-content:center;margin-top:8px}
+
+/* Probe Explorer */
+.pe{display:grid;grid-template-columns:136px 1fr;gap:12px;margin:10px 0 4px}
+.pe-list{display:flex;flex-direction:column;border:1px solid #000;align-self:start}
+.pe-list button{padding:2px 6px;border:0;border-radius:0;background:#fff;color:#000;font:500 12px/16px var(--ui);text-align:left}
+.pe-list button.on{background:#000;color:#fff}
+.pe-list button:focus-visible{outline:1px dotted #000;outline-offset:-2px}
+.pe-chart,.pe-heat{display:block;max-width:100%;border:1px solid #000}
+.pe-read{margin:6px 0 0;font-size:12px}
+.pe-hover{min-height:15px}
+.pe-ex{display:flex;gap:14px;align-items:flex-start}
+.pe-ex p{margin:0 0 6px}
+
+/* Path Race */
+.race{display:grid;grid-template-columns:190px 1fr;gap:14px;margin:8px 0}
+.race-g{border:1px solid #000;max-width:100%}
+.race .kv{margin:0 0 6px}
+.race-pick{margin:0;font-size:12px}
+.b .na{font-size:11px;grid-column:span 2}
+
+/* Test Case Builder */
+.tc-req .dim{margin:8px 0 0}
+.tc-log{margin:10px 0 6px;font:18px/1 "VT323",ui-monospace,monospace}
+.tc-log div{padding:1px 0}
+.tc-out td{font-size:12px}
+
+/* Chalkboard */
+.ch{display:grid;grid-template-columns:1fr 128px;gap:10px;margin:8px 0 4px}
+.ch-board{width:100%;height:auto;border:1px solid #000;background:#fff}
+.ch-log{margin:0;padding:0;list-style:none;font-size:11px;max-height:250px;overflow:hidden}
+.content .ch-log li{padding:0 0 5px;margin:0}
+.content .ch-log li::before{display:none}
+.ch-log code{font:15px/1 "VT323",ui-monospace,monospace}
+.ch-say{min-height:18px;margin:4px 0 0;font:italic 400 17px/1.2 var(--serif)}
+
+/* Terminal */
+.tty{background:#000;color:#fff;overflow:auto!important;padding:6px 8px!important;font:18px/1.05 "VT323",ui-monospace,monospace}
+.tty-out div{white-space:pre-wrap;word-break:break-word}
+.tty-line{display:flex;gap:8px;align-items:baseline}
+.tty-ps{flex:none}
+.tty input{flex:1;min-width:0;padding:0;border:0;border-radius:0;outline:0;background:none;color:#fff;font:inherit;caret-color:#fff}
+#screen .tty input{cursor:text}
+
+/* Paint */
+.paint{display:grid;grid-template-columns:78px 1fr;height:100%}
+.p-tools{display:flex;flex-direction:column;gap:4px;padding:6px;border-right:1px solid #000;overflow:auto}
+.p-tools .mbtn{min-width:0;padding:2px 4px;font-size:12px}
+.p-sep{height:1px;margin:3px 0;background:var(--checker) 0 0/2px 2px}
+.p-can{display:block;width:100%;height:100%;background:#fff;object-fit:contain}
+#screen .p-can{cursor:crosshair}
+
+/* Mail */
+.mail{display:flex;flex-direction:column;gap:6px;height:100%}
+.m-row{display:flex;gap:8px;align-items:center;font-size:12px;border-bottom:1px solid #000;padding:0 0 4px}
+.m-row span{flex:0 0 58px;font-weight:600}
+.m-row input{flex:1;min-width:0;padding:1px 4px;border:1px solid #000;border-radius:0;background:#fff;color:#000;font:500 13px/18px var(--ui);outline:0}
+.mail .np{flex:1;min-height:90px;border:1px solid #000}
+.mail .actions{margin-top:4px}
+
+/* Notes: MacWrite */
+.macwrite{padding-top:0!important}
+.ruler{position:sticky;top:0;z-index:1;height:16px;margin:0 -14px 10px;border-bottom:1px solid #000;background:#fff repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 8px) 0 100%/100% 5px no-repeat}
+.mw-body h2{margin:6px 0 10px;font:700 20px/1.15 var(--ui)}
+.mw-body h3{margin:16px 0 6px;letter-spacing:.06em}
+.mw-body p{line-height:1.5}
+.mw-body table{margin:8px 0 12px}
+.mw-body blockquote{margin:8px 0;padding:4px 10px;border-left:3px solid #000}
+.mw-body code{font:16px/1 "VT323",ui-monospace,monospace}
+.content .mw-body ol{margin:0 0 8px;padding-left:22px;list-style:decimal}
+.content .mw-body ol li{padding-left:2px}
+.content .mw-body ol li::before{display:none}
+
+/* Screen saver */
+.saver{position:absolute;inset:0;z-index:60;width:100%;height:100%;background:#000}
 /* ───────── High graphics layer ───────── */
 #hq{position:fixed;inset:0;z-index:1;display:block;width:100%;height:100%;opacity:0;pointer-events:none;outline:none;transition:opacity .9s ease}
 body.hq #hq{opacity:1;pointer-events:auto}
@@ -353,8 +488,12 @@ body.hq::after{opacity:0}
 .hud button:disabled{opacity:.55;cursor:default}
 html.mobile #hq,html.mobile #hq-screen{display:none}
 html.mobile #btn-gfx{display:none}
+#hq-tip{position:fixed;left:0;top:0;z-index:12;padding:7px 11px;border:1px solid var(--hud-line);border-radius:999px;background:var(--hud-bg);color:var(--hud-ink);font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#hq-tip.on{opacity:1}
+body.zoomed #hq-tip,body:not(.hq) #hq-tip{display:none}
 </style>
 </head><body>
+<a class="skip" href="/text/">Skip to the text version of this portfolio</a>
 <div id="room">
   <div id="stage">
     <div class="wall"></div>
@@ -400,6 +539,7 @@ html.mobile #btn-gfx{display:none}
             <div class="ph-name" id="ph-name">Shane Sarosh</div>
             <div class="ph-role" id="ph-role"></div>
             <div class="ph-cta">Tap to switch on</div>
+            <nav class="ph-links" id="ph-links" aria-label="Quick links"></nav>
           </div></div>
           <div class="inner" id="inner">
             <nav class="menubar" id="menubar" aria-label="Menu bar"></nav>
@@ -465,6 +605,7 @@ html.mobile #btn-gfx{display:none}
   <div class="role" id="plac-role">CS Student · AI & Software Engineering</div>
   <p>Apple Macintosh 128K. Beige ABS case, 9-inch monochrome CRT, 400K floppy drive. Loaded with one engineer's portfolio, browsed entirely from the menu bar.</p>
   <div class="cta" id="plac-cta">Click the Macintosh to switch it on</div>
+  <nav class="links" id="plac-links" aria-label="Quick links"></nav>
 </aside>
 
 <div class="hud">
@@ -499,30 +640,61 @@ const C = {
       stats: [['136', 'linear probes'], ['5,488', 'positions'], ['17', 'layers']],
       highlights: ['Tested eight chess concepts across all 17 layers.', 'Recovered material balance with R² = 0.999 and center control with R² = 0.989 from layer activations.', 'Built a Chrome extension and WebSocket pipeline to visualize move preferences during post-game analysis.'],
       stack: ['Python', 'JAX', 'Scikit-learn', 'WebSockets', 'Chrome Extensions'],
-      link: { label: 'Explore my GitHub', href: 'https://github.com/Shane12344321' } },
-    { id: 'hybrid-job-hunter', name: 'Hybrid Job Hunter', year: 2026, kind: 'Job monitoring automation', role: 'Builder', status: 'Open source', art: 'terminal',
+      demo: 'probes',
+      case: {
+        problem: "DeepMind's 270M-parameter transformer plays grandmaster-level chess without search. What does each of its layers represent about the board, and at what depth does each concept appear?",
+        approach: ['Generated 5,488 positions: 4,988 from random self-play and 500 synthetic endgames.', 'Captured the hidden state at all 17 layers (embedding plus 16 blocks) and mean-pooled the 77 board tokens into one 1,024-dimensional vector per layer.', 'Trained 136 linear probes, one per concept per layer: logistic regression for yes/no concepts, ridge regression for numeric ones, on an 80/20 split with no leakage.'],
+        result: ['Most concepts peak in layers 1 to 3 and fade with depth: material balance reaches R² 0.999 at layer 1 but only 0.36 by layer 16.', 'King safety emerges later (best at layer 6) and persists longer than simple counting concepts.', 'Layer 8 activations cluster by material balance, though the model was never trained to count pieces.'],
+        limits: ['Linear probes only find information that is linearly accessible.', 'Positions come from random play, not grandmaster games.', 'A single 80/20 split, without cross-validation or confidence intervals.']
+      },
+      link: { label: 'View the research code', href: 'https://github.com/Shane12344321/searchless_chess/tree/main/src/interpretability' } },
+    { id: 'hybrid-job-hunter', name: 'Hybrid Job Hunter', year: 2026, kind: 'Job monitoring automation', role: 'Builder', status: 'Open source', art: 'hunter',
       summary: 'Monitors career pages through structured APIs and browser automation, with scheduled runs and per-source fault tracking.',
       stats: [['7', 'career platforms'], ['2', 'adapter modes']],
       highlights: ['Built adapters for seven ATS and career platforms, including JavaScript-rendered sites.', 'Added per-source health tracking, request budgets, and queued retries.', 'Runs on a schedule with GitHub Actions and no dedicated server.'],
       stack: ['Python', 'Playwright', 'GitHub Actions', 'Telegram API'],
+      case: {
+        problem: 'Internship postings are spread across dozens of applicant-tracking systems and JavaScript-heavy careers pages. Checking them by hand is slow and easy to miss.',
+        approach: ['Structured adapters read ATS APIs directly (Ashby, Lever, Greenhouse, Workday, SmartRecruiters and more); Playwright renders custom careers pages.', 'Sources are hunted concurrently, with a per-host politeness limit and a small request budget per run.', 'Every adapter fails loudly on bad data, so a dead source is told apart from one with no matches.'],
+        result: ['Runs on a schedule on GitHub Actions with no server, keeping its state in the repository.', 'New matches arrive as Telegram alerts, and a source that fails three runs in a row raises a warning.']
+      },
       link: { label: 'View repository', href: 'https://github.com/Shane12344321/hybrid-job-hunter' } },
     { id: 'noteforge', name: 'NoteForge', year: 2026, kind: 'AI-assisted banking QA', role: 'AI Intern, South Indian Bank', status: 'Internship project', art: 'pages',
       summary: 'Turns banking business requirements into structured, traceable test cases for QA workflows.',
       stats: [],
       highlights: ['Built the generation workflow with FastAPI, Pydantic, and LLM-based generation.', 'Validated test cases against digital banking flows covering identity verification, core banking, and real-time payments.'],
       stack: ['Python', 'FastAPI', 'Pydantic', 'LLMs'],
+      demo: 'testcases',
+      case: {
+        problem: 'In banking QA, turning business and software requirement documents into standardized, traceable test cases is slow, manual work.',
+        approach: ['A FastAPI and Pydantic backend reads the uploaded requirement documents (BRDs and SRSs).', 'An LLM service generates test scenarios and cases grounded in those documents.', 'People stay in the loop: generated cases are reviewed, appended as editable drafts and finished in the standard workbook.'],
+        result: ['Validated against digital banking flows: identity verification (eKYC), core banking, and real-time payments over UPI, IMPS, NEFT and RTGS.']
+      },
       link: { label: 'View repository', href: 'https://github.com/Shane12344321/NoteForge' } },
     { id: 'aspf', name: 'Adaptive Shortest-Path Framework', year: 2026, kind: 'Algorithm selection', role: 'Builder', status: 'Research project', art: 'ledger',
       summary: 'Selects among BFS, Dijkstra, and Dial algorithms at runtime using structural features of a graph.',
       stats: [['88%', 'held-out selection accuracy'], ['up to 73%', 'faster on sparse graphs']],
       highlights: ['Trained a Random Forest classifier to choose the fastest shortest-path algorithm.', 'Measured up to 73% faster execution than fixed Dijkstra on sparse graphs and 58% on uniform-weight graphs.'],
       stack: ['C++', 'Python', 'Scikit-learn', 'NetworkX'],
-      link: { label: 'Explore my GitHub', href: 'https://github.com/Shane12344321' } },
+      demo: 'race',
+      case: {
+        problem: "No single shortest-path algorithm is fastest everywhere: BFS wins on unweighted graphs, Dial's buckets on small integer weights, array Dijkstra on dense graphs and heap Dijkstra elsewhere.",
+        approach: ['A two-tier analyzer profiles the graph: an O(1) metadata check, then O(√E) edge sampling for weights and density.', 'A selector maps that profile to BFS, Dial, array Dijkstra or heap Dijkstra.', 'A benchmark harness times each solver with warm-up, reports medians with 95% bootstrap intervals, and checks that every solver agrees.'],
+        result: ['88% held-out selection accuracy.', 'Up to 73% faster than always running Dijkstra on sparse graphs, and 58% faster on uniform-weight graphs.']
+      },
+      link: { label: 'View repository', href: 'https://github.com/Shane12344321/aspf' } },
     { id: 'chalk', name: 'CHALK', year: 2026, kind: 'Conversational whiteboard prototype', role: 'Builder', status: 'Open source prototype', art: 'waves',
       summary: 'An experimental voice-driven whiteboard that turns a conversation into structured, validated drawing instructions.',
       stats: [],
       highlights: ['Separates the voice conversation from generation of board instructions.', 'Validates drawing instructions before rendering them on the board.'],
       stack: ['Realtime voice', 'Structured generation', 'Web'],
+      demo: 'chalkboard',
+      case: {
+        problem: 'A tutor that explains math and physics by talking while it draws, and stops the moment the student interrupts.',
+        approach: ['Voice runs over the OpenAI Realtime API; lessons are generated as a validated stream of drawing steps.', 'A deterministic SVG whiteboard renders each accepted step, and later steps never move ink already on the board.', 'Speech and ink are synchronized, and an interruption stops both.'],
+        result: ['On a fixed ten-topic rubric: 39 accepted steps with zero repairs, drops or retries.', 'First visible ink in under six seconds.'],
+        limits: ['A localhost hackathon prototype, with no authentication, persistence or deployment hardening.']
+      },
       link: { label: 'Explore CHALK', href: 'https://shanesarosh.xyz/chalk/' } }
   ],
   work: [
@@ -539,6 +711,19 @@ const C = {
     'Tools & Infra': { blurb: 'Tools used across my research and engineering work.', items: ['FastAPI', 'Pydantic', 'Playwright', 'GitHub Actions', 'Git', 'WebSockets', 'Chrome Extensions', 'Telegram API'] }
   },
   learning: ['Mechanistic interpretability', 'Interactive learning tools', 'Reliable AI-assisted software'],
+  /* Notes open as MacWrite documents; each is notes/<slug>.md, and also appears in the text version */
+  notes: [
+    { slug: 'chess-transformer-layers', title: 'What a chess transformer knows, layer by layer', date: 'Jun 2026',
+      summary: 'Probing the 270M-parameter Searchless Chess model for eight concepts across its 17 layers.' }
+  ],
+  /* A GoatCounter site code (the "code" in code.goatcounter.com) turns on privacy-friendly analytics */
+  analytics: '',
+  /* The mug on the desk opens this. Update it whenever it goes stale. */
+  now: { updated: 'September 2026', items: [
+    ['Studying', 'B.Tech in Computer Science and Engineering at VIT, graduating May 2028'],
+    ['Exploring', 'Mechanistic interpretability: what models represent, and where'],
+    ['Building', 'This Macintosh, one desk accessory at a time']
+  ] },
   contact: {
     email: 'shanesarosh@gmail.com',
     github: { label: 'github.com/Shane12344321', href: 'https://github.com/Shane12344321' },
@@ -564,7 +749,7 @@ const store = {
 };
 const prefs = Object.assign({ pattern: 'gray', sound: true, scan: true, gfx: 'high', music: true }, store.get('prefs', {}));
 /* Filled in by the high-graphics module once three.js loads */
-const HQ = { ready: false, on: false, failed: false, setActive() {}, layout() {}, lightsUp() {}, power() {}, key() {}, mouse() {} };
+const HQ = { ready: false, on: false, failed: false, rainy: true, setActive() {}, layout() {}, lightsUp() {}, power() {}, dim() {}, eject() {}, key() {}, mouse() {} };
 const savePrefs = () => store.set('prefs', prefs);
 
 /* ───────── 1-bit sprites ('#' black, '.' white, ' ' clear) ───────── */
@@ -589,7 +774,15 @@ const SPR = {
   trash: bmp(['     ######     ', '     #....#     ', '################', '#..............#', '################', ' #............# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #............# ', ' ############## ']),
   caution: bmp(['       ##       ', '      #..#      ', '      #..#      ', '     #....#     ', '     #.##.#     ', '    #..##..#    ', '    #..##..#    ', '   #...##...#   ', '   #...##...#   ', '  #....##....#  ', '  #..........#  ', ' #.....##.....# ', ' #.....##.....# ', '#..............#', '################']),
   note: bmp(['  ############  ', ' #............# ', '#......##......#', '#......##......#', '#..............#', '#.....###......#', '#......##......#', '#......##......#', '#......##......#', '#.....####.....#', ' #............# ', '  ####.#######  ', '     #.#        ', '    #.#         ', '    ##          ']),
-  arrow: bmp(['#          ', '##         ', '#.#        ', '#..#       ', '#...#      ', '#....#     ', '#.....#    ', '#......#   ', '#.......#  ', '#........# ', '#.....#####', '#..#..#    ', '#.# #..#   ', '##  #..#   ', '#    #..#  ', '     #..#  ', '      ##   '], 2)
+  arrow: bmp(['#          ', '##         ', '#.#        ', '#..#       ', '#...#      ', '#....#     ', '#.....#    ', '#......#   ', '#.......#  ', '#........# ', '#.....#####', '#..#..#    ', '#.# #..#   ', '##  #..#   ', '#    #..#  ', '     #..#  ', '      ##   '], 2),
+  folder: bmp(['                ', '                ', '  #####         ', ' #.....#        ', '################', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '################', '                ']),
+  doc: bmp(['   #########    ', '   #.......##   ', '   #.......#.#  ', '   #.......#..# ', '   #.......#####', '   #...........#', '   #.#######...#', '   #...........#', '   #.#########.#', '   #...........#', '   #.######....#', '   #...........#', '   #.########..#', '   #...........#', '   #...........#', '   #############']),
+  term: bmp(['################', '#..............#', '#.############.#', '#.############.#', '#.#.##########.#', '#.##.#########.#', '#.#.###....###.#', '#.############.#', '#.############.#', '#..............#', '################', '     #....#     ', '   ##########   ', '   #........#   ', '   ##########   ', '                ']),
+  knight: bmp(['      ##        ', '     #..#       ', '    #....##     ', '   #...#...#    ', '  #.........#   ', ' #..........#   ', ' #..#####...#   ', '  ##    #...#   ', '       #....#   ', '      #.....#   ', '     #......#   ', '     #......#   ', '    ##########  ', '    #........#  ', '    ##########  ', '                ']),
+  brush: bmp(['            ### ', '           #..# ', '          #..#  ', '         #..#   ', '        #..#    ', '       #..#     ', '      ####      ', '     #####      ', '    ######      ', '    #####       ', '   #####        ', '   ###          ', '  ##            ', '                ', '                ', '                ']),
+  mail: bmp(['                ', '                ', '################', '##............##', '#.#..........#.#', '#..#........#..#', '#...#......#...#', '#....#....#....#', '#.....####.....#', '#..............#', '#..............#', '#..............#', '################', '                ', '                ', '                ']),
+  clock: bmp(['     #####      ', '   ##.....##    ', '  #.........#   ', ' #......#....#  ', ' #......#....#  ', '#.......#.....# ', '#.......#.....# ', '#.......####..# ', '#.............# ', '#.............# ', ' #...........#  ', ' #...........#  ', '  #.........#   ', '   ##.....##    ', '     #####      ', '                ']),
+  app: bmp(['       #        ', '      #.#       ', '     #...#      ', '    #.....#     ', '   #...#...#    ', '  #...###...#   ', ' #...#####...#  ', '#...#######...# ', ' #...#####...#  ', '  #...###...#   ', '   #...#...#    ', '    #.....#     ', '     #...#      ', '      #.#       ', '       #        ', '                '])
 };
 const PATTERNS = {
   gray: ['#.#.#.#.', '.#.#.#.#'],
@@ -719,32 +912,46 @@ function lightsUp() {
 setTimeout(lightsUp, 2600);
 
 /* ───────── Power ───────── */
-let power = 'off', welcomed = false;
+let power = 'off', welcomed = store.get('welcomed', false);
 function crt(dir) {
   inner.classList.remove('crt-on', 'crt-off'); void inner.offsetWidth;
   if (!reduceMotion) inner.classList.add('crt-' + dir);
 }
-async function powerOn() {
+/* quick: a short boot for deep links and desk objects, without the welcome */
+async function powerOn({ quick = false } = {}) {
   if (power !== 'off') return;
   power = 'booting';
   audio.init(); audio.chime();
   setZoom(true);
-  const boot = $('#boot');
+  const boot = $('#boot'), fast = quick || reduceMotion;
   boot.hidden = false; boot.className = 'boot'; boot.innerHTML = '';
   screenEl.classList.add('on'); crt('on'); HQ.power(true);
-  await wait(reduceMotion ? 150 : 800);
+  await wait(fast ? 150 : 800);
   boot.className = 'boot gray';
   boot.innerHTML = `<img class="happy" src="${SPR.happy}" alt="Happy Mac">`;
   audio.floppy();
-  await wait(1600);
-  boot.innerHTML = '<div class="welcome">Welcome to Macintosh.</div>';
-  await wait(1300);
+  await wait(fast ? 550 : 1600);
+  if (!fast) { boot.innerHTML = '<div class="welcome">Welcome to Macintosh.</div>'; await wait(1300); }
   boot.hidden = true; power = 'on'; updatePlacard();
-  if (!welcomed) {
-    welcomed = true; await wait(350);
+  store.set('visited', true);
+  if (!welcomed && !quick) {
+    welcomed = true; store.set('welcomed', true); await wait(350);
     WM.alert({ icon: 'note', html: `<b>Welcome to ${esc(C.first)}'s Macintosh.</b><br>This portfolio is browsed entirely from the menu bar at the top of the screen. Start with <b>Projects</b>.`,
       buttons: [{ label: 'OK' }, { label: 'Show Me', def: true, act: () => WM.openMenuByTitle('Projects') }] });
   }
+}
+/* Returning visitors find the Mac already on */
+function wake() {
+  if (power !== 'off') return;
+  screenEl.classList.add('on'); HQ.power(true); power = 'on'; updatePlacard();
+}
+/* Open a window from outside the screen (a deep link, a desk object): boot and zoom in first */
+async function launch(id, opts) {
+  while (power === 'booting' || power === 'halting') await wait(120);
+  if (power === 'off') await powerOn({ quick: true });
+  if (!view.zoomed && !view.mobile) setZoom(true);
+  WM.dismissModal();
+  return WM.open(id, opts);
 }
 async function shutDown(restart) {
   if (power !== 'on') return;
@@ -755,7 +962,7 @@ async function shutDown(restart) {
   boot.innerHTML = restart ? '' : '<div class="welcome">You may now switch off<br>your Macintosh safely.</div>';
   await wait(restart ? 500 : 1700);
   crt('off'); await wait(reduceMotion ? 60 : 650);
-  screenEl.classList.remove('on'); HQ.power(false); boot.hidden = true; power = 'off'; updatePlacard();
+  screenEl.classList.remove('on'); HQ.power(false); HQ.eject(); boot.hidden = true; power = 'off'; updatePlacard();
   if (restart) { await wait(700); powerOn(); }
   else { await wait(250); setZoom(false); }
 }
@@ -950,7 +1157,7 @@ const music = (() => {
     const now = ctx.currentTime;
     if (next < now) next = now + 0.05;
     while (next < now + 1.2) { scheduleBar(next, bar++); next += 4 * beat; }
-    rainG.gain.setTargetAtTime(HQ.on ? 0.1 : 0, now, 0.8);
+    rainG.gain.setTargetAtTime(HQ.on && HQ.rainy ? 0.1 : 0, now, 0.8);
   }
   return {
     get on() { return on; },
@@ -999,7 +1206,7 @@ const WM = (() => {
   const menubar = $('#menubar'), menusRoot = $('#menus'), winRoot = $('#windows'), desktop = $('#desktop'), modalRoot = $('#modal-root'), zoomLayer = $('#zoomlayer');
   const VIEWS = new Map();
   let menus = [], openIdx = -1, menuEl = null, hl = -1, tracking = false, pressedAt = 0, busy = false;
-  const wins = new Map(); let active = null, zTop = 10, cascade = 0, modal = null;
+  const wins = new Map(); let active = null, zTop = 10, cascade = 0, modal = null, onFront = () => {};
 
   const enabled = it => it && it !== '-' && !it.disabled && !(it.enabled && !it.enabled());
   const live = () => power === 'on' && (view.zoomed || view.mobile);
@@ -1172,7 +1379,7 @@ const WM = (() => {
     if (!win) return;
     win.el.style.zIndex = ++zTop;
     wins.forEach(w => w.el.classList.toggle('active', w === win));
-    active = win;
+    active = win; onFront(win.id);
   }
   async function close(win, fast) {
     if (!win || !wins.has(win.id)) return;
@@ -1180,10 +1387,11 @@ const WM = (() => {
     const el = win.el, r = { x: el.offsetLeft, y: el.offsetTop + deskTop(), w: el.offsetWidth, h: el.offsetHeight };
     el.remove();
     const next = [...wins.values()].sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0];
-    if (next) focus(next); else active = null;
+    if (next) focus(next); else { active = null; onFront(null); }
     if (!fast) await zoomRects(r, { x: r.x + r.w / 2, y: r.y + r.h / 2, w: 1, h: 1 });
   }
   async function closeAll(fast) { for (const w of [...wins.values()]) await close(w, fast); cascade = 0; }
+  const isOpen = id => wins.has(id), frontId = () => active?.id ?? null;
   function cleanUp() {
     cascade = 0;
     [...wins.values()].sort((a, b) => a.el.style.zIndex - b.el.style.zIndex).forEach(w => {
@@ -1269,18 +1477,19 @@ const WM = (() => {
 
   /* Desktop icons are decoration that point back to the menus */
   function iconBehavior(id, onOpen) {
-    const b = $('#' + id);
+    const b = $('#' + id), from = () => ({ from: b.getBoundingClientRect() });
     b.addEventListener('click', () => {
       if (!live()) return;
-      if (b.classList.contains('sel')) { onOpen(); return; }
+      if (b.classList.contains('sel')) { onOpen(from()); return; }
       $$('.dicon').forEach(x => x.classList.toggle('sel', x === b));
     });
+    b.addEventListener('dblclick', () => { if (live()) onOpen(from()); });
   }
   desktop.addEventListener('pointerdown', e => { if (e.target === desktop) $$('.dicon').forEach(x => x.classList.remove('sel')); });
 
   return {
-    VIEWS, setMenus, openMenuByTitle, closeMenus, open, close, closeAll, cleanUp, fitAll, alert, dismissModal, iconBehavior,
-    closeActive: () => close(active), hasActive: () => !!active, count: () => wins.size
+    VIEWS, setMenus, openMenuByTitle, closeMenus, open, close, closeAll, cleanUp, fitAll, alert, dismissModal, iconBehavior, isOpen, frontId,
+    closeActive: () => close(active), hasActive: () => !!active, count: () => wins.size, onFront: fn => { onFront = fn; }
   };
 })();
 /* ───────── Dithered artwork: grayscale drawings run through Atkinson dithering ───────── */
@@ -1299,11 +1508,13 @@ function atkinson(x, w, h) {
   x.putImageData(im, 0, 0);
 }
 function paint(cv, fn) {
-  const x = cv.getContext('2d'), w = cv.width, h = cv.height;
+  const x = cv.getContext('2d', { willReadFrequently: true }), w = cv.width, h = cv.height;
   x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); fn(x, w, h); atkinson(x, w, h);
 }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const lin = (x, x0, y0, x1, y1, stops) => { const g = x.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+/* Shane, 80×96, Atkinson-dithered from a photo once, offline */
+const PORTRAIT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABgAQAAAACiEMitAAADuElEQVR42j3Mf0zUdRzH8df3/f0Ahxx1nICjQPAiwCam4YD40Y4fhegAy1W0UK9Sy42wv6gthW/GSjcqmsYEnSxx1CommyFtODi35Ee0Op0j8ZA7YMIlcneh3ZeD733f/eHWf89/Hk8w+xNdzMwMZm7f938uZDMHnAy1sVHr6GcXs8TweTnWYVUA9nFgvc4hZvh4tcH3iOnMsxs+dH786ADEMzNjlb2IHx1kZhL4AfeWvtcUgFkRJ9JczAzWYHq6ol9nJsC0ddGIq26APZLY0fonM0scNCCy+6pBAWnLsJw5acUvgO6WDGlVbcwMtkOSeqZcISbNLuTqo8cxo4AVFIny/HqVJZZg3r05fP1LBIZEpp/nJnwuMHDIbLzs0hkMiiwfyz6oDkJVTE3Nz431h1gYsG2ztOQlUsB28UzxaFqtysThF5PX/Ja+M9wvOX8sjt47/eKea0Lia+J3vW8x55gf6rvZlubRL5whlTxHMg3jb042rhxH6MLI6Fqx8/1FF1Hxve16ZVQenaaCu0pvvl9fa/yMRGv72znqBP6ZQc7cAcvWE50VPqdsiX82fUHzNMafInpBKst+eOfWUp2ceKes1vGqZ956Q4j65ivCXHPX20eqHoSW50tFUE41/eTZ0fn3Qmk0adZwsO2oEymydKAg8SyXRMW0ijfsp0boybB1UoUU6qyNU5OyV0QlkT3kDt78xBOWBn06xSrGDrbfd0rOoXc0cbGodTYI3W3C/rSJzNcL5ZzxPL50LGuivkTuvP7dMLTtXtEtHIHUXTfC/kVgFKslCGs76UnqVklObkkOjZgzXpknKA+n/jikx09+iz6LLXJjejC9keXzSwm5vVJWQcwmmnapn+ZmWr802+kbMxVUDczaLy9j6iM7mZ5qHJgKCUTYaFvpvD22XBZDbw2PD3zuzDPD29CCSPM5jVW5zHpdVKuHHydI6rAxFxF7Y/eb5NWm+/v+8kYlPkgTGYX4AKVt7pnHwB1WUExNyDUjY9fzZ/lIYOTBFolPVz2ByJ45WMFxfqDYwh1M4FsgR1cdQFB+he4rdAAEazUQtakGIJi6QbEvO2wgwADdrdsAAqJgoAvvAQLaJJaxJ8VuJQCA+MoNgN0KNkhCYgb7I5QmQLrCYC0pZAfkgQ4CXlMAAB6CXO1LAeC+TfDZKgEIyQMOdgXcQMRgKiF4bq4FMDhAOL/7awOgbYkm9NaVAxA3D9N0QlF+KWA0zslx0Zdu98xgjdUP08awoQZg3RmDCCSsdGUBGYkr/wFgHNKRLULlwgAAAABJRU5ErkJggg==';
 
 const ART = {
   pages(x, w, h) {
@@ -1346,19 +1557,16 @@ const ART = {
     x.fillStyle = '#111'; x.fillRect(bx - 1, by - 22, 2, 18); x.beginPath(); x.moveTo(bx - 9, by); x.lineTo(bx + 9, by); x.lineTo(bx + 5, by - 6); x.lineTo(bx - 5, by - 6); x.fill();
     x.fillStyle = '#fff'; x.fillRect(bx - 3, by - 26, 6, 5);
   },
-  terminal(x, w, h) {
-    x.fillStyle = '#6a6a6a'; x.fillRect(0, 0, w, h);
-    x.strokeStyle = '#8c8c8c'; x.lineWidth = 1;
-    for (let r = 0; r < 8; r++) for (let q = 0; q < 22; q++) {
-      const cx = q * 22 + (r % 2) * 11, cy = r * 19, s = 11; x.beginPath();
-      for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; x.lineTo(cx + s * Math.cos(a), cy + s * Math.sin(a)); }
-      x.closePath(); x.stroke();
-    }
-    x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(64, 20, 300, 96);
-    x.fillStyle = '#fff'; x.fillRect(58, 14, 300, 96);
-    x.fillStyle = '#000'; x.fillRect(58, 14, 300, 14);
-    x.font = '12px ui-monospace, Menlo, monospace'; x.textBaseline = 'top';
-    ['$ hexkit new billing --template axum', '  ✓ config, logging, tracing', '  ✓ Dockerfile + CI workflow', '  ✓ 14 files in 0.8s', '$ _'].forEach((l, i) => x.fillText(l, 66, 34 + i * 14));
+  /* A scheduled run of the job hunter, in the log format hybrid_hunter.py prints */
+  hunter(x, w, h) {
+    x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#fff'; x.fillRect(0, 0, w, 15);
+    x.fillStyle = '#000'; x.font = '11px ui-monospace, Menlo, monospace'; x.textBaseline = 'top';
+    x.fillText('hunt.yml  ·  GitHub Actions  ·  scheduled', 8, 2);
+    x.fillStyle = '#fff'; x.font = '12px ui-monospace, Menlo, monospace';
+    ['$ python3 hybrid_hunter.py', 'Hunting ATS boards...', '  ✓ NVIDIA (workday): 1 match', '      → Software Engineering Intern | India',
+      '  — Figma (ashby): 0 matches', 'Hunting custom web pages (Playwright)...', '✓ Done!  1 alert sent to Telegram']
+      .forEach((l, i) => x.fillText(l, 10, 21 + i * 14));
   },
   ledger(x, w, h) {
     x.fillStyle = '#f2f2f2'; x.fillRect(0, 0, w, h);
@@ -1372,37 +1580,28 @@ const ART = {
     for (let i = 0; i < 18; i++) x.lineTo(30 + i * 21, h - 40 - i * 3.4 - Math.sin(i) * 6);
     x.stroke();
     x.fillStyle = '#000'; x.fillRect(0, h - 12, w, 1);
-  },
-  portrait(x, w, h) {
-    x.fillStyle = lin(x, 0, 0, w, h, [[0, '#e8e8e8'], [1, '#7a7a7a']]); x.fillRect(0, 0, w, h);
-    x.fillStyle = lin(x, 0, 44, 0, h, [[0, '#444'], [1, '#222']]);
-    x.beginPath(); x.ellipse(w / 2, h + 6, 32, 30, 0, Math.PI, 0); x.fill();
-    const g = x.createRadialGradient(w / 2 - 6, 26, 2, w / 2, 32, 20); g.addColorStop(0, '#f4f4f4'); g.addColorStop(1, '#8a8a8a');
-    x.fillStyle = g; x.beginPath(); x.ellipse(w / 2, 32, 15, 18, 0, 0, 7); x.fill();
-    x.fillStyle = '#2a2a2a'; x.beginPath(); x.ellipse(w / 2, 20, 16, 9, 0, Math.PI, 0); x.fill();
-    x.fillRect(w / 2 - 16, 18, 4, 10);
   }
 };
 
-/* A year of contributions, drawn in 1-bit fills */
-function drawHeat(cv) {
-  const x = cv.getContext('2d'), r = rng(42), cols = 53, P = 7, S = 6;
-  cv.width = cols * P; cv.height = 7 * P;
+/* Pushes per day over the last twelve weeks, drawn in 1-bit fills (days: {'2026-09-28': 3, ...}) */
+function drawActivity(cv, days) {
+  const x = cv.getContext('2d'), weeks = 12, P = 9, S = 7, today = new Date();
+  cv.width = weeks * P; cv.height = 7 * P;
   x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
-  let total = 0;
   const fills = [
     (px, py) => (px === 0 || py === 0 || px === S - 1 || py === S - 1) && (px + py) % 2 === 0,
-    (px, py) => (px % 3 === 0 && py % 3 === 0),
     (px, py) => (px + py) % 2 === 0,
     (px, py) => !(px % 2 === 1 && py % 2 === 1),
     () => true
   ];
-  for (let c = 0; c < cols; c++) for (let d = 0; d < 7; d++) {
-    const busy = Math.sin(c / 5) * 0.3 + (d > 0 && d < 6 ? 0.25 : -0.2) + r();
-    const lvl = busy < 0.35 ? 0 : busy < 0.65 ? 1 : busy < 0.9 ? 2 : busy < 1.1 ? 3 : 4;
-    total += [0, 2, 4, 7, 11][lvl];
-    x.fillStyle = '#000';
-    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) if (fills[lvl](px, py)) x.fillRect(c * P + px, d * P + py, 1, 1);
+  let total = 0;
+  const start = new Date(today); start.setDate(start.getDate() - today.getDay() - (weeks - 1) * 7);
+  for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) {
+    const day = new Date(start); day.setDate(start.getDate() + w * 7 + d);
+    if (day > today) continue;
+    const n = days[day.toISOString().slice(0, 10)] || 0, lvl = n === 0 ? 0 : n === 1 ? 1 : n < 5 ? 2 : 3;
+    total += n; x.fillStyle = '#000';
+    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) if (fills[lvl](px, py)) x.fillRect(w * P + px, d * P + py, 1, 1);
   }
   return total;
 }
@@ -1446,6 +1645,18 @@ function drawHeat(cv) {
     <rect x="76" y="392" width="168" height="24" rx="3" fill="#b3623f"/>
     <rect x="76" y="392" width="168" height="4" fill="rgba(255,255,255,.18)"/>`;
 })();
+
+/* Standard graphics: the desk objects do what they do in the 3D room */
+(function deskObjects() {
+  const on = (sel, label, fn) => { const el = $(sel); el.title = label; el.addEventListener('click', e => { if (view.zoomed || view.mobile) return; e.stopPropagation(); fn(); }); };
+  on('.poster', 'About me', () => launch('about-me'));
+  on('.mug', "What I'm up to", () => launch('now'));
+  on('.lamp', 'Switch the lamp', () => { document.body.classList.toggle('lamp-off'); audio.tick(); });
+  on('.window', 'Change the sky', () => {
+    const b = document.body.classList, next = b.contains('sky-night') ? 'sky-dawn' : b.contains('sky-dawn') ? '' : 'sky-night';
+    b.remove('sky-night', 'sky-dawn'); if (next) b.add(next); audio.tick();
+  });
+})();
 /* ───────── Windows: what each menu item opens ───────── */
 const V = (id, def) => WM.VIEWS.set(id, def);
 const tags = list => `<div class="tags">${list.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>`;
@@ -1453,11 +1664,15 @@ const bullets = list => `<ul>${list.map(s => `<li>${esc(s)}</li>`).join('')}</ul
 const ext = (href, label, cls = 'mbtn') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 
 V('about-me', { title: 'About Me', w: 440, h: 330, render(c) {
-  c.innerHTML = `<div class="hd"><canvas class="portrait" width="72" height="72" aria-hidden="true"></canvas><div><h2>${esc(C.name)}</h2><div class="sub">${esc(C.role)} · ${esc(C.location)}</div></div></div>
+  c.innerHTML = `<div class="hd"><img class="portrait" src="${PORTRAIT}" width="80" height="96" alt="${esc(C.name)}"><div><h2>${esc(C.name)}</h2><div class="sub">${esc(C.role)} · ${esc(C.location)}</div></div></div>
     ${C.about.map(p => `<p>${esc(p)}</p>`).join('')}
     <dl class="kv">${C.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
     <pre class="term">${esc(C.whoami)}</pre>`;
-  paint(c.querySelector('canvas'), ART.portrait);
+} });
+
+V('now', { title: 'Now', w: 380, h: 220, render(c) {
+  c.innerHTML = `<h2>What I'm up to</h2><div class="sub">Updated ${esc(C.now.updated)}</div>
+    <dl class="kv">${C.now.items.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 } });
 
 V('resume', { title: 'Résumé', w: 470, h: 350, render(c) {
@@ -1475,17 +1690,40 @@ V('resume', { title: 'Résumé', w: 470, h: 350, render(c) {
     <div class="actions">${ext('https://shanesarosh.xyz/resume.pdf', 'Open full PDF résumé')}</div>`;
 } });
 
-C.projects.forEach(p => V('project-' + p.id, { title: p.name, w: 460, h: 340, render(c) {
+/* Each project is a short case study: problem, approach, result, limits */
+C.projects.forEach(p => V('project-' + p.id, { title: p.name, w: 470, h: 350, render(c) {
+  const k = p.case;
   c.innerHTML = `<canvas class="art" width="420" height="120" aria-hidden="true"></canvas>
     <h2>${esc(p.name)}</h2><div class="sub">${esc(p.kind)}</div>
     <div class="meta"><span>${p.year}</span><span>${esc(p.role)}</span><span>${esc(p.status)}</span></div>
     <p>${esc(p.summary)}</p>
     ${p.stats.length ? `<div class="stats">${p.stats.map(([n, l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
+    ${p.demo ? `<div class="actions"><button type="button" class="mbtn def" data-demo="${p.demo}">Try the demo</button></div>` : ''}
+    ${k ? `<h3>Problem</h3><p>${esc(k.problem)}</p><h3>Approach</h3>${bullets(k.approach)}<h3>Result</h3>${bullets(k.result)}${k.limits ? `<h3>Limits</h3>${bullets(k.limits)}` : ''}` : ''}
     <h3>Highlights</h3>${bullets(p.highlights)}
     <h3>Built with</h3>${tags(p.stack)}
     <div class="actions">${ext(p.link.href, p.link.label)}</div>`;
   paint(c.querySelector('canvas'), ART[p.art] || ART.pages);
+  c.querySelector('[data-demo]')?.addEventListener('click', e => WM.open('demo-' + p.demo, { from: e.currentTarget.getBoundingClientRect() }));
 } }));
+
+/* Finder: icon views of the Portfolio disk and its Demos folder. Click to select, again (or double-click) to open */
+const icons = (c, items, head) => {
+  c.innerHTML = `<div class="finderhead"><span>${items.length} items</span><span>${head}</span></div>
+    <div class="icons">${items.map(([id, label, icon]) => `<button type="button" class="ficon" data-id="${id}"><img src="${SPR[icon]}" alt=""><span>${esc(label)}</span></button>`).join('')}</div>`;
+  const go = b => WM.open(b.dataset.id, { from: b.getBoundingClientRect() });
+  c.querySelectorAll('.ficon').forEach(b => {
+    b.addEventListener('click', () => { if (b.classList.contains('sel')) return go(b); c.querySelectorAll('.ficon').forEach(x => x.classList.toggle('sel', x === b)); });
+    b.addEventListener('dblclick', () => go(b));
+  });
+};
+V('finder', { title: 'Portfolio', w: 450, h: 270, render(c) {
+  icons(c, [['projects', 'Projects', 'folder'], ['demos', 'Demos', 'folder'], ['notes', 'Notes', 'folder'], ['about-me', 'About Me', 'doc'], ['resume', 'Résumé', 'doc'], ['now', 'Now', 'clock'],
+    ['terminal', 'Terminal', 'term'], ['chess', 'Chess', 'knight'], ['paint', 'Paint', 'brush'], ['mail', 'Mail', 'mail'], ['contact', 'Contact Card', 'doc']], '212K in disk');
+} });
+V('demos', { title: 'Demos', w: 400, h: 190, render(c) {
+  icons(c, C.projects.filter(p => p.demo).map(p => ['demo-' + p.demo, DEMO_NAMES[p.demo], 'app']), 'Try the work');
+} });
 
 V('projects', { title: 'Projects', w: 430, h: 230, render(c) {
   const used = C.projects.length * 38 + 212;
@@ -1552,12 +1790,34 @@ V('contact', { title: 'Contact Card', w: 380, h: 270, render(c) {
   });
 } });
 
-V('github', { title: 'GitHub Profile', w: 440, h: 310, render(c) {
-  c.innerHTML = `<div class="sub">${esc(C.contact.github.label)}</div>
-    <h3>Selected repositories</h3>
-    <table class="list"><thead><tr><th>Repository</th><th>About</th></tr></thead>
-    <tbody>${C.repos.map(([n, d, href]) => `<tr><td>${ext(href, n, 'lnk')}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>
+/* GitHub, live: recent public activity and recently pushed repositories, cached for an hour */
+const GH_USER = C.contact.github.href.split('/').pop();
+async function ghData() {
+  const hit = store.get('gh', null);
+  if (hit && Date.now() - hit.at < 36e5) return hit;
+  const get = u => fetch('https://api.github.com' + u, { headers: { Accept: 'application/vnd.github+json' } }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const [repos, events] = await Promise.all([get(`/users/${GH_USER}/repos?sort=pushed&per_page=8`), get(`/users/${GH_USER}/events/public?per_page=100`)]);
+  const days = {};
+  events.forEach(e => { if (e.type === 'PushEvent') { const d = e.created_at.slice(0, 10); days[d] = (days[d] || 0) + 1; } });
+  const data = { at: Date.now(), days, repos: repos.filter(r => !r.fork).slice(0, 6).map(r => [r.name, r.description || '', r.html_url, r.pushed_at]) };
+  store.set('gh', data);
+  return data;
+}
+const ago = iso => { const d = Math.round((Date.now() - Date.parse(iso)) / 864e5); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : `${Math.round(d / 30)} mo ago`; };
+V('github', { title: 'GitHub Profile', w: 450, h: 330, render(c) {
+  c.innerHTML = `<div class="sub">${ext(C.contact.github.href, C.contact.github.label, 'lnk')}</div>
+    <h3>Pushes, last twelve weeks</h3><canvas class="heat" aria-hidden="true"></canvas><p class="note gh-sum" aria-live="polite">Asking GitHub…</p>
+    <h3>Recently updated</h3>
+    <table class="list gh-repos"><thead><tr><th>Repository</th><th>About</th><th class="num">Pushed</th></tr></thead>
+    <tbody>${C.repos.map(([n, d, href]) => `<tr><td>${ext(href, n, 'lnk')}</td><td>${esc(d)}</td><td></td></tr>`).join('')}</tbody></table>
     <div class="actions">${ext(C.contact.github.href, 'Open GitHub')}</div>`;
+  const cv = c.querySelector('.heat'), sum = c.querySelector('.gh-sum');
+  drawActivity(cv, {});
+  ghData().then(g => {
+    const n = drawActivity(cv, g.days);
+    sum.textContent = `${n} push${n === 1 ? '' : 'es'} to public repositories, live from GitHub.`;
+    c.querySelector('.gh-repos tbody').innerHTML = g.repos.map(([n, d, href, at]) => `<tr><td>${ext(href, n, 'lnk')}</td><td>${esc(d)}</td><td class="num">${ago(at)}</td></tr>`).join('');
+  }).catch(() => { sum.textContent = "Couldn't reach GitHub just now, so here are a few favourites."; });
 } });
 
 V('about-portfolio', { title: 'About This Portfolio', w: 390, h: 250, fixed: true, render(c) {
@@ -1565,7 +1825,7 @@ V('about-portfolio', { title: 'About This Portfolio', w: 390, h: 250, fixed: tru
     <h2>${esc(C.first)}'s Macintosh</h2><div class="sub">Portfolio version 1.0 · System 1.1</div>
     <div class="mem" style="margin-top:10px"><span>Portfolio</span><div class="bar"><i style="--v:73%"></i></div><span>94K</span></div>
     <div class="mem"><span>System</span><div class="bar"><i style="--v:27%"></i></div><span>34K</span></div>
-    <p class="note">Everything lives in the menu bar. Shortcuts work with or without ⌘. Press Esc to step back from the desk.</p></div></div>`;
+    <p class="note">Browse from the menu bar or the Portfolio disk. Shortcuts work with or without ⌘. Back at the desk, the lamp, window, mug, poster and floppy all do something. Esc steps back.</p></div></div>`;
 } });
 
 V('notepad', { title: 'Note Pad', w: 300, h: 220, render(c) {
@@ -1620,21 +1880,689 @@ V('control', { title: 'Control Panel', w: 330, h: 300, fixed: true, render(c) {
     savePrefs(); applyPrefs();
   });
 } });
+/* ───────── Project demos: small, honest, interactive versions of the work ───────── */
+const DEMO_NAMES = { probes: 'Probe Explorer', race: 'Path Race', testcases: 'Test Case Builder', chalkboard: 'Chalkboard' };
 
+/* Chess pieces (13×13, 1-bit) and boards, shared with the Chess desk accessory.
+   White pieces are outlined, black ones solid; squares are numbered from a8 (0) to h1 (63) */
+const PIECE_ART = {
+  k: ['      #      ', '     ###     ', '      #      ', '   ### ###   ', '  #...#...#  ', '  #...#...#  ', '   #.....#   ', '    #...#    ', '   #.....#   ', '  #.......#  ', ' #.........# ', ' ########### ', '             '],
+  q: ['  #   #   #  ', ' #.# #.# #.# ', '  #.#...#.#  ', '  #.......#  ', '   #.....#   ', '   #.....#   ', '    #...#    ', '   #.....#   ', '  #.......#  ', ' #.........# ', ' ########### ', '             ', '             '],
+  r: ['             ', '  ## ### ##  ', '  #.#...#.#  ', '  #.......#  ', '   #.....#   ', '   #.....#   ', '   #.....#   ', '   #.....#   ', '   #.....#   ', '  #.......#  ', ' #.........# ', ' ########### ', '             '],
+  b: ['      #      ', '     #.#     ', '    #...#    ', '   #..#..#   ', '   #.#...#   ', '   #.....#   ', '    #...#    ', '     #.#     ', '    #...#    ', '   #.....#   ', '  #.......#  ', '  #########  ', '             '],
+  n: ['             ', '     ##      ', '    #..##    ', '   #.....#   ', '  #..#....#  ', ' #........#  ', ' #..###...#  ', '  ##  #...#  ', '     #....#  ', '    #.....#  ', '   #.......# ', '   ######### ', '             '],
+  p: ['             ', '             ', '     ###     ', '    #...#    ', '    #...#    ', '     #.#     ', '    #...#    ', '    #...#    ', '   #.....#   ', '  #.......#  ', '  #########  ', '             ', '             ']
+};
+const PIECES = {}, PIECE_NAMES = {};
+for (const [k, rows] of Object.entries(PIECE_ART)) {
+  const word = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[k];
+  PIECES[k.toUpperCase()] = bmp(rows); PIECES[k] = bmp(rows.map(r => r.replace(/\./g, '#')));
+  PIECE_NAMES[k.toUpperCase()] = 'White ' + word; PIECE_NAMES[k] = 'Black ' + word;
+}
+const fenCells = fen => fen.split(' ')[0].split('/').flatMap(r => [...r].flatMap(ch => /\d/.test(ch) ? Array(+ch).fill('.') : [ch]));
+const boardHTML = (cells, cls = '') => `<div class="board ${cls}">${cells.map((ch, i) =>
+  `<span class="sq${((i >> 3) + i) % 2 ? ' dk' : ''}" data-sq="${i}">${ch === '.' ? '' : `<img src="${PIECES[ch]}" alt="${PIECE_NAMES[ch]}">`}</span>`).join('')}</div>`;
+
+/* Real results from the Searchless Chess study (probing_results.npz): the headline metric per concept
+   per layer, AUC for yes/no concepts and R² for numeric ones, plus one position from the probing set */
+const PROBES = [
+  { name: "Material balance", metric: 'R²', best: 1, what: "White minus Black material, counting P 1, N 3, B 3, R 5, Q 9.", label: "+19: White is 19 points of material ahead.", fen: 'Bn3R2/6k1/p1pppP2/1pPP2p1/rP6/8/3QNP2/RNK5 b - - 0 28',
+    scores: [0.913, 0.999, 0.997, 0.989, 0.96, 0.884, 0.796, 0.721, 0.593, 0.523, 0.485, 0.439, 0.393, 0.353, 0.328, 0.345, 0.36] },
+  { name: "Is in check", metric: 'AUC', best: 3, what: "Is the side to move in check?", label: "Yes: White, to move, is in check.", fen: '1r1q1knr/p1pp1pp1/4pB1p/1p2Q3/5PP1/P4P1P/RbPN4/2K2B1R w - - 5 24',
+    scores: [0.583, 0.731, 0.945, 0.991, 0.976, 0.978, 0.973, 0.962, 0.941, 0.928, 0.93, 0.915, 0.904, 0.899, 0.898, 0.896, 0.896] },
+  { name: "Castling rights", metric: 'AUC', best: 2, what: "Can either side still castle?", label: "Yes: White can still castle kingside.", fen: '4b1r1/N4kb1/1B2p3/3p1n1p/1nP3P1/3P1P2/P6P/R1N1KB1R b K - 1 24',
+    scores: [0.997, 1, 1, 1, 0.996, 0.987, 0.979, 0.97, 0.951, 0.946, 0.938, 0.932, 0.926, 0.922, 0.918, 0.919, 0.921] },
+  { name: "Legal moves", metric: 'R²', best: 3, what: "How many legal moves does the side to move have?", label: "51 legal moves for White.", fen: '4k3/Q1pb3r/2N3rp/p4ppP/1b1qP1R1/2P1B2P/PP2KP2/3R1N2 w - - 2 28',
+    scores: [0.297, 0.605, 0.698, 0.768, 0.767, 0.763, 0.759, 0.753, 0.703, 0.707, 0.679, 0.663, 0.672, 0.664, 0.647, 0.629, 0.609] },
+  { name: "Is endgame", metric: 'AUC', best: 0, what: "Are there ten or fewer pieces left, not counting kings?", label: "Yes: an endgame.", fen: '6k1/7n/8/2r5/3P4/3N4/8/B4N1K b - - 8 84',
+    scores: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.999, 0.999, 0.999, 0.998, 0.999, 0.999] },
+  { name: "Center control", metric: 'R²', best: 1, what: "How many of d4, d5, e4 and e5 are occupied?", label: "3 of the four centre squares are occupied.", fen: '3n4/8/5p2/3kb1Pr/B2p1P2/p6N/P1Pp4/K2Q4 w - - 4 68',
+    scores: [0.27, 0.989, 0.957, 0.887, 0.806, 0.746, 0.675, 0.536, 0.483, 0.426, 0.388, 0.358, 0.332, 0.305, 0.306, 0.295, 0.303] },
+  { name: "King safety", metric: 'R²', best: 6, what: "How many of the mover's pieces sit within two squares of its king?", label: "2 of Black's pieces guard its king.", fen: '1n1B4/1N4k1/1n2b3/4p1PP/P7/1N1P3P/3KR3/b4B2 b - - 8 46',
+    scores: [0.725, 0.846, 0.844, 0.827, 0.844, 0.854, 0.859, 0.85, 0.829, 0.819, 0.812, 0.8, 0.796, 0.794, 0.789, 0.785, 0.788] },
+  { name: "Piece development", metric: 'R²', best: 1, what: "What share of the mover's minor and major pieces have left their starting squares?", label: "86% of Black's pieces have left home.", fen: '1k6/q2b4/1N6/3B1pB1/ppP3PP/N7/PP1K4/R6R b - - 1 48',
+    scores: [0.732, 0.92, 0.895, 0.872, 0.877, 0.882, 0.874, 0.864, 0.839, 0.815, 0.804, 0.804, 0.797, 0.807, 0.809, 0.806, 0.797] }
+];
+const probeNorm = (p, s) => p.metric === 'AUC' ? Math.max(0, (s - 0.5) / 0.5) : Math.max(0, s);
+V('demo-probes', { title: 'Probe Explorer', w: 480, h: 360, render(c) {
+  c.innerHTML = `<p class="sub">How well a linear probe can read each concept off each layer of DeepMind's 270M-parameter chess transformer. These are my real results: 136 probes over 5,488 positions.</p>
+    <div class="pe">
+      <div class="pe-list" role="listbox" aria-label="Concept">${PROBES.map((p, i) => `<button type="button" role="option" data-i="${i}">${esc(p.name)}</button>`).join('')}</div>
+      <div><canvas class="pe-chart" width="286" height="138" aria-hidden="true"></canvas><p class="pe-read" aria-live="polite"></p></div>
+    </div>
+    <h3>Every concept, every layer</h3>
+    <canvas class="pe-heat" width="348" height="102" aria-hidden="true"></canvas>
+    <p class="note pe-hover">Darker cells are easier to read off. Point at one for its score.</p>
+    <h3>What it measures</h3>
+    <div class="pe-ex"><div class="pe-board"></div><div><p class="pe-what"></p><p class="note pe-label"></p><p class="note">A position from the probing set, which comes from random self-play.</p></div></div>`;
+  const chart = c.querySelector('.pe-chart'), heat = c.querySelector('.pe-heat'), hover = c.querySelector('.pe-hover');
+  const LW = 110, CW = 14, RH = 12;
+  let cur = 0;
+  const drawChart = p => paint(chart, (x, w, h) => {
+    const L = 30, R = 8, T = 10, B = 22, pw = w - L - R, ph = h - T - B, lo = p.metric === 'AUC' ? 0.5 : 0;
+    const X = l => L + l / 16 * pw, Y = s => T + (1 - (Math.max(lo, s) - lo) / (1 - lo)) * ph;
+    x.fillStyle = '#000'; x.font = '11px "Pixelify Sans", monospace'; x.textBaseline = 'middle'; x.textAlign = 'right';
+    x.fillRect(L, T, 1, ph); x.fillRect(L, T + ph, pw, 1);
+    [[1, '1'], [lo + (1 - lo) / 2, String(lo + (1 - lo) / 2)], [lo, String(lo)]].forEach(([v, t]) => { x.fillRect(L - 3, Math.round(Y(v)), 3, 1); x.fillText(t, L - 5, Y(v)); });
+    x.fillStyle = '#9a9a9a'; for (let i = L; i < L + pw; i += 4) x.fillRect(i, Math.round(Y(lo + (1 - lo) / 2)), 2, 1);
+    x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'top';
+    [0, 4, 8, 12, 16].forEach(l => { x.fillRect(Math.round(X(l)), T + ph, 1, 3); x.fillText('L' + l, X(l), T + ph + 6); });
+    x.lineWidth = 2; x.lineJoin = 'round'; x.beginPath(); p.scores.forEach((s, l) => x.lineTo(X(l), Y(s))); x.stroke();
+    p.scores.forEach((s, l) => x.fillRect(Math.round(X(l)) - 1, Math.round(Y(s)) - 1, 3, 3));
+    const bx = Math.round(X(p.best)), by = Math.round(Y(p.scores[p.best])), low = by < T + 16;
+    x.fillRect(bx - 3, by - 3, 7, 7); x.textAlign = p.best > 12 ? 'right' : 'left'; x.textBaseline = low ? 'top' : 'bottom';
+    x.fillText(`${p.scores[p.best].toFixed(3)} at L${p.best}`, bx + (p.best > 12 ? -7 : 7), low ? by + 4 : by - 3);
+  });
+  const drawHeatmap = () => paint(heat, (x) => {
+    x.font = '10px "Pixelify Sans", monospace'; x.textBaseline = 'middle';
+    PROBES.forEach((p, r) => {
+      x.fillStyle = '#000'; x.fillText(p.name, 0, r * RH + RH / 2 + 2);
+      p.scores.forEach((s, l) => { const g = Math.round(255 * (1 - probeNorm(p, s))); x.fillStyle = `rgb(${g},${g},${g})`; x.fillRect(LW + l * CW, r * RH + 2, CW - 1, RH - 1); });
+    });
+    x.strokeStyle = '#000'; x.lineWidth = 1; x.strokeRect(LW - 1.5, cur * RH + 0.5, 17 * CW + 1, RH + 1);
+  });
+  const show = i => {
+    cur = i; const p = PROBES[i];
+    c.querySelectorAll('.pe-list button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', String(j === i)); });
+    drawChart(p); drawHeatmap();
+    c.querySelector('.pe-read').innerHTML = `Best at <b>layer ${p.best}</b> (${p.metric} ${p.scores[p.best].toFixed(3)}); by layer 16 it is ${p.scores[16].toFixed(3)}. Chance is ${p.metric === 'AUC' ? '0.5' : '0'}.`;
+    c.querySelector('.pe-what').textContent = p.what;
+    c.querySelector('.pe-label').textContent = 'Here: ' + p.label;
+    c.querySelector('.pe-board').innerHTML = boardHTML(fenCells(p.fen), 'mini');
+  };
+  const cell = e => { const r = heat.getBoundingClientRect(), k = heat.width / r.width, px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
+    return { row: Math.floor((py - 2) / RH), col: Math.floor((px - LW) / CW) }; };
+  heat.addEventListener('pointermove', e => { const { row, col } = cell(e), p = PROBES[row];
+    hover.textContent = p && col >= 0 && col < 17 ? `${p.name}, layer ${col}: ${p.metric} ${p.scores[col].toFixed(3)}` : 'Darker cells are easier to read off. Point at one for its score.'; });
+  heat.addEventListener('click', e => { const { row } = cell(e); if (PROBES[row]) show(row); });
+  c.querySelector('.pe-list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  show(0);
+} });
+
+/* ── Adaptive Shortest-Path Framework: profile a graph, let the selector from aspf/selector.py
+   pick a solver, then time all of them on a bigger graph of the same kind ── */
+const RACE_KINDS = [['unit', 'Road grid'], ['int', 'Small weights'], ['dense', 'Dense'], ['sparse', 'Sparse']];
+function raceGraph(kind, V, seed) {
+  const r = rng(seed), side = Math.ceil(Math.sqrt(V)), adj = Array.from({ length: V }, () => []), pos = [];
+  for (let i = 0; i < V; i++) pos.push([(i % side + 0.5 + (r() - 0.5) * 0.55) / side, (Math.floor(i / side) + 0.5 + (r() - 0.5) * 0.55) / side]);
+  const wt = () => kind === 'unit' ? 1 : kind === 'int' ? 1 + (r() * 9 | 0) : Math.round((0.5 + r() * 9.5) * 100) / 100;
+  const add = (a, b) => { const w = wt(); adj[a].push([b, w]); adj[b].push([a, w]); };
+  if (kind === 'dense') { for (let a = 0; a < V; a++) for (let b = a + 1; b < V; b++) if (r() < 0.62) add(a, b); }
+  else for (let i = 0; i < V; i++) {
+    const x = i % side;
+    if (x + 1 < side && i + 1 < V) add(i, i + 1);
+    if (i + side < V) add(i, i + side);
+    if (r() < 0.3 && x + 1 < side && i + side + 1 < V) add(i, i + side + 1);
+  }
+  return { V, adj, pos };
+}
+/* The analyzer's profile (the real one samples O(√E) edges; a few thousand edges are cheap to read in full) */
+function raceProfile(g) {
+  let E = 0, unit = true, int = true, maxW = 0;
+  for (const es of g.adj) for (const [, w] of es) { E++; if (w !== 1) unit = false; if (w !== Math.round(w)) int = false; if (w > maxW) maxW = w; }
+  return { V: g.V, E, density: E / (g.V * (g.V - 1)), unit, int, maxW };
+}
+/* aspf/selector.py with default_config.json: bucket_threshold 100, dense_threshold 0.5, size_limit 10000 */
+function raceSelect(f) {
+  if (f.unit) return ['BFS', 'every weight is 1'];
+  if (f.int && f.maxW <= 100) return ['DIAL', `integer weights, the largest is ${f.maxW}`];
+  if (Math.abs(f.density - 0.5) <= 0.05) return ['HEAP', 'density is too close to 0.5 to risk the array'];
+  if (f.density > 0.5 && f.V <= 10000) return ['ARRAY', `dense: ${f.density.toFixed(2)} of all possible edges`];
+  return ['HEAP', `sparse (${f.density.toFixed(3)}) with real-valued weights`];
+}
+const SOLVERS = {
+  BFS: { name: 'BFS', ok: f => f.unit, why: 'needs unit weights', run(g) {
+    const d = new Float64Array(g.V).fill(Infinity), q = new Int32Array(g.V); let h = 0, t = 0; d[0] = 0; q[t++] = 0;
+    while (h < t) { const u = q[h++]; for (const [v] of g.adj[u]) if (d[v] === Infinity) { d[v] = d[u] + 1; q[t++] = v; } }
+    return d; } },
+  DIAL: { name: 'Dial', ok: f => f.int, why: 'needs integer weights', run(g, f) {
+    const d = new Float64Array(g.V).fill(Infinity), C = f.maxW + 1, buckets = Array.from({ length: C }, () => []);
+    d[0] = 0; buckets[0].push(0); let pending = 1;
+    for (let i = 0; pending; i++) {
+      const b = buckets[i % C];
+      while (b.length) { const u = b.pop(); pending--; if (d[u] !== i) continue;
+        for (const [v, w] of g.adj[u]) { const nd = i + w; if (nd < d[v]) { d[v] = nd; buckets[nd % C].push(v); pending++; } } }
+    }
+    return d; } },
+  ARRAY: { name: 'Array Dijkstra', ok: () => true, run(g) {
+    const V = g.V, d = new Float64Array(V).fill(Infinity), done = new Uint8Array(V); d[0] = 0;
+    for (let k = 0; k < V; k++) {
+      let u = -1, best = Infinity; for (let i = 0; i < V; i++) if (!done[i] && d[i] < best) { best = d[i]; u = i; }
+      if (u < 0) break; done[u] = 1;
+      for (const [v, w] of g.adj[u]) if (d[u] + w < d[v]) d[v] = d[u] + w;
+    }
+    return d; } },
+  HEAP: { name: 'Heap Dijkstra', ok: () => true, run(g) {
+    const d = new Float64Array(g.V).fill(Infinity), hk = [], hv = [];
+    const push = (k, v) => { let i = hk.length; hk.push(k); hv.push(v); while (i) { const p = (i - 1) >> 1; if (hk[p] <= k) break; hk[i] = hk[p]; hv[i] = hv[p]; i = p; } hk[i] = k; hv[i] = v; };
+    const pop = () => { const v = hv[0], k = hk.pop(), x = hv.pop(), n = hk.length; if (n) { let i = 0;
+      for (;;) { let c = 2 * i + 1; if (c >= n) break; if (c + 1 < n && hk[c + 1] < hk[c]) c++; if (hk[c] >= k) break; hk[i] = hk[c]; hv[i] = hv[c]; i = c; }
+      hk[i] = k; hv[i] = x; } return v; };
+    d[0] = 0; push(0, 0);
+    while (hk.length) { const k = hk[0], u = pop(); if (k > d[u]) continue; for (const [v, w] of g.adj[u]) if (k + w < d[v]) { d[v] = k + w; push(d[v], v); } }
+    return d; } }
+};
+V('demo-race', { title: 'Path Race', w: 490, h: 370, render(c) {
+  c.innerHTML = `<p class="sub">Pick a kind of graph. The selector from my framework profiles it and picks a shortest-path solver; then all four race on a larger graph of the same kind.</p>
+    <div class="cp-row race-kinds">${RACE_KINDS.map(([k, l]) => `<button type="button" class="mbtn" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="race">
+      <canvas class="race-g" width="190" height="190" aria-hidden="true"></canvas>
+      <div><dl class="kv race-prof"></dl><p class="race-pick" aria-live="polite"></p><div class="actions"><button type="button" class="mbtn def race-go">Race all four</button><button type="button" class="linkbtn race-new">New graph</button></div></div>
+    </div>
+    <div class="race-out" aria-live="polite"></div>`;
+  const cv = c.querySelector('.race-g');
+  let kind = 'int', seed = 1, g, f, pick;
+  const draw = path => paint(cv, (x, w, h) => {
+    const P = ([px, py]) => [8 + px * (w - 16), 8 + py * (h - 16)];
+    x.strokeStyle = '#8a8a8a'; x.lineWidth = 1;
+    g.adj.forEach((es, a) => es.forEach(([b]) => { if (b > a) { x.beginPath(); x.moveTo(...P(g.pos[a])); x.lineTo(...P(g.pos[b])); x.stroke(); } }));
+    if (path) { x.strokeStyle = '#000'; x.lineWidth = 3; x.beginPath(); path.forEach(i => x.lineTo(...P(g.pos[i]))); x.stroke(); }
+    x.fillStyle = '#000'; g.pos.forEach((p, i) => { const [px, py] = P(p), s = i === 0 || i === g.V - 1 ? 7 : 3; x.fillRect(px - s / 2 | 0, py - s / 2 | 0, s, s); });
+  });
+  const pathTo = (d, t) => { const p = [t]; let u = t, guard = g.V;
+    while (u !== 0 && guard--) { const [v] = g.adj[u].find(([v, w]) => Math.abs(d[v] + w - d[u]) < 1e-9) || [0]; p.push(v); u = v; } return p; };
+  const fresh = () => {
+    g = raceGraph(kind, kind === 'dense' ? 26 : 49, seed); f = raceProfile(g); pick = raceSelect(f);
+    c.querySelectorAll('.race-kinds .mbtn').forEach(b => b.classList.toggle('pressed', b.dataset.k === kind));
+    c.querySelector('.race-prof').innerHTML = `<dt>Vertices</dt><dd>${f.V}</dd><dt>Edges</dt><dd>${f.E}</dd><dt>Density</dt><dd>${f.density.toFixed(3)}</dd>
+      <dt>Weights</dt><dd>${f.unit ? 'all 1' : f.int ? `integers up to ${f.maxW}` : `real, up to ${f.maxW.toFixed(1)}`}</dd>`;
+    c.querySelector('.race-pick').innerHTML = `Selector picks <b>${SOLVERS[pick[0]].name}</b>: ${esc(pick[1])}.`;
+    c.querySelector('.race-out').innerHTML = '';
+    draw();
+  };
+  const race = () => {
+    const big = raceGraph(kind, kind === 'dense' ? 360 : 2500, seed + 99), bf = raceProfile(big), res = [];
+    let ref = null, agree = true;
+    for (const [id, s] of Object.entries(SOLVERS)) {
+      if (!s.ok(bf)) { res.push([id, null]); continue; }
+      const times = []; let d;
+      for (let k = 0; k < 5; k++) { const t0 = performance.now(); d = s.run(big, bf); times.push(performance.now() - t0); }
+      times.sort((a, b) => a - b);
+      if (ref) { for (let i = 0; i < d.length; i++) if (Math.abs(d[i] - ref[i]) > 1e-6) { agree = false; break; } } else ref = d;
+      res.push([id, times[2]]);
+    }
+    const ran = res.filter(([, t]) => t != null), max = Math.max(...ran.map(([, t]) => t)), win = ran.reduce((a, b) => b[1] < a[1] ? b : a)[0];
+    c.querySelector('.race-out').innerHTML = `<h3>Race on ${bf.V.toLocaleString()} vertices, ${bf.E.toLocaleString()} edges</h3><div class="bars">${res.map(([id, t]) =>
+      `<div class="b"><span>${SOLVERS[id].name}</span>${t == null ? `<span class="na">n/a: ${SOLVERS[id].why}</span><span></span>`
+        : `<div class="bar"><i style="--v:${Math.max(3, t / max * 100).toFixed(1)}%"></i></div><span class="yrs">${t < 10 ? t.toFixed(2) : t.toFixed(0)} ms${id === win ? ' ◀' : ''}</span>`}</div>`).join('')}</div>
+      <p class="note">${agree ? '✓ Every solver found the same distances.' : '✗ The solvers disagreed.'} ${win === pick[0] ? 'The selector picked the fastest.' : `Fastest here: ${SOLVERS[win].name}. Timings in a browser are noisy.`} Median of five runs, measured on your machine.</p>`;
+    const d = SOLVERS.HEAP.run(g); draw(pathTo(d, g.V - 1));
+  };
+  c.querySelector('.race-kinds').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { kind = b.dataset.k; fresh(); } });
+  c.querySelector('.race-new').addEventListener('click', () => { seed++; fresh(); });
+  c.querySelector('.race-go').addEventListener('click', e => { e.currentTarget.textContent = 'Racing…'; setTimeout(() => { race(); c.querySelector('.race-go').textContent = 'Race again'; }, 30); });
+  fresh();
+} });
+
+/* ── NoteForge: requirement in, traceable test cases out. The requirements are illustrative;
+   the real ones were the bank's and stay private ── */
+const TESTCASES = [
+  { id: 'REQ-UPI-04', title: 'UPI limit', text: 'A UPI person-to-person transfer above ₹1,00,000 in a single transaction must be rejected, and the limit message shown before the customer is asked for their UPI PIN.',
+    rules: ['Per-transaction limit: ₹1,00,000, inclusive', 'Check happens before the PIN prompt', 'Rejection shows the limit message'],
+    cases: [['Transfer ₹99,999', 'Goes on to the PIN prompt and completes'], ['Transfer exactly ₹1,00,000', 'Allowed: the limit is inclusive'],
+      ['Transfer ₹1,00,000.01', 'Rejected with the limit message'], ['Transfer ₹1,50,000', 'Rejected before the PIN is ever requested'], ['Edit ₹1,50,000 down to ₹50,000', 'Proceeds to the PIN prompt']] },
+  { id: 'REQ-KYC-11', title: 'eKYC OTP', text: 'During eKYC the customer must enter the OTP sent to their Aadhaar-linked mobile within 10 minutes. Three wrong attempts lock OTP entry for 30 minutes.',
+    rules: ['OTP valid for 10 minutes', 'Three wrong attempts lock entry', 'Lock lasts 30 minutes'],
+    cases: [['Correct OTP at 2 minutes', 'Verified; eKYC continues'], ['Correct OTP at 11 minutes', 'Expired; a new OTP can be requested'],
+      ['Two wrong OTPs, then the right one', 'Verified; the attempt count resets'], ['Three wrong OTPs', 'Locked; the screen shows when entry reopens'], ['Request a new OTP while locked', 'Refused until the 30 minutes are up']] },
+  { id: 'REQ-IMPS-02', title: 'IMPS reversal', text: 'If an IMPS transfer times out without a final status, the debit must be reversed by the next working day and the customer told by SMS.',
+    rules: ['Timeout without final status triggers reversal', 'Reversal by the next working day', 'Customer notified by SMS'],
+    cases: [['Beneficiary bank times out', 'Status shows pending; reversal is queued'], ['Late success arrives before reversal', 'No reversal; the transfer stands'],
+      ['Reversal posts the next working day', 'Balance restored and SMS sent'], ['Customer retries with the same reference', 'Rejected as a duplicate'], ['Timeout on a Friday night', 'Reversed on Monday, the next working day']] }
+];
+V('demo-testcases', { title: 'Test Case Builder', w: 480, h: 360, render(c) {
+  c.innerHTML = `<p class="sub">NoteForge turned banking requirements into standardized, traceable test cases, with a person reviewing every one. Pick a requirement and generate.</p>
+    <div class="cp-row tc-reqs">${TESTCASES.map((r, i) => `<button type="button" class="mbtn" data-i="${i}">${esc(r.title)}</button>`).join('')}</div>
+    <div class="tc-req"></div>
+    <div class="actions"><button type="button" class="mbtn def tc-go">Generate test cases</button></div>
+    <div class="tc-log" aria-live="polite"></div>
+    <table class="list tc-out"></table>
+    <p class="note">These requirements are written for this demo. The real ones belonged to the bank and stay private.</p>`;
+  let cur = 0, run = 0;
+  const pickReq = i => {
+    cur = i; run++;
+    c.querySelectorAll('.tc-reqs .mbtn').forEach((b, j) => b.classList.toggle('pressed', j === i));
+    const r = TESTCASES[i];
+    c.querySelector('.tc-req').innerHTML = `<div class="dim"><b>${r.id}</b> · ${esc(r.text)}</div>`;
+    c.querySelector('.tc-log').innerHTML = ''; c.querySelector('.tc-out').innerHTML = '';
+  };
+  const generate = async () => {
+    const me = ++run, r = TESTCASES[cur], log = c.querySelector('.tc-log'), out = c.querySelector('.tc-out');
+    const alive = () => me === run && c.isConnected, step = async (t, ms) => { log.insertAdjacentHTML('beforeend', `<div>${t}</div>`); await wait(reduceMotion ? 0 : ms); return alive(); };
+    log.innerHTML = ''; out.innerHTML = '';
+    if (!await step('Reading the requirement…', 450)) return;
+    if (!await step(`Found ${r.rules.length} rules: ${r.rules.map(esc).join('; ')}.`, 650)) return;
+    if (!await step('Drafting scenarios and cases, each traced to its requirement…', 500)) return;
+    out.innerHTML = '<thead><tr><th>ID</th><th>Case</th><th>Expected</th><th>Reviewed</th></tr></thead><tbody></tbody>';
+    for (const [i, [cs, exp]] of r.cases.entries()) {
+      out.tBodies[0].insertAdjacentHTML('beforeend', `<tr><td class="num">TC-${String(i + 1).padStart(2, '0')}</td><td>${esc(cs)}</td><td>${esc(exp)}</td><td><label class="opt"><input type="checkbox" aria-label="Reviewed"></label></td></tr>`);
+      audio.tick(); await wait(reduceMotion ? 0 : 280); if (!alive()) return;
+    }
+    await step(`✓ ${r.cases.length} cases, all traced to ${r.id}. Tick each one as you review it.`, 0);
+  };
+  c.querySelector('.tc-reqs').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) pickReq(+b.dataset.i); });
+  c.querySelector('.tc-go').addEventListener('click', generate);
+  pickReq(0);
+} });
+
+/* ── CHALK: a lesson arrives as validated steps; ink is drawn in time with the "voice" (here, a caption
+   typed word by word), and interrupting stops both without moving anything already on the board ── */
+const LESSONS = {
+  pythagoras: { title: "Pythagoras' theorem", steps: [
+    { say: "Here's a right triangle.", draw: [['line', 70, 180, 250, 180], ['line', 250, 180, 250, 60], ['line', 250, 60, 70, 180]] },
+    { say: 'The square marks the right angle.', draw: [['poly', [[250, 166], [236, 166], [236, 180]]]] },
+    { say: 'Call the two shorter sides a and b.', draw: [['text', 'a', 262, 124], ['text', 'b', 156, 202]] },
+    { say: 'The long side opposite the right angle is c.', draw: [['text', 'c', 146, 108]] },
+    { say: 'Square the two short sides and add them: you get c squared.', draw: [['text', 'a² + b² = c²', 44, 44, 24]] },
+    { say: 'With sides three and four, the long side is five.', draw: [['text', '9 + 16 = 25', 280, 220, 16]] } ] },
+  projectile: { title: 'Projectile motion', steps: [
+    { say: 'A ball is thrown up and forward.', draw: [['line', 20, 196, 340, 196], ['arrow', 40, 190, 92, 138]] },
+    { say: 'Gravity pulls on it the whole way, so its path is a parabola.', draw: [['curve', 40, 190, 180, 60, 320, 190]] },
+    { say: 'Its sideways speed never changes.', draw: [['arrow', 90, 118, 122, 118], ['arrow', 164, 64, 196, 64], ['arrow', 258, 118, 290, 118]] },
+    { say: 'At the very top, the vertical speed is zero.', draw: [['dot', 180, 61], ['text', 'vy = 0', 162, 44, 15]] },
+    { say: 'The range depends on speed, angle and gravity.', draw: [['text', 'R = v² sin 2θ / g', 96, 232, 18]] } ] },
+  circle: { title: 'Area of a circle', steps: [
+    { say: 'Start with a circle of radius r.', draw: [['circle', 110, 120, 70], ['line', 110, 120, 180, 120], ['text', 'r', 140, 112]] },
+    { say: 'Cut it into thin slices, like a pizza.', draw: [['line', 110, 120, 159, 71], ['line', 110, 120, 110, 50], ['line', 110, 120, 61, 71], ['line', 110, 120, 40, 120], ['line', 110, 120, 61, 169], ['line', 110, 120, 110, 190], ['line', 110, 120, 159, 169]] },
+    { say: 'Lay the slices head to tail.', draw: [['poly', [[210, 170], [228, 110], [246, 170], [264, 110], [282, 170], [300, 110], [318, 170], [336, 110]]]] },
+    { say: 'That is nearly a rectangle, pi r wide and r tall.', draw: [['text', 'πr', 262, 196, 15], ['text', 'r', 342, 144, 15]] },
+    { say: 'So the area is pi r times r: pi r squared.', draw: [['text', 'A = πr²', 214, 60, 24]] } ] }
+};
+function chalkInk(x, [k, ...a], t) {
+  x.beginPath();
+  if (k === 'line' || k === 'arrow') {
+    const [x1, y1, x2, y2] = a, ex = x1 + (x2 - x1) * t, ey = y1 + (y2 - y1) * t;
+    x.moveTo(x1, y1); x.lineTo(ex, ey); x.stroke();
+    if (k === 'arrow' && t >= 1) { const an = Math.atan2(y2 - y1, x2 - x1); x.beginPath(); x.moveTo(x2, y2); x.lineTo(x2 - 9 * Math.cos(an - 0.45), y2 - 9 * Math.sin(an - 0.45)); x.moveTo(x2, y2); x.lineTo(x2 - 9 * Math.cos(an + 0.45), y2 - 9 * Math.sin(an + 0.45)); x.stroke(); }
+  } else if (k === 'poly') { const pts = a[0], n = (pts.length - 1) * t; x.moveTo(...pts[0]);
+    for (let i = 1; i <= Math.ceil(n); i++) { const f = Math.min(1, n - i + 1), [px, py] = pts[i - 1], [qx, qy] = pts[i]; x.lineTo(px + (qx - px) * f, py + (qy - py) * f); } x.stroke();
+  } else if (k === 'curve') { const [x0, y0, cx, cy, x1, y1] = a; x.setLineDash([6, 5]);
+    for (let i = 0; i <= 40 * t; i++) { const s = i / 40, u = 1 - s; x.lineTo(u * u * x0 + 2 * u * s * (2 * cx - (x0 + x1) / 2) + s * s * x1, u * u * y0 + 2 * u * s * (2 * cy - (y0 + y1) / 2) + s * s * y1); }
+    x.stroke(); x.setLineDash([]);
+  } else if (k === 'circle') { x.arc(a[0], a[1], a[2], 0, Math.PI * 2 * t); x.stroke();
+  } else if (k === 'dot') { if (t > 0) { x.arc(a[0], a[1], 4, 0, 7); x.fill(); }
+  } else if (k === 'text') { const [s, tx, ty, size = 20] = a; x.font = `italic ${size}px "Instrument Serif", Georgia, serif`; x.fillText([...s].slice(0, Math.ceil(s.length * t)).join(''), tx, ty); }
+}
+V('demo-chalkboard', { title: 'Chalkboard', w: 490, h: 370, render(c) {
+  c.innerHTML = `<p class="sub">CHALK teaches by talking while it draws. Each lesson step arrives validated, the ink keeps time with the voice, and an interruption stops both. (No voice here: the caption stands in for it.)</p>
+    <div class="cp-row ch-topics">${Object.entries(LESSONS).map(([k, l]) => `<button type="button" class="mbtn" data-k="${k}">${esc(l.title)}</button>`).join('')}</div>
+    <div class="ch">
+      <canvas class="ch-board" width="360" height="248" aria-label="Whiteboard"></canvas>
+      <ol class="ch-log" aria-label="Validated lesson steps"></ol>
+    </div>
+    <p class="ch-say" aria-live="polite">&nbsp;</p>
+    <div class="actions"><button type="button" class="mbtn def ch-stop">Interrupt</button><span class="note ch-state"></span></div>`;
+  const cv = c.querySelector('.ch-board'), x = cv.getContext('2d'), say = c.querySelector('.ch-say'), log = c.querySelector('.ch-log'), stopBtn = c.querySelector('.ch-stop'), state = c.querySelector('.ch-state');
+  let lesson, si = 0, words = 0, paused = false, timer = 0;
+  const redraw = partial => {
+    x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+    x.strokeStyle = x.fillStyle = '#000'; x.lineWidth = 2.5; x.lineCap = x.lineJoin = 'round';
+    lesson.steps.slice(0, si).forEach(s => s.draw.forEach(d => chalkInk(x, d, 1)));
+    if (partial != null && lesson.steps[si]) { const d = lesson.steps[si].draw, n = d.length * partial; d.forEach((p, i) => chalkInk(x, p, Math.max(0, Math.min(1, n - i)))); }
+  };
+  const tick = () => {
+    if (paused || !c.isConnected) return;
+    const s = lesson.steps[si];
+    if (!s) { state.textContent = 'Lesson complete.'; stopBtn.textContent = 'Replay'; return; }
+    if (words === 0) log.insertAdjacentHTML('beforeend', `<li><code>{"step":${si + 1},"draw":${s.draw.length}}</code> <b>✓ valid</b></li>`);
+    const all = s.say.split(' ');
+    words++; say.textContent = all.slice(0, words).join(' ');
+    redraw(Math.min(1, words / all.length));
+    if (words >= all.length) { si++; words = 0; timer = setTimeout(tick, reduceMotion ? 60 : 650); }
+    else timer = setTimeout(tick, reduceMotion ? 20 : 230);
+  };
+  const start = k => {
+    clearTimeout(timer); lesson = LESSONS[k]; si = 0; words = 0; paused = false; log.innerHTML = ''; say.innerHTML = '&nbsp;'; state.textContent = '';
+    stopBtn.textContent = 'Interrupt';
+    c.querySelectorAll('.ch-topics .mbtn').forEach(b => b.classList.toggle('pressed', b.dataset.k === k));
+    redraw(); timer = setTimeout(tick, 400);
+  };
+  stopBtn.addEventListener('click', () => {
+    if (!lesson.steps[si]) return start(Object.keys(LESSONS).find(k => LESSONS[k] === lesson));
+    paused = !paused; clearTimeout(timer);
+    stopBtn.textContent = paused ? 'Carry on' : 'Interrupt';
+    state.textContent = paused ? 'Stopped mid-sentence. The ink already drawn stays exactly where it is.' : '';
+    if (!paused) tick();
+  });
+  c.querySelector('.ch-topics').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) start(b.dataset.k); });
+  start('pythagoras');
+}, closed() {} });
+/* ───────── A small markdown renderer: headings, paragraphs, lists, tables, quotes, code, links,
+   bold and italic. Shared by the MacWrite notes and the text version (tools/text.mjs) ───────── */
+function md(src) {
+  const mdEsc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const inline = t => mdEsc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, l, h) => `<a class="lnk" href="${h}" target="_blank" rel="noopener noreferrer">${l}</a>`);
+  const out = [], lines = src.replace(/\r/g, '').split('\n');
+  for (let i = 0; i < lines.length;) {
+    const l = lines[i];
+    if (/^```/.test(l)) { const code = []; for (i++; i < lines.length && !/^```/.test(lines[i]); i++) code.push(lines[i]); i++; out.push(`<pre class="term">${mdEsc(code.join('\n'))}</pre>`); continue; }
+    const h = /^(#{1,3})\s+(.*)/.exec(l); if (h) { out.push(`<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`); i++; continue; }
+    if (/^\|/.test(l)) { const rows = []; for (; i < lines.length && /^\|/.test(lines[i]); i++) if (!/^\|[\s:|-]+\|$/.test(lines[i])) rows.push(lines[i].split('|').slice(1, -1).map(s => inline(s.trim())));
+      out.push(`<table class="list"><thead><tr>${rows[0].map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(s => `<td>${s}</td>`).join('')}</tr>`).join('')}</tbody></table>`); continue; }
+    if (/^\s*([-*]|\d+\.)\s/.test(l)) { const tag = /^\s*\d/.test(l) ? 'ol' : 'ul', items = []; for (; i < lines.length && /^\s*([-*]|\d+\.)\s/.test(lines[i]); i++) items.push(`<li>${inline(lines[i].replace(/^\s*([-*]|\d+\.)\s/, ''))}</li>`); out.push(`<${tag}>${items.join('')}</${tag}>`); continue; }
+    if (/^>\s?/.test(l)) { const q = []; for (; i < lines.length && /^>\s?/.test(lines[i]); i++) q.push(lines[i].replace(/^>\s?/, '')); out.push(`<blockquote>${inline(q.join(' '))}</blockquote>`); continue; }
+    if (!l.trim()) { i++; continue; }
+    const p = []; for (; i < lines.length && lines[i].trim() && !/^(#|```|\||>|\s*([-*]|\d+\.)\s)/.test(lines[i]); i++) p.push(lines[i]); out.push(`<p>${inline(p.join(' '))}</p>`);
+  }
+  return out.join('');
+}
+/* ───────── Desk accessories: Terminal, Chess, Paint, Mail, Notes, and a screen saver ───────── */
+
+/* ── Terminal: a small shell over the portfolio's contents ── */
+const TERM_FILES = () => ({
+  'about.txt': C.about.join('\n\n'),
+  'now.txt': C.now.items.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n(updated ${C.now.updated})`,
+  'contact.txt': `email     ${C.contact.email}\ngithub    ${C.contact.github.label}\nlinkedin  ${C.contact.linkedin.label}\nbased in  ${C.location}`,
+  'skills.txt': Object.entries(C.skills).map(([k, s]) => `${k}: ${s.items.join(', ')}`).join('\n')
+});
+const TERM_OPEN = { about: 'about-me', resume: 'resume', now: 'now', notes: 'notes', projects: 'projects', contact: 'contact', mail: 'mail', github: 'github',
+  chess: 'chess', paint: 'paint', terminal: 'terminal', finder: 'finder', demos: 'demos', probes: 'demo-probes', race: 'demo-race', testcases: 'demo-testcases', chalkboard: 'demo-chalkboard' };
+const TERM_CMDS = ['help', 'ls', 'cat', 'open', 'whoami', 'date', 'uname', 'echo', 'history', 'clear', 'neofetch', 'exit'];
+V('terminal', { title: 'Terminal', w: 460, h: 290, render(c, win) {
+  c.classList.add('flush', 'tty');
+  c.innerHTML = '<div class="tty-out" aria-live="polite"></div><label class="tty-line"><span class="tty-ps">shane@mac ~ %</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></label>';
+  const out = c.querySelector('.tty-out'), input = c.querySelector('input'), hist = [], born = performance.now();
+  let hi = 0;
+  const print = (t = '') => { out.insertAdjacentHTML('beforeend', `<div>${esc(t) || '&nbsp;'}</div>`); c.scrollTop = c.scrollHeight; };
+  const files = TERM_FILES(), ids = C.projects.map(p => p.id);
+  const run = line => {
+    const [cmd = '', ...args] = line.trim().split(/\s+/), arg = args.join(' ');
+    print(`shane@mac ~ % ${line}`);
+    if (!cmd) return;
+    hist.push(line); hi = hist.length;
+    switch (cmd) {
+      case 'help': print('ls [projects]   list files         cat <file>   print a file'); print('open <thing>    open a window      whoami date uname echo history clear neofetch exit'); break;
+      case 'ls': print(arg.replace(/\/$/, '') === 'projects' ? ids.join('  ') : Object.keys(files).concat('resume.pdf', 'projects/', 'notes/').join('  ')); break;
+      case 'cat': {
+        const k = arg.replace(/^\.\//, ''), p = C.projects.find(p => k === 'projects/' + p.id || k === p.id);
+        if (files[k]) files[k].split('\n').forEach(l => print(l));
+        else if (p) { print(`${p.name} (${p.year}): ${p.kind}`); print(p.summary); p.highlights.forEach(h => print('  * ' + h)); }
+        else if (k === 'resume.pdf') print('resume.pdf is a binary file. Try: open resume');
+        else print(`cat: ${k || '(nothing)'}: no such file`);
+        break;
+      }
+      case 'open': {
+        const id = TERM_OPEN[arg] || (ids.includes(arg) ? 'project-' + arg : null);
+        if (id) { WM.open(id); print(`opening ${arg}…`); } else print(`open: ${arg || '(nothing)'}: try ${Object.keys(TERM_OPEN).slice(0, 6).join(', ')}, or a project`);
+        break;
+      }
+      case 'whoami': print('shane: curious about how intelligent systems work'); break;
+      case 'date': print(new Date().toString()); break;
+      case 'uname': print(args[0] === '-a' ? 'Macintosh 128K System 1.1 (portfolio edition) m68000' : 'Macintosh'); break;
+      case 'echo': print(arg); break;
+      case 'history': hist.forEach((h, i) => print(`${String(i + 1).padStart(4)}  ${h}`)); break;
+      case 'clear': out.innerHTML = ''; break;
+      case 'neofetch': {
+        const art = ['  ________ ', ' |  ____  |', ' | |    | |', ' | |____| |', ' |    ___ |', ' |________|', '  |______| '];
+        const info = [`${C.first.toLowerCase()}@macintosh`, '-'.repeat(16), `Name: ${C.name}`, `Role: ${C.role}`, `Where: ${C.location}`, `Projects: ${C.projects.length}`, `Uptime: ${Math.round((performance.now() - born) / 1000)}s`];
+        art.forEach((a, i) => print(a + '   ' + (info[i] || '')));
+        break;
+      }
+      case 'sudo': print(`${C.first.toLowerCase()} is not in the sudoers file. This incident will be reported.`); break;
+      case 'exit': WM.close(win); break;
+      default: print(`zsh: command not found: ${cmd}`);
+    }
+  };
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { run(input.value); input.value = ''; }
+    else if (e.key === 'ArrowUp' && hi > 0) { e.preventDefault(); input.value = hist[--hi]; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      const parts = input.value.split(' '), last = parts.pop(), pool = parts.length ? [...Object.keys(files), ...Object.keys(TERM_OPEN), ...ids] : TERM_CMDS;
+      const hits = pool.filter(w => w.startsWith(last));
+      if (hits.length === 1) input.value = [...parts, hits[0]].join(' ') + ' ';
+      else if (hits.length > 1) print(hits.join('  '));
+    }
+    e.stopPropagation();
+  });
+  c.addEventListener('pointerup', () => { if (!getSelection().toString()) input.focus({ preventScroll: true }); });
+  print(`System 1.1 · ${new Date().toDateString()}`); print("Type 'help' to see what's here.");
+}, opened(win) { win.content.querySelector('input')?.focus({ preventScroll: true }); } });
+
+/* ── Chess: you play White. The Mac looks three plies ahead, which is a lot of search for a
+   portfolio about a model that plays without any ── */
+const N_OFF = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]], K_OFF = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+const DIAG = [[-1, -1], [-1, 1], [1, -1], [1, 1]], ORTH = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+const onB = (r, f) => r >= 0 && r < 8 && f >= 0 && f < 8;
+function chAttacked(b, sq, byWhite) {
+  const r = sq >> 3, f = sq & 7, at = (nr, nf, set) => onB(nr, nf) && set.includes(b[nr * 8 + nf]);
+  const [P, N, K, BQ, RQ] = byWhite ? ['P', 'N', 'K', 'BQ', 'RQ'] : ['p', 'n', 'k', 'bq', 'rq'], pr = byWhite ? r + 1 : r - 1;
+  if (at(pr, f - 1, P) || at(pr, f + 1, P)) return true;
+  if (N_OFF.some(([dr, df]) => at(r + dr, f + df, N)) || K_OFF.some(([dr, df]) => at(r + dr, f + df, K))) return true;
+  for (const [dirs, set] of [[DIAG, BQ], [ORTH, RQ]]) for (const [dr, df] of dirs) {
+    for (let nr = r + dr, nf = f + df; onB(nr, nf); nr += dr, nf += df) { const ch = b[nr * 8 + nf]; if (ch !== '.') { if (set.includes(ch)) return true; break; } }
+  }
+  return false;
+}
+function chGen(s) {
+  const moves = [], { b, w } = s, own = ch => ch !== '.' && (ch < 'a') === w;
+  for (let i = 0; i < 64; i++) {
+    const p = b[i]; if (!own(p)) continue;
+    const r = i >> 3, f = i & 7, t = p.toLowerCase(), add = (to, x) => moves.push({ from: i, to, ...x });
+    if (t === 'p') {
+      const dir = w ? -1 : 1, last = w ? 0 : 7, one = i + dir * 8, promo = r + dir === last ? { promo: w ? 'Q' : 'q' } : {};
+      if (b[one] === '.') { add(one, promo); if (r === (w ? 6 : 1) && b[one + dir * 8] === '.') add(one + dir * 8, { double: true }); }
+      for (const df of [-1, 1]) if (onB(r + dir, f + df)) { const to = (r + dir) * 8 + f + df; if (b[to] !== '.' && !own(b[to])) add(to, promo); else if (to === s.ep) add(to, { ep: true }); }
+    } else if (t === 'n' || t === 'k') {
+      for (const [dr, df] of t === 'n' ? N_OFF : K_OFF) if (onB(r + dr, f + df)) { const to = (r + dr) * 8 + f + df; if (!own(b[to])) add(to); }
+      if (t === 'k') {
+        const home = w ? 60 : 4, [ks, qs, R] = w ? ['K', 'Q', 'R'] : ['k', 'q', 'r'], safe = (...sq) => sq.every(q => !chAttacked(b, q, !w));
+        if (i === home && s.castle.includes(ks) && b[home + 1] === '.' && b[home + 2] === '.' && b[home + 3] === R && safe(home, home + 1, home + 2)) add(home + 2, { castle: ks });
+        if (i === home && s.castle.includes(qs) && b[home - 1] === '.' && b[home - 2] === '.' && b[home - 3] === '.' && b[home - 4] === R && safe(home, home - 1, home - 2)) add(home - 2, { castle: qs });
+      }
+    } else for (const [dr, df] of t === 'b' ? DIAG : t === 'r' ? ORTH : [...DIAG, ...ORTH]) {
+      for (let nr = r + dr, nf = f + df; onB(nr, nf); nr += dr, nf += df) { const to = nr * 8 + nf; if (own(b[to])) break; add(to); if (b[to] !== '.') break; }
+    }
+  }
+  return moves;
+}
+function chMake(s, m) {
+  const b = s.b.slice(); b[m.to] = m.promo || b[m.from]; b[m.from] = '.';
+  if (m.ep) b[m.to + (s.w ? 8 : -8)] = '.';
+  if (m.castle) { const [rf, rt] = { K: [63, 61], Q: [56, 59], k: [7, 5], q: [0, 3] }[m.castle]; b[rt] = b[rf]; b[rf] = '.'; }
+  let castle = s.castle;
+  for (const [sq, fl] of [[60, 'KQ'], [4, 'kq'], [63, 'K'], [56, 'Q'], [7, 'k'], [0, 'q']]) if (m.from === sq || m.to === sq) castle = castle.replace(new RegExp(`[${fl}]`, 'g'), '');
+  return { b, w: !s.w, castle, ep: m.double ? (m.from + m.to) / 2 : -1 };
+}
+const chLegal = s => chGen(s).filter(m => { const n = chMake(s, m); return !chAttacked(n.b, n.b.indexOf(s.w ? 'K' : 'k'), !s.w); });
+const chInCheck = s => chAttacked(s.b, s.b.indexOf(s.w ? 'K' : 'k'), !s.w);
+/* Material plus a little positional sense (centralized minor pieces, advanced pawns, a tucked-in king) */
+const CH_VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+function chEval(b) {
+  let v = 0;
+  for (let i = 0; i < 64; i++) {
+    const p = b[i]; if (p === '.') continue;
+    const white = p < 'a', t = p.toLowerCase(), r = i >> 3, f = i & 7, adv = white ? 6 - r : r - 1;
+    const centre = 3.5 - Math.max(Math.abs(3.5 - r), Math.abs(3.5 - f));
+    let s = CH_VAL[t] + (t === 'n' || t === 'b' ? centre * 8 : t === 'p' ? adv * 6 + (f > 1 && f < 6 ? centre * 3 : 0) : t === 'q' ? centre * 2 : 0);
+    if (t === 'k') s += (white ? r === 7 : r === 0) && (f < 3 || f > 5) ? 18 : 0;
+    v += white ? s : -s;
+  }
+  return v;
+}
+function chSearch(s, depth, alpha, beta) {
+  const moves = chLegal(s);
+  if (!moves.length) return chInCheck(s) ? -100000 - depth : 0;
+  if (!depth) return (s.w ? 1 : -1) * chEval(s.b);
+  moves.sort((a, b) => (s.b[b.to] !== '.' ? CH_VAL[s.b[b.to].toLowerCase()] : 0) - (s.b[a.to] !== '.' ? CH_VAL[s.b[a.to].toLowerCase()] : 0));
+  for (const m of moves) { const v = -chSearch(chMake(s, m), depth - 1, -beta, -alpha); if (v >= beta) return beta; if (v > alpha) alpha = v; }
+  return alpha;
+}
+function chBest(s) {
+  const moves = chLegal(s).map(m => ({ m, v: -chSearch(chMake(s, m), 2, -1e9, 1e9) + Math.random() * 6 }));
+  return moves.sort((a, b) => b.v - a.v)[0]?.m;
+}
+V('chess', { title: 'Chess', w: 300, h: 372, fixed: true, render(c) {
+  c.innerHTML = '<div class="chess"></div><p class="ch-status" aria-live="polite"></p><div class="actions"><button type="button" class="mbtn chess-new">New Game</button><button type="button" class="mbtn chess-undo">Take Back</button></div>';
+  const host = c.querySelector('.chess'), status = c.querySelector('.ch-status');
+  let s, sel = -1, targets = [], last = null, hist = [], thinking = false, over = false;
+  const draw = () => {
+    host.innerHTML = `<div class="board big" role="grid" aria-label="Chessboard">${s.b.map((ch, i) => `<button type="button" class="sq${((i >> 3) + i) % 2 ? ' dk' : ''}${i === sel ? ' sel' : ''}${targets.some(m => m.to === i) ? ' tgt' : ''}${last && (last.from === i || last.to === i) ? ' last' : ''}" data-sq="${i}" aria-label="${'abcdefgh'[i & 7]}${8 - (i >> 3)}${ch === '.' ? '' : ' ' + PIECE_NAMES[ch]}">${ch === '.' ? '' : `<img src="${PIECES[ch]}" alt="">`}</button>`).join('')}</div>`;
+  };
+  const settle = () => {
+    const moves = chLegal(s), check = chInCheck(s);
+    over = !moves.length || !s.b.some(ch => ch !== '.' && !'Kk'.includes(ch));
+    status.textContent = over ? (!moves.length && check ? (s.w ? 'Checkmate. The Mac wins.' : 'Checkmate. You win!') : 'Draw.') : s.w ? (check ? 'Check! Your move.' : 'Your move. You are White.') : 'The Mac is thinking…';
+    if (!over && !s.w) { thinking = true; setTimeout(() => { const m = chBest(s); if (m) { hist.push(s); s = chMake(s, m); last = m; audio.tick(); } thinking = false; draw(); settle(); }, 260); }
+  };
+  const reset = () => { s = { b: fenCells('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'), w: true, castle: 'KQkq', ep: -1 }; sel = -1; targets = []; last = null; hist = []; draw(); settle(); };
+  host.addEventListener('click', e => {
+    const q = e.target.closest('.sq'); if (!q || thinking || over || !s.w) return;
+    const i = +q.dataset.sq, m = targets.find(m => m.to === i);
+    if (m) { hist.push(s); s = chMake(s, m); last = m; sel = -1; targets = []; audio.tick(); draw(); settle(); return; }
+    sel = s.b[i] !== '.' && s.b[i] < 'a' ? i : -1; targets = sel < 0 ? [] : chLegal(s).filter(m => m.from === sel); draw();
+    host.querySelector(`[data-sq="${i}"]`)?.focus({ preventScroll: true });
+  });
+  c.querySelector('.chess-new').addEventListener('click', reset);
+  c.querySelector('.chess-undo').addEventListener('click', () => { if (thinking || hist.length < 2) return; hist.pop(); s = hist.pop(); sel = -1; targets = []; last = null; over = false; draw(); settle(); });
+  reset();
+} });
+
+/* ── Paint: 1-bit pencil, eraser, line, box, oval, spray and fill, with undo and save ── */
+const PAINT_TOOLS = [['pencil', 'Pencil'], ['eraser', 'Eraser'], ['line', 'Line'], ['box', 'Box'], ['oval', 'Oval'], ['spray', 'Spray'], ['fill', 'Fill']];
+V('paint', { title: 'Paint', w: 440, h: 300, render(c) {
+  c.classList.add('flush');
+  c.innerHTML = `<div class="paint"><div class="p-tools" role="toolbar" aria-label="Tools">${PAINT_TOOLS.map(([k, l]) => `<button type="button" class="mbtn" data-t="${k}">${l}</button>`).join('')}
+    <span class="p-sep"></span><button type="button" class="mbtn p-undo">Undo</button><button type="button" class="mbtn p-clear">Clear</button><button type="button" class="mbtn p-save">Save</button></div>
+    <canvas class="p-can" width="352" height="248" aria-label="Drawing canvas"></canvas></div>`;
+  const cv = c.querySelector('.p-can'), x = cv.getContext('2d', { willReadFrequently: true }), undo = [];
+  let tool = 'pencil', down = false, from = null, snap = null, lastP = null;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+  const setTool = t => { tool = t; c.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('pressed', b.dataset.t === t)); };
+  const pt = e => { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) * cv.width / r.width), Math.floor((e.clientY - r.top) * cv.height / r.height)]; };
+  const dot = (px, py, s, ink) => { x.fillStyle = ink; x.fillRect(px - (s >> 1), py - (s >> 1), s, s); };
+  const line = ([ax, ay], [bx, by], s, ink) => { const n = Math.max(Math.abs(bx - ax), Math.abs(by - ay), 1); for (let i = 0; i <= n; i++) dot(Math.round(ax + (bx - ax) * i / n), Math.round(ay + (by - ay) * i / n), s, ink); };
+  const shape = (a, b) => {
+    x.putImageData(snap, 0, 0);
+    if (tool === 'line') return line(a, b, 2, '#000');
+    const [x0, x1] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])], [y0, y1] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
+    if (tool === 'box') { line([x0, y0], [x1, y0], 2, '#000'); line([x1, y0], [x1, y1], 2, '#000'); line([x1, y1], [x0, y1], 2, '#000'); line([x0, y1], [x0, y0], 2, '#000'); return; }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2, n = Math.max(24, (rx + ry) * 2);
+    let p = [cx + rx, cy]; for (let i = 1; i <= n; i++) { const a2 = i / n * Math.PI * 2, q = [Math.round(cx + rx * Math.cos(a2)), Math.round(cy + ry * Math.sin(a2))]; line(p, q, 2, '#000'); p = q; }
+  };
+  const fill = ([sx, sy]) => {
+    const im = x.getImageData(0, 0, cv.width, cv.height), d = im.data, W = cv.width, H = cv.height, at = (px, py) => d[(py * W + px) * 4] > 127;
+    if (!at(sx, sy)) return;
+    const stack = [[sx, sy]];
+    while (stack.length) {
+      const [px, py] = stack.pop(); if (px < 0 || py < 0 || px >= W || py >= H || !at(px, py)) continue;
+      const k = (py * W + px) * 4; d[k] = d[k + 1] = d[k + 2] = 0;
+      stack.push([px + 1, py], [px - 1, py], [px, py + 1], [px, py - 1]);
+    }
+    x.putImageData(im, 0, 0);
+  };
+  cv.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    e.preventDefault(); cv.setPointerCapture?.(e.pointerId);
+    undo.push(x.getImageData(0, 0, cv.width, cv.height)); if (undo.length > 20) undo.shift();
+    down = true; from = lastP = pt(e); snap = undo[undo.length - 1];
+    if (tool === 'fill') { fill(from); down = false; } else if (tool === 'pencil' || tool === 'eraser') dot(...from, tool === 'eraser' ? 8 : 2, tool === 'eraser' ? '#fff' : '#000');
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!down) return;
+    const p = pt(e);
+    if (tool === 'pencil' || tool === 'eraser') line(lastP, p, tool === 'eraser' ? 8 : 2, tool === 'eraser' ? '#fff' : '#000');
+    else if (tool === 'spray') for (let i = 0; i < 12; i++) { const a = Math.random() * 7, r = Math.random() * 10; dot(Math.round(p[0] + Math.cos(a) * r), Math.round(p[1] + Math.sin(a) * r), 1, '#000'); }
+    else shape(from, p);
+    lastP = p;
+  });
+  ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { down = false; }));
+  c.querySelector('.p-tools').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t) setTool(b.dataset.t);
+    else if (b.classList.contains('p-undo') && undo.length) x.putImageData(undo.pop(), 0, 0);
+    else if (b.classList.contains('p-clear')) { undo.push(x.getImageData(0, 0, cv.width, cv.height)); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); }
+    else if (b.classList.contains('p-save')) cv.toBlob(blob => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'drawing.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+  });
+  setTool('pencil');
+} });
+
+/* ── Mail: writes the message in the visitor's own email app ── */
+V('mail', { title: 'New Message', w: 400, h: 300, render(c) {
+  c.innerHTML = `<form class="mail">
+    <div class="m-row"><span>To:</span><b>${esc(C.name)}</b></div>
+    <label class="m-row"><span>Subject:</span><input type="text" name="subject" required value="Hello from your Macintosh"></label>
+    <textarea class="np" name="body" aria-label="Message" required placeholder="Write your message…"></textarea>
+    <div class="actions"><button type="submit" class="mbtn def">Send</button><button type="button" class="mbtn m-copy">Copy Address</button></div>
+    <p class="note" aria-live="polite">Send opens your email app with this message filled in.</p></form>`;
+  const f = c.querySelector('form'), note = c.querySelector('.note');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const body = f.body.value.trim(); if (!body) { note.textContent = 'Write a message first.'; f.body.focus(); return; }
+    const a = document.createElement('a');
+    a.href = `mailto:${C.contact.email}?subject=${encodeURIComponent(f.subject.value)}&body=${encodeURIComponent(body + '\n\n(Sent from shanesarosh.xyz)')}`;
+    a.click(); note.textContent = 'Opening your email app…'; audio.tick();
+  });
+  c.querySelector('.m-copy').addEventListener('click', async () => { note.textContent = (await copyEmail(note)) ? `Copied ${C.contact.email}.` : 'Address selected. Press ⌘C to copy it.'; });
+}, opened(win) { win.content.querySelector('textarea')?.focus({ preventScroll: true }); } });
+
+/* ── Notes: MacWrite-style documents, written as markdown in /notes and fetched on open (md() is in md.js) ── */
+V('notes', { title: 'Notes', w: 420, h: 220, render(c) {
+  c.innerHTML = `<div class="finderhead"><span>${C.notes.length} document${C.notes.length === 1 ? '' : 's'}</span><span>MacWrite</span></div>
+    <table class="list"><thead><tr><th>Title</th><th class="num">Date</th></tr></thead><tbody>${C.notes.map(n => `<tr class="row" tabindex="0" data-slug="${n.slug}"><td><b>${esc(n.title)}</b><br><span class="sub">${esc(n.summary)}</span></td><td class="num">${esc(n.date)}</td></tr>`).join('')}</tbody></table>
+    <p class="note">Click once to select, again to open.</p>`;
+  c.querySelectorAll('.row').forEach(r => {
+    const go = () => WM.open('note-' + r.dataset.slug, { from: r.getBoundingClientRect() });
+    r.addEventListener('click', () => { if (r.classList.contains('sel')) return go(); c.querySelectorAll('.row').forEach(x => x.classList.toggle('sel', x === r)); });
+    r.addEventListener('dblclick', go); r.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  });
+} });
+C.notes.forEach(n => V('note-' + n.slug, { title: n.title, w: 480, h: 360, render(c) {
+  c.classList.add('macwrite');
+  c.innerHTML = '<div class="ruler" aria-hidden="true"></div><div class="mw-body"><p class="note">Opening…</p></div>';
+  fetch(`/notes/${n.slug}.md`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => { c.querySelector('.mw-body').innerHTML = md(t); })
+    .catch(() => { c.querySelector('.mw-body').innerHTML = `<p>This document couldn't be opened. <a class="lnk" href="/text/#${n.slug}">Read it in the text version</a>.</p>`; });
+} }));
+
+/* ── Screen saver: a 1-bit starfield after a few minutes idle, or from the Special menu ── */
+const saver = (() => {
+  let el = null, raf = 0, idle = 0, since = 0;
+  function start() {
+    if (el || power !== 'on') return;
+    el = document.createElement('canvas'); el.className = 'saver'; el.width = 320; el.height = 214; inner.append(el);
+    const x = el.getContext('2d'), stars = Array.from({ length: 140 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 90 + 10 }));
+    const frame = () => {
+      raf = requestAnimationFrame(frame);
+      x.fillStyle = '#000'; x.fillRect(0, 0, 320, 214); x.fillStyle = '#fff';
+      for (const s of stars) {
+        s.z -= reduceMotion ? 0 : 0.9; if (s.z < 1) { s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; s.z = 100; }
+        const k = 90 / s.z, px = 160 + s.x * k * 60, py = 107 + s.y * k * 60;
+        if (px >= 0 && px < 320 && py >= 0 && py < 214) x.fillRect(px | 0, py | 0, s.z < 30 ? 2 : 1, s.z < 30 ? 2 : 1);
+      }
+    };
+    frame(); since = performance.now(); HQ.dim(true);
+  }
+  function stop() { if (!el) return; cancelAnimationFrame(raf); el.remove(); el = null; HQ.dim(false); }
+  function poke() {
+    if (el && performance.now() - since < 900) return; /* grace for the click that started it */
+    stop(); clearTimeout(idle);
+    if (!reduceMotion) idle = setTimeout(() => { if (power === 'on' && (view.zoomed || view.mobile) && !$('.modal') && !document.hidden) start(); }, 150000);
+  }
+  ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(n => addEventListener(n, poke, { passive: true, capture: true }));
+  poke();
+  return { start, stop };
+})();
 /* ───────── The menu bar: the only way around ───────── */
 const go = id => o => WM.open(id, o);
 WM.setMenus([
   { apple: true, title: 'Apple', items: [
     { label: 'About This Portfolio…', act: go('about-portfolio') }, '-',
+    { label: 'Terminal', key: 'E', act: go('terminal') }, { label: 'Chess', act: go('chess') }, { label: 'Paint', act: go('paint') },
     { label: 'Note Pad', act: go('notepad') }, { label: 'Puzzle', act: go('puzzle') }, { label: 'Control Panel', act: go('control') }] },
   { title: 'File', items: [
-    { label: 'About Me', key: 'I', act: go('about-me') }, { label: 'Résumé', act: go('resume') }, '-',
+    { label: 'About Me', key: 'I', act: go('about-me') }, { label: 'Now…', act: go('now') }, { label: 'Résumé', act: go('resume') },
+    { label: 'Notes…', key: 'N', act: go('notes') }, '-',
+    { label: 'Open Portfolio Disk', key: 'O', act: go('finder') }, '-',
     { label: 'Close Window', act: () => WM.closeActive(), enabled: WM.hasActive },
     { label: 'Close All', act: () => WM.closeAll(), enabled: () => WM.count() > 0 }, '-',
     { label: 'Print…', disabled: true }] },
   { title: 'Projects', items: [
     ...C.projects.map((p, i) => ({ label: p.name, key: i < 9 ? String(i + 1) : undefined, act: go('project-' + p.id) })), '-',
-    { label: 'All Projects…', key: 'P', act: go('projects') }] },
+    { label: 'All Projects…', key: 'P', act: go('projects') }, '-',
+    ...C.projects.filter(p => p.demo).map(p => ({ label: DEMO_NAMES[p.demo] + '…', act: go('demo-' + p.demo) }))] },
   { title: 'Work', items: [
     ...C.work.map((j, i) => ({ label: j.company, act: go('work-' + i) })), '-',
     { label: 'Timeline…', key: 'T', act: go('timeline') }, { label: 'Education…', act: go('education') }] },
@@ -1642,7 +2570,7 @@ WM.setMenus([
     ...Object.keys(C.skills).map(k => ({ label: k + '…', act: go('skills-' + slug(k)) })), '-',
     { label: 'Areas of Interest…', act: go('learning') }] },
   { title: 'Contact', items: [
-    { label: 'Contact Card…', key: 'K', act: go('contact') },
+    { label: 'Contact Card…', key: 'K', act: go('contact') }, { label: 'Send a Message…', key: 'M', act: go('mail') },
     { label: 'Copy Email Address', act: async () => {
       const ok = await copyEmail();
       WM.alert({ icon: 'note', html: ok ? `Copied <b>${esc(C.contact.email)}</b> to the clipboard.` : `Couldn't reach the clipboard. The address is <b>${esc(C.contact.email)}</b>.` });
@@ -1650,22 +2578,51 @@ WM.setMenus([
     { label: 'GitHub Profile…', key: 'G', act: go('github') }, { label: 'Availability…', act: () => WM.alert({ icon: 'note', html: `<b>Availability</b><br>${esc(C.contact.availability)}` }) }] },
   { title: 'Special', items: [
     { label: 'Clean Up Windows', act: () => WM.cleanUp(), enabled: () => WM.count() > 0 }, '-',
+    { label: 'Screen Saver', act: () => saver.start() },
     { label: 'Step Back', key: '.', act: () => setZoom(false), enabled: () => !view.mobile }, '-',
     { label: 'Restart', act: () => shutDown(true) }, { label: 'Shut Down', act: () => shutDown(false) }] }
 ]);
 
+/* ───────── Deep links: #about-me, #searchless-chess, #terminal … open that window ───────── */
+const ROUTE_ALIAS = { about: 'about-me', work: 'timeline', cv: 'resume', message: 'mail' };
+function routeTo(hash) {
+  const k = decodeURIComponent(String(hash).replace(/^#\/?/, '')).toLowerCase(), id = ROUTE_ALIAS[k] || k;
+  if (!k) return null;
+  return WM.VIEWS.has(id) ? id : WM.VIEWS.has('project-' + id) ? 'project-' + id : null;
+}
+const hashOf = id => '#' + (id.startsWith('project-') ? id.slice(8) : id);
+/* The address follows the front window, so any view can be linked from a résumé or a message */
+const seen = new Set();
+WM.onFront(id => {
+  try { history.replaceState(null, '', id ? hashOf(id) : location.pathname + location.search); } catch (e) {}
+  /* With analytics on, count each window the first time it opens: which projects people read */
+  if (id && !seen.has(id)) { seen.add(id); window.goatcounter?.count?.({ path: hashOf(id), title: WM.VIEWS.get(id)?.title, event: true }); }
+});
+if (C.analytics) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${C.analytics}.goatcounter.com/count`; document.head.append(s);
+}
+addEventListener('hashchange', () => { const id = routeTo(location.hash); if (id && WM.frontId() !== id) launch(id); });
+
 /* ───────── Boot the page ───────── */
 $('#icon-disk img').src = SPR.disk;
 $('#icon-trash img').src = SPR.trash;
-WM.iconBehavior('icon-disk', () => WM.alert({ icon: 'note', html: `The <b>Portfolio</b> disk opens from the menu bar. Try <b>Projects</b>, or <b>File ▸ About Me</b>.`, buttons: [{ label: 'OK' }, { label: 'Open Projects', def: true, act: () => WM.openMenuByTitle('Projects') }] }));
+WM.iconBehavior('icon-disk', o => WM.open('finder', o));
 WM.iconBehavior('icon-trash', () => WM.alert({ icon: 'caution', html: 'The Trash is empty. Everything here shipped.' }));
 $('#plac-name').textContent = $('#ph-name').textContent = C.name;
 $('#plac-role').textContent = $('#ph-role').textContent = C.role;
+/* Reach Shane without switching anything on: on the museum label, and on the phone's start screen */
+const quickLinks = `<a href="/resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="mailto:${esc(C.contact.email)}">Email</a>`
+  + `<a href="${esc(C.contact.github.href)}" target="_blank" rel="noopener">GitHub</a><a href="/text/">Text version</a>`;
+$('#plac-links').innerHTML = $('#ph-links').innerHTML = quickLinks;
+$('#ph-links').addEventListener('click', e => e.stopPropagation());
 screenEl.style.cursor = `url("${SPR.arrow}") 1 1, default`;
 applyPrefs();
+if (store.get('visited', false)) wake();
 updatePlacard();
 layout(false);
 if (view.mobile || prefs.gfx !== 'high') requestAnimationFrame(lightsUp);
+{ const id = routeTo(location.hash); if (id) launch(id); }
 </script>
 <script type="module">
 /* ───────── High graphics: a physically lit WebGL studio (three.js) ─────────
@@ -1673,7 +2630,7 @@ if (view.mobile || prefs.gfx !== 'high') requestAnimationFrame(lightsUp);
    and shifts its lens, so the CRT always projects to an upright rectangle
    and the HTML screen can be pinned onto it with a plain 2D transform. */
 let THREE, RoundedBoxGeometry, EffectComposer, FullScreenQuad, UnrealBloomPass, ShaderPass, RectAreaLightUniformsLib;
-const G = { cur: null, anim: null, perf: [], dpr: 1, w: 0, h: 0, t: 0, glow: 0, zoomDim: 1, lamp: 0, litAt: 0, hover: 0, ptr: null, screenOn: false, dirty: true, keys: new Map(),
+const G = { cur: null, anim: null, perf: [], dpr: 1, w: 0, h: 0, t: 0, glow: 0, zoomDim: 1, lamp: 0, litAt: 0, lampOn: true, offAt: 0, lampFrom: 1, weather: 0, hot: null, hover: 0, ptr: null, dimK: 0, dimTo: 0, screenOn: false, dirty: true, keys: new Map(),
   par: { x: 0, y: 0, tx: 0, ty: 0, w: 0, on: !reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches } };
 const U = { time: { value: 0 } };
 const hqWrap = document.createElement('div');
@@ -1767,6 +2724,7 @@ function blob(w, d, x, z, opacity = 0.55) {
   });
   const m = mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: G.blobTex, transparent: true, opacity, depthWrite: false, color: 0x000000 }), x, 0.0007, z, null, false);
   m.rotation.x = -Math.PI / 2;
+  m.userData.nopick = true;
   m.renderOrder = 1;
   return m;
 }
@@ -1828,38 +2786,62 @@ const approach = (v, to, k) => { const n = v + (to - v) * k; return Math.abs(to 
 const LAMP_ON = [[0, 0], [0.07, 0.55], [0.12, 0.08], [0.2, 0.7], [0.25, 0.25], [0.34, 0.85], [0.9, 1]];
 function lampLevel() {
   if (!G.litAt) return 0;
+  if (!G.lampOn) return Math.max(0, G.lampFrom * (1 - (performance.now() - G.offAt) / 160));
   const t = (performance.now() - G.litAt) / 1000;
   if (reduceMotion || t >= 0.9) return 1;
   let i = 1; while (LAMP_ON[i][0] < t) i++;
   const [t0, a] = LAMP_ON[i - 1], [t1, b] = LAMP_ON[i];
   return a + (b - a) * (t - t0) / (t1 - t0);
 }
-/* Is the pointer over the Mac? (its front face, projected; the camera never rotates) */
-function overMac() {
-  if (!G.ptr || view.zoomed || G.anim) return false;
-  const v = G._hv || (G._hv = new THREE.Vector3());
-  v.set(-0.122, 0.006, 0.017).project(G.camera); const x0 = (v.x + 1) / 2 * G.w, y1 = (1 - v.y) / 2 * G.h;
-  v.set(0.122, 0.356, 0.017).project(G.camera); const x1 = (v.x + 1) / 2 * G.w, y0 = (1 - v.y) / 2 * G.h;
-  return G.ptr.x > x0 && G.ptr.x < x1 && G.ptr.y > y0 && G.ptr.y < y1;
+/* ───────── The desk: things to click besides the Mac ───────── */
+const WEATHER = [
+  { wet: 1, night: 0, dawn: 0, light: '#8594c4', lux: 1.3, tip: 'Clear the sky' },
+  { wet: 0, night: 1, dawn: 0, light: '#5d6ba6', lux: 0.7, tip: 'Wait for sunrise' },
+  { wet: 0, night: 0, dawn: 1, light: '#ffd0a4', lux: 2.4, tip: 'Bring back the rain' }];
+const DESK = {
+  mac() { if (view.zoomed) return; if (power === 'off') powerOn(); else setZoom(true); },
+  lamp() { if (G.lampOn) { G.lampOn = false; G.offAt = performance.now(); G.lampFrom = G.lamp; } else { G.lampOn = true; G.litAt = performance.now(); } audio.tick(); },
+  window() { G.weather = (G.weather + 1) % WEATHER.length; HQ.rainy = G.weather === 0; audio.tick(); },
+  floppy() { if (G.disk.anim) return; if (G.disk.inside) return launch('projects'); moveDisk(true, () => { audio.floppy(); launch('projects'); }); },
+  mug: () => launch('now'),
+  poster: () => launch('about-me')
+};
+const TIPS = { mac: () => power === 'off' ? 'Switch on the Macintosh' : 'Sit down at the Macintosh', lamp: () => G.lampOn ? 'Switch off the lamp' : 'Switch on the lamp',
+  window: () => WEATHER[G.weather].tip, floppy: () => G.disk.inside ? 'Open the Portfolio disk' : 'Insert the Portfolio disk', mug: () => "What I'm up to", poster: () => 'About me' };
+function pickAt(x, y) {
+  const rc = G._rc || (G._rc = new THREE.Raycaster()), v = G._pv || (G._pv = new THREE.Vector2());
+  v.set(x / G.w * 2 - 1, 1 - y / G.h * 2); rc.setFromCamera(v, G.camera);
+  const k = rc.intersectObjects(G.pickables, false)[0]?.object.userData.pick, act = k === 'keyboard' || k === 'mouse' ? 'mac' : k;
+  return DESK[act] ? act : null;
+}
+function setHot(k) {
+  if (k === G.hot) return;
+  G.hot = k; G.renderer.domElement.style.cursor = k ? 'pointer' : 'default';
+  G.tip.textContent = k ? TIPS[k]() : ''; G.tip.classList.toggle('on', !!k);
 }
 /* Returns true while a fade (screen glow, lamp, hover, zoom dimming, vignette) is still moving */
 function updateLights(dt, idle) {
-  const u = G.finalPass.uniforms, before = G.glow + G.zoomDim + G.lamp + G.hover + u.vig.value, k3 = Math.min(1, dt * 3);
+  const u = G.finalPass.uniforms, before = G.glow + G.zoomDim + G.lamp + G.hover + G.dimK + u.vig.value, k3 = Math.min(1, dt * 3);
   G.glow = approach(G.glow, G.screenOn ? 1 : 0, Math.min(1, dt * 5));
   G.zoomDim = approach(G.zoomDim, view.zoomed ? 0.5 : 1, k3);
   G.lamp = lampLevel();
   /* Pointing at a switched-off Mac wakes a faint standby shimmer in the glass */
-  G.hover = approach(G.hover, !G.screenOn && overMac() ? 1 : 0, Math.min(1, dt * 6));
+  G.hover = approach(G.hover, !G.screenOn && G.hot === 'mac' ? 1 : 0, Math.min(1, dt * 6));
   G.M.crt.emissive.setRGB(0.003 + 0.016 * G.hover, 0.004 + 0.021 * G.hover, 0.0034 + 0.02 * G.hover);
   u.vig.value = approach(u.vig.value, view.zoomed ? 0.4 : 1, k3);
-  const f = (idle ? 1 : 1 + (Math.random() - 0.5) * 0.03) * G.zoomDim, g = G.glow * f;
+  G.dimK = approach(G.dimK, G.dimTo, k3); /* a black screen saver barely lights the room */
+  const W = WEATHER[G.weather], ru = G.rainU, kw = Math.min(1, dt * 1.4), sky0 = ru.wet.value + ru.night.value + ru.dawn.value;
+  ru.wet.value = approach(ru.wet.value, W.wet, kw); ru.night.value = approach(ru.night.value, W.night, kw); ru.dawn.value = approach(ru.dawn.value, W.dawn, kw);
+  G.winLight.intensity = approach(G.winLight.intensity, W.lux, kw); G.winLight.color.lerp(G._wc || (G._wc = new THREE.Color()).set(W.light), kw);
+  const skyMoving = ru.wet.value + ru.night.value + ru.dawn.value !== sky0;
+  const f = (idle ? 1 : 1 + (Math.random() - 0.5) * 0.03) * G.zoomDim * (1 - 0.88 * G.dimK), g = G.glow * f;
   G.screenLight.intensity = 2.4 * g;
   G.glowMat.color.setRGB(1.06 * g, 1.13 * g, 1.17 * g);
-  G.haloMat.opacity = 0.42 * G.glow * (0.35 + 0.65 * G.zoomDim);
+  G.haloMat.opacity = 0.42 * G.glow * (0.35 + 0.65 * G.zoomDim) * (1 - 0.9 * G.dimK);
   G.glowMesh.visible = G.haloMesh.visible = G.glow > 0.01;
   G.setLamp(G.lamp);
   u.time.value = G.t;
-  return G.glow + G.zoomDim + G.lamp + G.hover + u.vig.value !== before;
+  return skyMoving || G.glow + G.zoomDim + G.lamp + G.hover + G.dimK + u.vig.value !== before;
 }
 /* Eases the pointer offset; true while the camera is still moving */
 function parallax(dt) {
@@ -1890,6 +2872,12 @@ function tick(now) {
   }
   const drift = parallax(dt);
   if (drift || G.applied !== G.cur) { applyCamera(withParallax(G.cur)); placeScreen(); G.applied = G.cur; }
+  if (G.disk.anim) stepDisk(now);
+  /* The desk mouse follows yours, a centimetre or so */
+  const mx = G.mouseHome.x + G.par.x * 0.014 * G.par.w, mz = G.mouseHome.z + G.par.y * 0.012 * G.par.w;
+  if (Math.abs(mx - G.mouseG.position.x) + Math.abs(mz - G.mouseG.position.z) > 2e-4) { G.mouseG.position.set(mx, G.mouseHome.y, mz); G.renderer.shadowMap.needsUpdate = true; }
+  if (view.zoomed || G.anim || !G.ptr) setHot(null);
+  else if (G.ptrMoved || drift) { G.ptrMoved = false; setHot(pickAt(G.ptr.x, G.ptr.y)); }
   /* Zoomed in, the room is out of view: render only while something changes */
   const idle = view.zoomed && !G.anim, fading = updateLights(dt, idle);
   if (idle && !fading && !drift && !G.dirty) return;
@@ -1899,11 +2887,15 @@ function tick(now) {
 }
 addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
-  G.ptr = { x: e.clientX, y: e.clientY };
+  /* Only the room itself is hoverable, not the label or buttons floating over it */
+  G.ptr = G.renderer && e.target === G.renderer.domElement ? { x: e.clientX, y: e.clientY } : null; G.ptrMoved = true;
+  if (G.tip) G.tip.style.transform = `translate(${e.clientX + 16}px,${e.clientY + 18}px)`;
   G.par.tx = Math.max(-1, Math.min(1, e.clientX / innerWidth * 2 - 1));
   G.par.ty = Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1));
 }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => { G.par.tx = G.par.ty = 0; G.ptr = null; });
+/* A touch or a pen has no hover: pick on the tap itself */
+addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') G.ptr = null; }, { passive: true });
 
 /* ───────── Hooks the rest of the page calls ───────── */
 function hqApi() {
@@ -1939,6 +2931,8 @@ function hqApi() {
     },
     lightsUp() { if (!G.litAt) G.litAt = performance.now(); },
     power(on) { G.screenOn = on; },
+    dim(on) { G.dimTo = on ? 1 : 0; },
+    eject() { if (G.disk.inside && !G.disk.anim) moveDisk(false); },
     key(code, down) {
       const k = G.keys.get(code); if (!k) return;
       G._m = G._m || new THREE.Matrix4();
@@ -2011,10 +3005,10 @@ const VS_UV = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatr
    drop is a tiny lens showing a sharp, upside-down copy of the city. */
 function rainMaterial(aspect) {
   return new THREE.ShaderMaterial({
-    uniforms: { time: U.time, asp: { value: aspect } },
+    uniforms: { time: U.time, asp: { value: aspect }, wet: { value: 1 }, night: { value: 0 }, dawn: { value: 0 } },
     vertexShader: VS_UV,
     fragmentShader: `
-uniform float time; uniform float asp; varying vec2 vUv;
+uniform float time; uniform float asp; uniform float wet, night, dawn; varying vec2 vUv;
 ${GLSL_NOISE}
 vec3 h3(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); q+=dot(q,q.yxz+33.33); return fract((q.xxy+q.yzz)*q.zyx); }
 float skyH(float x, float dens, float base, float amp, float seed, float soft){
@@ -2048,16 +3042,25 @@ vec3 traffic(vec2 p, float blur){
 vec3 city(vec2 p, float blur){
   float bw=mix(.003,.035,blur), soft=mix(.04,.5,blur);
   vec3 col=mix(vec3(.42,.2,.13),vec3(.02,.03,.075),smoothstep(.12,.55,p.y));
-  col+=vec3(.16,.07,.04)*fbm(vec2(p.x*2.2+time*.006,p.y*4.))*smoothstep(.7,.2,p.y);
+  /* the weather: night drains the dusk glow; sunrise brings a gold horizon under a blue sky */
+  col=mix(col,mix(vec3(.05,.045,.08),vec3(.007,.009,.026),smoothstep(.1,.5,p.y)),night);
+  vec3 dsk=mix(vec3(.95,.4,.14),vec3(.92,.56,.4),smoothstep(.02,.16,p.y));
+  dsk=mix(dsk,vec3(.66,.6,.7),smoothstep(.16,.36,p.y)); dsk=mix(dsk,vec3(.3,.46,.8),smoothstep(.36,.62,p.y));
+  dsk+=vec3(1.,.55,.22)*smoothstep(.24,0.,length((p-vec2(.74*asp,.08))*vec2(1.,1.7)))*.85;
+  col=mix(col,dsk,dawn);
+  col+=vec3(.16,.07,.04)*fbm(vec2(p.x*2.2+time*.006,p.y*4.))*smoothstep(.7,.2,p.y)*(1.-night)*(1.-dawn*.5);
+  vec2 sg=floor(p*vec2(150.,150.)); float star=step(.9965,hq_h2(sg))*smoothstep(.42,.85,p.y)*(.6+.4*sin(time*2.+hq_h2(sg+7.)*40.));
+  col+=vec3(.85,.88,1.)*star*night*(1.-wet)*.8;
+  float lamps=1.-.92*dawn;
   float fh=skyH(p.x,9.,.2,.2,3.,soft);
-  col=mix(col,vec3(.07,.055,.09),smoothstep(fh+bw,fh-bw,p.y)*.92);
+  col=mix(col,mix(vec3(.07,.055,.09),vec3(.5,.3,.22),dawn),smoothstep(fh+bw,fh-bw,p.y)*.92);
   float nh=skyH(p.x,4.5,.09,.15,7.,soft);
-  col=mix(col,vec3(.014,.016,.024),smoothstep(nh+bw,nh-bw,p.y));
-  col+=bokeh(p,blur,.028,1.,9.,.2,.2,3.)*.4;
-  col+=bokeh(p,blur,.045,2.,4.5,.09,.15,7.);
-  col+=vec3(1.,.5,.22)*smoothstep(.07,0.,p.y)*.28;
-  for(int k=0;k<3;k++){ float fk=float(k); vec2 c=vec2((.12+.34*fk)*asp,.055+.012*fk); col+=vec3(1.,.7,.35)*smoothstep(mix(.008,.04,blur),0.,length(p-c))*mix(2.,.6,blur); }
-  col+=traffic(p,blur);
+  col=mix(col,mix(vec3(.014,.016,.024),vec3(.13,.085,.07),dawn),smoothstep(nh+bw,nh-bw,p.y));
+  col+=bokeh(p,blur,.028,1.,9.,.2,.2,3.)*.4*lamps;
+  col+=bokeh(p,blur,.045,2.,4.5,.09,.15,7.)*lamps;
+  col+=vec3(1.,.5,.22)*smoothstep(.07,0.,p.y)*.28*lamps;
+  for(int k=0;k<3;k++){ float fk=float(k); vec2 c=vec2((.12+.34*fk)*asp,.055+.012*fk); col+=vec3(1.,.7,.35)*smoothstep(mix(.008,.04,blur),0.,length(p-c))*mix(2.,.6,blur)*lamps; }
+  col+=traffic(p,blur)*lamps;
   vec2 av=vec2(.61*asp,skyH(.61*asp,9.,.2,.2,3.,0.)+.012);
   col+=vec3(1.,.08,.04)*smoothstep(mix(.004,.022,blur),0.,length(p-av))*step(.55,fract(time*.45))*2.;
   return col;
@@ -2086,10 +3089,14 @@ Drop slide(vec2 st, float t, float cols, float seed, out float trail, out Drop t
 void main(){
   vec2 uv=vUv, st=vec2(uv.x*asp,uv.y);
   float t1, t2; Drop d1, d2;
-  Drop D=beads(st,48.,1.); D=pick(D,beads(st+3.7,30.,2.));
-  D=pick(D,slide(st,time,16.,1.,t1,d1)); D=pick(D,d1);
-  D=pick(D,slide(st,time*1.07,23.,2.,t2,d2)); D=pick(D,d2);
-  float trail=max(t1,t2);
+  Drop D; D.m=0.; t1=0.; t2=0.;
+  if(wet>.01){
+    D=beads(st,48.,1.); D=pick(D,beads(st+3.7,30.,2.));
+    D=pick(D,slide(st,time,16.,1.,t1,d1)); D=pick(D,d1);
+    D=pick(D,slide(st,time*1.07,23.,2.,t2,d2)); D=pick(D,d2);
+    D.m*=wet;
+  }
+  float trail=max(t1,t2)*wet;
   vec3 col=city(st,1.);
   if(D.m>.002){
     /* each drop is a tiny fisheye: it holds the whole street, upside down, lights at the top */
@@ -2102,7 +3109,7 @@ void main(){
     lens+=vec3(.55,.66,1.)*smoothstep(.22,0.,length(D.n-vec2(-.42,-.46)))*.1;
     col=mix(col,lens,D.m);
   }
-  float fog=(1.-D.m)*(1.-trail*.85)*(.42+.3*smoothstep(.45,0.,uv.y));
+  float fog=(1.-D.m)*(1.-trail*.85)*(.42+.3*smoothstep(.45,0.,uv.y))*(.3+.7*wet)*(1.-.5*dawn*(1.-wet));
   col=mix(col,col*.72+vec3(.022,.024,.032),fog);
   float edge=smoothstep(0.,.04,uv.x)*smoothstep(1.,.96,uv.x)*smoothstep(0.,.03,uv.y)*smoothstep(1.,.97,uv.y);
   col*=mix(.6,1.,edge);
@@ -2294,10 +3301,11 @@ function buildRoom() {
   mesh(new THREE.BoxGeometry(WW + 0.08, 0.028, RD + 0.06), M.plaster, CX, Y0 - 0.014, rz + 0.03);
   const FZ = -0.6, fp = 0.034, fd = 0.03;
   [[X0 + fp / 2, CY, fp, WH], [X1 - fp / 2, CY, fp, WH], [CX, Y1 - fp / 2, WW, fp], [CX, Y0 + fp / 2, WW, fp]]
-    .forEach(([x, y, w, h]) => mesh(new THREE.BoxGeometry(w, h, fd), M.steel, x, y, FZ));
-  for (let i = 1; i < 3; i++) mesh(new THREE.BoxGeometry(0.018, WH, fd * 0.8), M.steel, X0 + WW * i / 3, CY, FZ);
-  for (let i = 1; i < 4; i++) mesh(new THREE.BoxGeometry(WW, 0.018, fd * 0.8), M.steel, CX, Y0 + WH * i / 4, FZ);
-  mesh(new THREE.PlaneGeometry(WW - 0.01, WH - 0.01), rainMaterial(WW / WH), CX, CY, FZ - 0.008, null, false);
+    .forEach(([x, y, w, h]) => { mesh(new THREE.BoxGeometry(w, h, fd), M.steel, x, y, FZ).userData.pick = 'window'; });
+  for (let i = 1; i < 3; i++) mesh(new THREE.BoxGeometry(0.018, WH, fd * 0.8), M.steel, X0 + WW * i / 3, CY, FZ).userData.pick = 'window';
+  for (let i = 1; i < 4; i++) mesh(new THREE.BoxGeometry(WW, 0.018, fd * 0.8), M.steel, CX, Y0 + WH * i / 4, FZ).userData.pick = 'window';
+  const glass = mesh(new THREE.PlaneGeometry(WW - 0.01, WH - 0.01), rainMaterial(WW / WH), CX, CY, FZ - 0.008, null, false);
+  G.rainU = glass.material.uniforms; glass.userData.pick = 'window';
   mesh(new RoundedBoxGeometry(3.4, 0.04, 0.95, 2, 0.006), M.wood, 0, -0.02, -0.025).castShadow = false;
   const fl = mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: '#0b0b0a', roughness: 0.9 }), 0, -0.76, 0, null, false);
   fl.rotation.x = -Math.PI / 2;
@@ -2341,7 +3349,7 @@ function buildMac() {
   G.haloMesh = mesh(new THREE.PlaneGeometry(GW, GH), G.haloMat, 0, RCY, zS - 0.0008, g, false);
   G.SC = V3(0, 0.006 + RCY, -0.12 + zS);
   mesh(new THREE.BoxGeometry(0.226, 0.0014, 0.002), M.plasticDk, 0, 0.128, FZ - 0.0006, g, false);
-  mesh(new THREE.BoxGeometry(0.056, 0.0042, 0.004), M.black, 0.0385, 0.064, FZ - 0.0012, g, false);
+  mesh(new THREE.BoxGeometry(0.092, 0.0042, 0.004), M.black, 0.0185, 0.064, FZ - 0.0012, g, false);
   mesh(new THREE.BoxGeometry(0.019, 0.0125, 0.002), M.plasticDk, 0.0755, 0.064, FZ - 0.0003, g, false);
   mesh(new THREE.BoxGeometry(0.012, 0.0036, 0.002), M.black, 0.0755, 0.064, FZ + 0.0004, g, false);
   mesh(new THREE.CylinderGeometry(0.0011, 0.0011, 0.002, 12), M.black, 0.083, 0.0575, FZ, g, false).rotation.x = Math.PI / 2;
@@ -2400,8 +3408,9 @@ function buildMouse() {
   const M = G.M;
   mesh(new RoundedBoxGeometry(0.2, 0.003, 0.24, 2, 0.0012), M.fabric, 0.27, 0.0015, 0.165);
   blob(0.26, 0.3, 0.27, 0.165, 0.45);
-  const g = new THREE.Group();
+  const g = G.mouseG = new THREE.Group();
   g.position.set(0.27, 0.003, 0.17); g.rotation.y = -0.08; G.scene.add(g);
+  G.mouseHome = g.position.clone();
   mesh(new RoundedBoxGeometry(0.058, 0.032, 0.106, 4, 0.009), M.plastic, 0, 0.016, 0, g);
   G.mouseBtnY = 0.0305;
   G.mouseBtn = mesh(new RoundedBoxGeometry(0.047, 0.006, 0.041, 2, 0.0018), M.plasticDk, 0, G.mouseBtnY, -0.029, g);
@@ -2449,11 +3458,12 @@ function buildLamp() {
   cone.quaternion.setFromUnitVectors(V3(0, -1, 0), dir); s.add(cone);
   const beam = beamMaterial();
   cone.add(new THREE.Mesh(new THREE.ConeGeometry(br, bh, 48, 1, true), beam));
-  G.dust = dustPoints(bh, br, 420); cone.add(G.dust);
+  cone.traverse(o => { o.userData.nopick = true; });
+  G.dust = dustPoints(bh, br, 420); G.dust.userData.nopick = true; cone.add(G.dust);
   blob(0.22, 0.22, 0.4, -0.27, 0.6);
   /* Everything the lamp lights, on one dimmer (0 = off, 1 = on) for the warm-up at the start */
   G.setLamp = k => {
-    spot.intensity = 2.3 * k; spill.intensity = 0.18 * k; bounce.intensity = 0.9 * k;
+    spot.intensity = 2.3 * k; spill.intensity = 0.18 * k; bounce.intensity = 0.9 * k; G.scene.environmentIntensity = 0.3 + 0.7 * k;
     bulb.material.color.setRGB(0.2 + 8.8 * k, 0.18 + 6.2 * k, 0.15 + 3.45 * k);
     lining.emissiveIntensity = 0.35 * k; beam.uniforms.k.value = k; G.dust.material.uniforms.k.value = k;
   };
@@ -2508,16 +3518,35 @@ function buildMug() {
   mesh(new THREE.CircleGeometry(0.0356, 48), M.coffee, 0, 0.079, 0, g, false).rotation.x = -Math.PI / 2;
   mesh(new THREE.TorusGeometry(0.021, 0.0055, 14, 32, Math.PI), M.enamel, 0.04, 0.05, 0, g).rotation.z = -Math.PI / 2;
   const steam = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 0.18), steamMaterial());
+  steam.userData.nopick = true;
   steam.position.set(MUG.x, 0.18, MUG.z); G.scene.add(steam);
   blob(0.13, 0.13, MUG.x, MUG.z, 0.55);
 }
 function buildFloppies() {
   const edge = new THREE.MeshStandardMaterial({ color: '#262629', roughness: 0.5 });
-  [['Portfolio', 'System 1.1 · 400K', -0.255, 0.0017, 0.19, 0.35], ['System', 'Startup disk', -0.25, 0.0052, 0.186, 0.12]].forEach(([l, s, x, y, z, ry]) => {
-    const top = new THREE.MeshStandardMaterial({ map: floppyTexture(l, s), roughness: 0.45 });
-    mesh(new THREE.BoxGeometry(0.09, 0.0033, 0.094), [edge, edge, top, edge, edge, edge], x, y, z).rotation.y = ry;
+  /* In the lamplight, right of the Mac: visible whatever the window's shape, and clear of the label */
+  const [, disk] = [['System', 'Startup disk', 0.262, 0.0017, -0.128, 0.5], ['Portfolio', 'System 1.1 · 400K', 0.255, 0.0052, -0.121, 0.74]].map(([l, s, x, y, z, ry]) => {
+    const top = new THREE.MeshStandardMaterial({ map: floppyTexture(l, s), roughness: 0.45 }), m = mesh(new THREE.BoxGeometry(0.09, 0.0033, 0.094), [edge, edge, top, edge, edge, edge], x, y, z);
+    m.rotation.y = ry; return m;
   });
-  blob(0.14, 0.14, -0.25, 0.19, 0.5);
+  disk.userData.pick = 'floppy';
+  G.disk = { mesh: disk, home: disk.position.clone(), ry: disk.rotation.y, inside: false, anim: null };
+  blob(0.14, 0.14, 0.258, -0.125, 0.5);
+}
+/* The Portfolio disk's trip: lift off the pile, square up, carry to the drive, slide in shutter first */
+const SLOT = { x: 0.0185, y: 0.07, z: 0.017 };
+function diskPose(e) {
+  const d = G.disk, h = d.home, sm = k => k * k * (3 - 2 * k), seg = (a, b) => sm(Math.min(1, Math.max(0, (e - a) / (b - a))));
+  const lift = seg(0, 0.28), carry = seg(0.22, 0.72), push = seg(0.72, 1);
+  d.mesh.position.set(h.x + (SLOT.x - h.x) * carry, h.y + 0.07 * lift * (1 - carry) + (SLOT.y - h.y) * carry, h.z + (SLOT.z + 0.07 - h.z) * carry - 0.12 * push);
+  d.mesh.rotation.y = d.ry * (1 - Math.max(lift, carry));
+}
+function moveDisk(inward, done) { G.disk.anim = { t0: performance.now(), inward, done }; }
+function stepDisk(now) {
+  const a = G.disk.anim, k = Math.min(1, (now - a.t0) / (reduceMotion ? 1 : 1500));
+  diskPose(a.inward ? k : 1 - k);
+  G.renderer.shadowMap.needsUpdate = G.dirty = true;
+  if (k >= 1) { G.disk.anim = null; G.disk.inside = a.inward; a.done?.(); }
 }
 function buildPoster() {
   const M = G.M, g = new THREE.Group(), W = 0.3, H = 0.4, f = 0.012, d = 0.02;
@@ -2532,7 +3561,7 @@ function buildPoster() {
 function buildLights() {
   const s = G.scene;
   s.add(new THREE.HemisphereLight('#51608a', '#24170e', 0.45));
-  const win = new THREE.RectAreaLight('#8594c4', 1.3, G.win.w, G.win.h * 0.6);
+  const win = G.winLight = new THREE.RectAreaLight('#8594c4', 1.3, G.win.w, G.win.h * 0.6);
   win.position.set(G.win.x, G.win.y + G.win.h * 0.18, -0.52); win.lookAt(-0.5, 0.5, 1); s.add(win);
   const scr = G.screenLight = new THREE.RectAreaLight('#dfe8ff', 0, G.SW, G.SH);
   scr.position.set(G.SC.x, G.SC.y, G.SC.z + 0.002); scr.lookAt(G.SC.x, G.SC.y - 0.05, 2); s.add(scr);
@@ -2570,7 +3599,13 @@ function buildHQ() {
   };
 
   makeMaterials();
-  buildRoom(); buildMac(); buildKeyboard(); buildMouse(); buildLamp(); buildPlant(); buildMug(); buildFloppies(); buildPoster(); buildLights();
+  /* Everything a builder adds is tagged with what clicking it does (see DESK); blobs, beams and steam opt out */
+  G.pickables = [];
+  const tag = (kind, build) => { const n = scene.children.length; build();
+    scene.children.slice(n).forEach(o => o.traverse(m => { if (m.isMesh && !m.userData.nopick) { m.userData.pick ??= kind; G.pickables.push(m); } })); };
+  tag('wall', buildRoom); tag('mac', buildMac); tag('keyboard', buildKeyboard); tag('mouse', buildMouse); tag('lamp', buildLamp);
+  tag('plant', buildPlant); tag('mug', buildMug); tag('pile', buildFloppies); tag('poster', buildPoster); buildLights();
+  G.tip = document.createElement('div'); G.tip.id = 'hq-tip'; G.tip.setAttribute('aria-hidden', 'true'); document.body.append(G.tip);
 
   const comp = G.composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
   comp.addPass(scenePass(scene, cam));
@@ -2579,9 +3614,12 @@ function buildHQ() {
   G.finalPass = new ShaderPass(finalShader());
   comp.addPass(G.finalPass);
 
-  const activate = () => { if (view.zoomed) return; if (power === 'off') powerOn(); else setZoom(true); };
-  cv.addEventListener('click', activate);
-  cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+  cv.addEventListener('click', e => {
+    if (view.zoomed) return;
+    DESK[pickAt(e.clientX, e.clientY)]?.();
+    G.hot = undefined; G.ptrMoved = true; /* the label may have changed ("Switch on the lamp") */
+  });
+  cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); DESK.mac(); } });
   hqApi();
   HQ.power(power === 'on');
 }

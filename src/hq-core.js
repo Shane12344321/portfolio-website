@@ -3,7 +3,7 @@
    and shifts its lens, so the CRT always projects to an upright rectangle
    and the HTML screen can be pinned onto it with a plain 2D transform. */
 let THREE, RoundedBoxGeometry, EffectComposer, FullScreenQuad, UnrealBloomPass, ShaderPass, RectAreaLightUniformsLib;
-const G = { cur: null, anim: null, perf: [], dpr: 1, w: 0, h: 0, t: 0, glow: 0, zoomDim: 1, lamp: 0, litAt: 0, hover: 0, ptr: null, screenOn: false, dirty: true, keys: new Map(),
+const G = { cur: null, anim: null, perf: [], dpr: 1, w: 0, h: 0, t: 0, glow: 0, zoomDim: 1, lamp: 0, litAt: 0, lampOn: true, offAt: 0, lampFrom: 1, weather: 0, hot: null, hover: 0, ptr: null, dimK: 0, dimTo: 0, screenOn: false, dirty: true, keys: new Map(),
   par: { x: 0, y: 0, tx: 0, ty: 0, w: 0, on: !reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches } };
 const U = { time: { value: 0 } };
 const hqWrap = document.createElement('div');
@@ -97,6 +97,7 @@ function blob(w, d, x, z, opacity = 0.55) {
   });
   const m = mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: G.blobTex, transparent: true, opacity, depthWrite: false, color: 0x000000 }), x, 0.0007, z, null, false);
   m.rotation.x = -Math.PI / 2;
+  m.userData.nopick = true;
   m.renderOrder = 1;
   return m;
 }
@@ -158,38 +159,62 @@ const approach = (v, to, k) => { const n = v + (to - v) * k; return Math.abs(to 
 const LAMP_ON = [[0, 0], [0.07, 0.55], [0.12, 0.08], [0.2, 0.7], [0.25, 0.25], [0.34, 0.85], [0.9, 1]];
 function lampLevel() {
   if (!G.litAt) return 0;
+  if (!G.lampOn) return Math.max(0, G.lampFrom * (1 - (performance.now() - G.offAt) / 160));
   const t = (performance.now() - G.litAt) / 1000;
   if (reduceMotion || t >= 0.9) return 1;
   let i = 1; while (LAMP_ON[i][0] < t) i++;
   const [t0, a] = LAMP_ON[i - 1], [t1, b] = LAMP_ON[i];
   return a + (b - a) * (t - t0) / (t1 - t0);
 }
-/* Is the pointer over the Mac? (its front face, projected; the camera never rotates) */
-function overMac() {
-  if (!G.ptr || view.zoomed || G.anim) return false;
-  const v = G._hv || (G._hv = new THREE.Vector3());
-  v.set(-0.122, 0.006, 0.017).project(G.camera); const x0 = (v.x + 1) / 2 * G.w, y1 = (1 - v.y) / 2 * G.h;
-  v.set(0.122, 0.356, 0.017).project(G.camera); const x1 = (v.x + 1) / 2 * G.w, y0 = (1 - v.y) / 2 * G.h;
-  return G.ptr.x > x0 && G.ptr.x < x1 && G.ptr.y > y0 && G.ptr.y < y1;
+/* ───────── The desk: things to click besides the Mac ───────── */
+const WEATHER = [
+  { wet: 1, night: 0, dawn: 0, light: '#8594c4', lux: 1.3, tip: 'Clear the sky' },
+  { wet: 0, night: 1, dawn: 0, light: '#5d6ba6', lux: 0.7, tip: 'Wait for sunrise' },
+  { wet: 0, night: 0, dawn: 1, light: '#ffd0a4', lux: 2.4, tip: 'Bring back the rain' }];
+const DESK = {
+  mac() { if (view.zoomed) return; if (power === 'off') powerOn(); else setZoom(true); },
+  lamp() { if (G.lampOn) { G.lampOn = false; G.offAt = performance.now(); G.lampFrom = G.lamp; } else { G.lampOn = true; G.litAt = performance.now(); } audio.tick(); },
+  window() { G.weather = (G.weather + 1) % WEATHER.length; HQ.rainy = G.weather === 0; audio.tick(); },
+  floppy() { if (G.disk.anim) return; if (G.disk.inside) return launch('projects'); moveDisk(true, () => { audio.floppy(); launch('projects'); }); },
+  mug: () => launch('now'),
+  poster: () => launch('about-me')
+};
+const TIPS = { mac: () => power === 'off' ? 'Switch on the Macintosh' : 'Sit down at the Macintosh', lamp: () => G.lampOn ? 'Switch off the lamp' : 'Switch on the lamp',
+  window: () => WEATHER[G.weather].tip, floppy: () => G.disk.inside ? 'Open the Portfolio disk' : 'Insert the Portfolio disk', mug: () => "What I'm up to", poster: () => 'About me' };
+function pickAt(x, y) {
+  const rc = G._rc || (G._rc = new THREE.Raycaster()), v = G._pv || (G._pv = new THREE.Vector2());
+  v.set(x / G.w * 2 - 1, 1 - y / G.h * 2); rc.setFromCamera(v, G.camera);
+  const k = rc.intersectObjects(G.pickables, false)[0]?.object.userData.pick, act = k === 'keyboard' || k === 'mouse' ? 'mac' : k;
+  return DESK[act] ? act : null;
+}
+function setHot(k) {
+  if (k === G.hot) return;
+  G.hot = k; G.renderer.domElement.style.cursor = k ? 'pointer' : 'default';
+  G.tip.textContent = k ? TIPS[k]() : ''; G.tip.classList.toggle('on', !!k);
 }
 /* Returns true while a fade (screen glow, lamp, hover, zoom dimming, vignette) is still moving */
 function updateLights(dt, idle) {
-  const u = G.finalPass.uniforms, before = G.glow + G.zoomDim + G.lamp + G.hover + u.vig.value, k3 = Math.min(1, dt * 3);
+  const u = G.finalPass.uniforms, before = G.glow + G.zoomDim + G.lamp + G.hover + G.dimK + u.vig.value, k3 = Math.min(1, dt * 3);
   G.glow = approach(G.glow, G.screenOn ? 1 : 0, Math.min(1, dt * 5));
   G.zoomDim = approach(G.zoomDim, view.zoomed ? 0.5 : 1, k3);
   G.lamp = lampLevel();
   /* Pointing at a switched-off Mac wakes a faint standby shimmer in the glass */
-  G.hover = approach(G.hover, !G.screenOn && overMac() ? 1 : 0, Math.min(1, dt * 6));
+  G.hover = approach(G.hover, !G.screenOn && G.hot === 'mac' ? 1 : 0, Math.min(1, dt * 6));
   G.M.crt.emissive.setRGB(0.003 + 0.016 * G.hover, 0.004 + 0.021 * G.hover, 0.0034 + 0.02 * G.hover);
   u.vig.value = approach(u.vig.value, view.zoomed ? 0.4 : 1, k3);
-  const f = (idle ? 1 : 1 + (Math.random() - 0.5) * 0.03) * G.zoomDim, g = G.glow * f;
+  G.dimK = approach(G.dimK, G.dimTo, k3); /* a black screen saver barely lights the room */
+  const W = WEATHER[G.weather], ru = G.rainU, kw = Math.min(1, dt * 1.4), sky0 = ru.wet.value + ru.night.value + ru.dawn.value;
+  ru.wet.value = approach(ru.wet.value, W.wet, kw); ru.night.value = approach(ru.night.value, W.night, kw); ru.dawn.value = approach(ru.dawn.value, W.dawn, kw);
+  G.winLight.intensity = approach(G.winLight.intensity, W.lux, kw); G.winLight.color.lerp(G._wc || (G._wc = new THREE.Color()).set(W.light), kw);
+  const skyMoving = ru.wet.value + ru.night.value + ru.dawn.value !== sky0;
+  const f = (idle ? 1 : 1 + (Math.random() - 0.5) * 0.03) * G.zoomDim * (1 - 0.88 * G.dimK), g = G.glow * f;
   G.screenLight.intensity = 2.4 * g;
   G.glowMat.color.setRGB(1.06 * g, 1.13 * g, 1.17 * g);
-  G.haloMat.opacity = 0.42 * G.glow * (0.35 + 0.65 * G.zoomDim);
+  G.haloMat.opacity = 0.42 * G.glow * (0.35 + 0.65 * G.zoomDim) * (1 - 0.9 * G.dimK);
   G.glowMesh.visible = G.haloMesh.visible = G.glow > 0.01;
   G.setLamp(G.lamp);
   u.time.value = G.t;
-  return G.glow + G.zoomDim + G.lamp + G.hover + u.vig.value !== before;
+  return skyMoving || G.glow + G.zoomDim + G.lamp + G.hover + G.dimK + u.vig.value !== before;
 }
 /* Eases the pointer offset; true while the camera is still moving */
 function parallax(dt) {
@@ -220,6 +245,12 @@ function tick(now) {
   }
   const drift = parallax(dt);
   if (drift || G.applied !== G.cur) { applyCamera(withParallax(G.cur)); placeScreen(); G.applied = G.cur; }
+  if (G.disk.anim) stepDisk(now);
+  /* The desk mouse follows yours, a centimetre or so */
+  const mx = G.mouseHome.x + G.par.x * 0.014 * G.par.w, mz = G.mouseHome.z + G.par.y * 0.012 * G.par.w;
+  if (Math.abs(mx - G.mouseG.position.x) + Math.abs(mz - G.mouseG.position.z) > 2e-4) { G.mouseG.position.set(mx, G.mouseHome.y, mz); G.renderer.shadowMap.needsUpdate = true; }
+  if (view.zoomed || G.anim || !G.ptr) setHot(null);
+  else if (G.ptrMoved || drift) { G.ptrMoved = false; setHot(pickAt(G.ptr.x, G.ptr.y)); }
   /* Zoomed in, the room is out of view: render only while something changes */
   const idle = view.zoomed && !G.anim, fading = updateLights(dt, idle);
   if (idle && !fading && !drift && !G.dirty) return;
@@ -229,11 +260,15 @@ function tick(now) {
 }
 addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
-  G.ptr = { x: e.clientX, y: e.clientY };
+  /* Only the room itself is hoverable, not the label or buttons floating over it */
+  G.ptr = G.renderer && e.target === G.renderer.domElement ? { x: e.clientX, y: e.clientY } : null; G.ptrMoved = true;
+  if (G.tip) G.tip.style.transform = `translate(${e.clientX + 16}px,${e.clientY + 18}px)`;
   G.par.tx = Math.max(-1, Math.min(1, e.clientX / innerWidth * 2 - 1));
   G.par.ty = Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1));
 }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => { G.par.tx = G.par.ty = 0; G.ptr = null; });
+/* A touch or a pen has no hover: pick on the tap itself */
+addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') G.ptr = null; }, { passive: true });
 
 /* ───────── Hooks the rest of the page calls ───────── */
 function hqApi() {
@@ -269,6 +304,8 @@ function hqApi() {
     },
     lightsUp() { if (!G.litAt) G.litAt = performance.now(); },
     power(on) { G.screenOn = on; },
+    dim(on) { G.dimTo = on ? 1 : 0; },
+    eject() { if (G.disk.inside && !G.disk.anim) moveDisk(false); },
     key(code, down) {
       const k = G.keys.get(code); if (!k) return;
       G._m = G._m || new THREE.Matrix4();

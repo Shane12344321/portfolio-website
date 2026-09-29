@@ -5,11 +5,15 @@ const bullets = list => `<ul>${list.map(s => `<li>${esc(s)}</li>`).join('')}</ul
 const ext = (href, label, cls = 'mbtn') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 
 V('about-me', { title: 'About Me', w: 440, h: 330, render(c) {
-  c.innerHTML = `<div class="hd"><canvas class="portrait" width="72" height="72" aria-hidden="true"></canvas><div><h2>${esc(C.name)}</h2><div class="sub">${esc(C.role)} · ${esc(C.location)}</div></div></div>
+  c.innerHTML = `<div class="hd"><img class="portrait" src="${PORTRAIT}" width="80" height="96" alt="${esc(C.name)}"><div><h2>${esc(C.name)}</h2><div class="sub">${esc(C.role)} · ${esc(C.location)}</div></div></div>
     ${C.about.map(p => `<p>${esc(p)}</p>`).join('')}
     <dl class="kv">${C.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
     <pre class="term">${esc(C.whoami)}</pre>`;
-  paint(c.querySelector('canvas'), ART.portrait);
+} });
+
+V('now', { title: 'Now', w: 380, h: 220, render(c) {
+  c.innerHTML = `<h2>What I'm up to</h2><div class="sub">Updated ${esc(C.now.updated)}</div>
+    <dl class="kv">${C.now.items.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 } });
 
 V('resume', { title: 'Résumé', w: 470, h: 350, render(c) {
@@ -27,17 +31,40 @@ V('resume', { title: 'Résumé', w: 470, h: 350, render(c) {
     <div class="actions">${ext('https://shanesarosh.xyz/resume.pdf', 'Open full PDF résumé')}</div>`;
 } });
 
-C.projects.forEach(p => V('project-' + p.id, { title: p.name, w: 460, h: 340, render(c) {
+/* Each project is a short case study: problem, approach, result, limits */
+C.projects.forEach(p => V('project-' + p.id, { title: p.name, w: 470, h: 350, render(c) {
+  const k = p.case;
   c.innerHTML = `<canvas class="art" width="420" height="120" aria-hidden="true"></canvas>
     <h2>${esc(p.name)}</h2><div class="sub">${esc(p.kind)}</div>
     <div class="meta"><span>${p.year}</span><span>${esc(p.role)}</span><span>${esc(p.status)}</span></div>
     <p>${esc(p.summary)}</p>
     ${p.stats.length ? `<div class="stats">${p.stats.map(([n, l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
+    ${p.demo ? `<div class="actions"><button type="button" class="mbtn def" data-demo="${p.demo}">Try the demo</button></div>` : ''}
+    ${k ? `<h3>Problem</h3><p>${esc(k.problem)}</p><h3>Approach</h3>${bullets(k.approach)}<h3>Result</h3>${bullets(k.result)}${k.limits ? `<h3>Limits</h3>${bullets(k.limits)}` : ''}` : ''}
     <h3>Highlights</h3>${bullets(p.highlights)}
     <h3>Built with</h3>${tags(p.stack)}
     <div class="actions">${ext(p.link.href, p.link.label)}</div>`;
   paint(c.querySelector('canvas'), ART[p.art] || ART.pages);
+  c.querySelector('[data-demo]')?.addEventListener('click', e => WM.open('demo-' + p.demo, { from: e.currentTarget.getBoundingClientRect() }));
 } }));
+
+/* Finder: icon views of the Portfolio disk and its Demos folder. Click to select, again (or double-click) to open */
+const icons = (c, items, head) => {
+  c.innerHTML = `<div class="finderhead"><span>${items.length} items</span><span>${head}</span></div>
+    <div class="icons">${items.map(([id, label, icon]) => `<button type="button" class="ficon" data-id="${id}"><img src="${SPR[icon]}" alt=""><span>${esc(label)}</span></button>`).join('')}</div>`;
+  const go = b => WM.open(b.dataset.id, { from: b.getBoundingClientRect() });
+  c.querySelectorAll('.ficon').forEach(b => {
+    b.addEventListener('click', () => { if (b.classList.contains('sel')) return go(b); c.querySelectorAll('.ficon').forEach(x => x.classList.toggle('sel', x === b)); });
+    b.addEventListener('dblclick', () => go(b));
+  });
+};
+V('finder', { title: 'Portfolio', w: 450, h: 270, render(c) {
+  icons(c, [['projects', 'Projects', 'folder'], ['demos', 'Demos', 'folder'], ['notes', 'Notes', 'folder'], ['about-me', 'About Me', 'doc'], ['resume', 'Résumé', 'doc'], ['now', 'Now', 'clock'],
+    ['terminal', 'Terminal', 'term'], ['chess', 'Chess', 'knight'], ['paint', 'Paint', 'brush'], ['mail', 'Mail', 'mail'], ['contact', 'Contact Card', 'doc']], '212K in disk');
+} });
+V('demos', { title: 'Demos', w: 400, h: 190, render(c) {
+  icons(c, C.projects.filter(p => p.demo).map(p => ['demo-' + p.demo, DEMO_NAMES[p.demo], 'app']), 'Try the work');
+} });
 
 V('projects', { title: 'Projects', w: 430, h: 230, render(c) {
   const used = C.projects.length * 38 + 212;
@@ -104,12 +131,34 @@ V('contact', { title: 'Contact Card', w: 380, h: 270, render(c) {
   });
 } });
 
-V('github', { title: 'GitHub Profile', w: 440, h: 310, render(c) {
-  c.innerHTML = `<div class="sub">${esc(C.contact.github.label)}</div>
-    <h3>Selected repositories</h3>
-    <table class="list"><thead><tr><th>Repository</th><th>About</th></tr></thead>
-    <tbody>${C.repos.map(([n, d, href]) => `<tr><td>${ext(href, n, 'lnk')}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>
+/* GitHub, live: recent public activity and recently pushed repositories, cached for an hour */
+const GH_USER = C.contact.github.href.split('/').pop();
+async function ghData() {
+  const hit = store.get('gh', null);
+  if (hit && Date.now() - hit.at < 36e5) return hit;
+  const get = u => fetch('https://api.github.com' + u, { headers: { Accept: 'application/vnd.github+json' } }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const [repos, events] = await Promise.all([get(`/users/${GH_USER}/repos?sort=pushed&per_page=8`), get(`/users/${GH_USER}/events/public?per_page=100`)]);
+  const days = {};
+  events.forEach(e => { if (e.type === 'PushEvent') { const d = e.created_at.slice(0, 10); days[d] = (days[d] || 0) + 1; } });
+  const data = { at: Date.now(), days, repos: repos.filter(r => !r.fork).slice(0, 6).map(r => [r.name, r.description || '', r.html_url, r.pushed_at]) };
+  store.set('gh', data);
+  return data;
+}
+const ago = iso => { const d = Math.round((Date.now() - Date.parse(iso)) / 864e5); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : `${Math.round(d / 30)} mo ago`; };
+V('github', { title: 'GitHub Profile', w: 450, h: 330, render(c) {
+  c.innerHTML = `<div class="sub">${ext(C.contact.github.href, C.contact.github.label, 'lnk')}</div>
+    <h3>Pushes, last twelve weeks</h3><canvas class="heat" aria-hidden="true"></canvas><p class="note gh-sum" aria-live="polite">Asking GitHub…</p>
+    <h3>Recently updated</h3>
+    <table class="list gh-repos"><thead><tr><th>Repository</th><th>About</th><th class="num">Pushed</th></tr></thead>
+    <tbody>${C.repos.map(([n, d, href]) => `<tr><td>${ext(href, n, 'lnk')}</td><td>${esc(d)}</td><td></td></tr>`).join('')}</tbody></table>
     <div class="actions">${ext(C.contact.github.href, 'Open GitHub')}</div>`;
+  const cv = c.querySelector('.heat'), sum = c.querySelector('.gh-sum');
+  drawActivity(cv, {});
+  ghData().then(g => {
+    const n = drawActivity(cv, g.days);
+    sum.textContent = `${n} push${n === 1 ? '' : 'es'} to public repositories, live from GitHub.`;
+    c.querySelector('.gh-repos tbody').innerHTML = g.repos.map(([n, d, href, at]) => `<tr><td>${ext(href, n, 'lnk')}</td><td>${esc(d)}</td><td class="num">${ago(at)}</td></tr>`).join('');
+  }).catch(() => { sum.textContent = "Couldn't reach GitHub just now, so here are a few favourites."; });
 } });
 
 V('about-portfolio', { title: 'About This Portfolio', w: 390, h: 250, fixed: true, render(c) {
@@ -117,7 +166,7 @@ V('about-portfolio', { title: 'About This Portfolio', w: 390, h: 250, fixed: tru
     <h2>${esc(C.first)}'s Macintosh</h2><div class="sub">Portfolio version 1.0 · System 1.1</div>
     <div class="mem" style="margin-top:10px"><span>Portfolio</span><div class="bar"><i style="--v:73%"></i></div><span>94K</span></div>
     <div class="mem"><span>System</span><div class="bar"><i style="--v:27%"></i></div><span>34K</span></div>
-    <p class="note">Everything lives in the menu bar. Shortcuts work with or without ⌘. Press Esc to step back from the desk.</p></div></div>`;
+    <p class="note">Browse from the menu bar or the Portfolio disk. Shortcuts work with or without ⌘. Back at the desk, the lamp, window, mug, poster and floppy all do something. Esc steps back.</p></div></div>`;
 } });
 
 V('notepad', { title: 'Note Pad', w: 300, h: 220, render(c) {
@@ -172,49 +221,3 @@ V('control', { title: 'Control Panel', w: 330, h: 300, fixed: true, render(c) {
     savePrefs(); applyPrefs();
   });
 } });
-
-/* ───────── The menu bar: the only way around ───────── */
-const go = id => o => WM.open(id, o);
-WM.setMenus([
-  { apple: true, title: 'Apple', items: [
-    { label: 'About This Portfolio…', act: go('about-portfolio') }, '-',
-    { label: 'Note Pad', act: go('notepad') }, { label: 'Puzzle', act: go('puzzle') }, { label: 'Control Panel', act: go('control') }] },
-  { title: 'File', items: [
-    { label: 'About Me', key: 'I', act: go('about-me') }, { label: 'Résumé', act: go('resume') }, '-',
-    { label: 'Close Window', act: () => WM.closeActive(), enabled: WM.hasActive },
-    { label: 'Close All', act: () => WM.closeAll(), enabled: () => WM.count() > 0 }, '-',
-    { label: 'Print…', disabled: true }] },
-  { title: 'Projects', items: [
-    ...C.projects.map((p, i) => ({ label: p.name, key: i < 9 ? String(i + 1) : undefined, act: go('project-' + p.id) })), '-',
-    { label: 'All Projects…', key: 'P', act: go('projects') }] },
-  { title: 'Work', items: [
-    ...C.work.map((j, i) => ({ label: j.company, act: go('work-' + i) })), '-',
-    { label: 'Timeline…', key: 'T', act: go('timeline') }, { label: 'Education…', act: go('education') }] },
-  { title: 'Skills', items: [
-    ...Object.keys(C.skills).map(k => ({ label: k + '…', act: go('skills-' + slug(k)) })), '-',
-    { label: 'Areas of Interest…', act: go('learning') }] },
-  { title: 'Contact', items: [
-    { label: 'Contact Card…', key: 'K', act: go('contact') },
-    { label: 'Copy Email Address', act: async () => {
-      const ok = await copyEmail();
-      WM.alert({ icon: 'note', html: ok ? `Copied <b>${esc(C.contact.email)}</b> to the clipboard.` : `Couldn't reach the clipboard. The address is <b>${esc(C.contact.email)}</b>.` });
-    } }, '-',
-    { label: 'GitHub Profile…', key: 'G', act: go('github') }, { label: 'Availability…', act: () => WM.alert({ icon: 'note', html: `<b>Availability</b><br>${esc(C.contact.availability)}` }) }] },
-  { title: 'Special', items: [
-    { label: 'Clean Up Windows', act: () => WM.cleanUp(), enabled: () => WM.count() > 0 }, '-',
-    { label: 'Step Back', key: '.', act: () => setZoom(false), enabled: () => !view.mobile }, '-',
-    { label: 'Restart', act: () => shutDown(true) }, { label: 'Shut Down', act: () => shutDown(false) }] }
-]);
-
-/* ───────── Boot the page ───────── */
-$('#icon-disk img').src = SPR.disk;
-$('#icon-trash img').src = SPR.trash;
-WM.iconBehavior('icon-disk', () => WM.alert({ icon: 'note', html: `The <b>Portfolio</b> disk opens from the menu bar. Try <b>Projects</b>, or <b>File ▸ About Me</b>.`, buttons: [{ label: 'OK' }, { label: 'Open Projects', def: true, act: () => WM.openMenuByTitle('Projects') }] }));
-WM.iconBehavior('icon-trash', () => WM.alert({ icon: 'caution', html: 'The Trash is empty. Everything here shipped.' }));
-$('#plac-name').textContent = $('#ph-name').textContent = C.name;
-$('#plac-role').textContent = $('#ph-role').textContent = C.role;
-screenEl.style.cursor = `url("${SPR.arrow}") 1 1, default`;
-applyPrefs();
-updatePlacard();
-layout(false);
-if (view.mobile || prefs.gfx !== 'high') requestAnimationFrame(lightsUp);

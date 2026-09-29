@@ -3,7 +3,7 @@ const WM = (() => {
   const menubar = $('#menubar'), menusRoot = $('#menus'), winRoot = $('#windows'), desktop = $('#desktop'), modalRoot = $('#modal-root'), zoomLayer = $('#zoomlayer');
   const VIEWS = new Map();
   let menus = [], openIdx = -1, menuEl = null, hl = -1, tracking = false, pressedAt = 0, busy = false;
-  const wins = new Map(); let active = null, zTop = 10, cascade = 0, modal = null;
+  const wins = new Map(); let active = null, zTop = 10, cascade = 0, modal = null, onFront = () => {};
 
   const enabled = it => it && it !== '-' && !it.disabled && !(it.enabled && !it.enabled());
   const live = () => power === 'on' && (view.zoomed || view.mobile);
@@ -176,7 +176,7 @@ const WM = (() => {
     if (!win) return;
     win.el.style.zIndex = ++zTop;
     wins.forEach(w => w.el.classList.toggle('active', w === win));
-    active = win;
+    active = win; onFront(win.id);
   }
   async function close(win, fast) {
     if (!win || !wins.has(win.id)) return;
@@ -184,10 +184,11 @@ const WM = (() => {
     const el = win.el, r = { x: el.offsetLeft, y: el.offsetTop + deskTop(), w: el.offsetWidth, h: el.offsetHeight };
     el.remove();
     const next = [...wins.values()].sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0];
-    if (next) focus(next); else active = null;
+    if (next) focus(next); else { active = null; onFront(null); }
     if (!fast) await zoomRects(r, { x: r.x + r.w / 2, y: r.y + r.h / 2, w: 1, h: 1 });
   }
   async function closeAll(fast) { for (const w of [...wins.values()]) await close(w, fast); cascade = 0; }
+  const isOpen = id => wins.has(id), frontId = () => active?.id ?? null;
   function cleanUp() {
     cascade = 0;
     [...wins.values()].sort((a, b) => a.el.style.zIndex - b.el.style.zIndex).forEach(w => {
@@ -273,17 +274,18 @@ const WM = (() => {
 
   /* Desktop icons are decoration that point back to the menus */
   function iconBehavior(id, onOpen) {
-    const b = $('#' + id);
+    const b = $('#' + id), from = () => ({ from: b.getBoundingClientRect() });
     b.addEventListener('click', () => {
       if (!live()) return;
-      if (b.classList.contains('sel')) { onOpen(); return; }
+      if (b.classList.contains('sel')) { onOpen(from()); return; }
       $$('.dicon').forEach(x => x.classList.toggle('sel', x === b));
     });
+    b.addEventListener('dblclick', () => { if (live()) onOpen(from()); });
   }
   desktop.addEventListener('pointerdown', e => { if (e.target === desktop) $$('.dicon').forEach(x => x.classList.remove('sel')); });
 
   return {
-    VIEWS, setMenus, openMenuByTitle, closeMenus, open, close, closeAll, cleanUp, fitAll, alert, dismissModal, iconBehavior,
-    closeActive: () => close(active), hasActive: () => !!active, count: () => wins.size
+    VIEWS, setMenus, openMenuByTitle, closeMenus, open, close, closeAll, cleanUp, fitAll, alert, dismissModal, iconBehavior, isOpen, frontId,
+    closeActive: () => close(active), hasActive: () => !!active, count: () => wins.size, onFront: fn => { onFront = fn; }
   };
 })();

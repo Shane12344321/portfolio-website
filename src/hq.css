@@ -14,3 +14,6 @@ body.hq::after{opacity:0}
 .hud button:disabled{opacity:.55;cursor:default}
 html.mobile #hq,html.mobile #hq-screen{display:none}
 html.mobile #btn-gfx{display:none}
+#hq-tip{position:fixed;left:0;top:0;z-index:12;padding:7px 11px;border:1px solid var(--hud-line);border-radius:999px;background:var(--hud-bg);color:var(--hud-ink);font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#hq-tip.on{opacity:1}
+body.zoomed #hq-tip,body:not(.hq) #hq-tip{display:none}

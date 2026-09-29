@@ -38,3 +38,15 @@
     <rect x="76" y="392" width="168" height="24" rx="3" fill="#b3623f"/>
     <rect x="76" y="392" width="168" height="4" fill="rgba(255,255,255,.18)"/>`;
 })();
+
+/* Standard graphics: the desk objects do what they do in the 3D room */
+(function deskObjects() {
+  const on = (sel, label, fn) => { const el = $(sel); el.title = label; el.addEventListener('click', e => { if (view.zoomed || view.mobile) return; e.stopPropagation(); fn(); }); };
+  on('.poster', 'About me', () => launch('about-me'));
+  on('.mug', "What I'm up to", () => launch('now'));
+  on('.lamp', 'Switch the lamp', () => { document.body.classList.toggle('lamp-off'); audio.tick(); });
+  on('.window', 'Change the sky', () => {
+    const b = document.body.classList, next = b.contains('sky-night') ? 'sky-dawn' : b.contains('sky-dawn') ? '' : 'sky-night';
+    b.remove('sky-night', 'sky-dawn'); if (next) b.add(next); audio.tick();
+  });
+})();

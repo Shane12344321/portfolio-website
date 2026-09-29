@@ -14,11 +14,13 @@ function atkinson(x, w, h) {
   x.putImageData(im, 0, 0);
 }
 function paint(cv, fn) {
-  const x = cv.getContext('2d'), w = cv.width, h = cv.height;
+  const x = cv.getContext('2d', { willReadFrequently: true }), w = cv.width, h = cv.height;
   x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); fn(x, w, h); atkinson(x, w, h);
 }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const lin = (x, x0, y0, x1, y1, stops) => { const g = x.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+/* Shane, 80×96, Atkinson-dithered from a photo once, offline */
+const PORTRAIT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABgAQAAAACiEMitAAADuElEQVR42j3Mf0zUdRzH8df3/f0Ahxx1nICjQPAiwCam4YD40Y4fhegAy1W0UK9Sy42wv6gthW/GSjcqmsYEnSxx1CommyFtODi35Ee0Op0j8ZA7YMIlcneh3ZeD733f/eHWf89/Hk8w+xNdzMwMZm7f938uZDMHnAy1sVHr6GcXs8TweTnWYVUA9nFgvc4hZvh4tcH3iOnMsxs+dH786ADEMzNjlb2IHx1kZhL4AfeWvtcUgFkRJ9JczAzWYHq6ol9nJsC0ddGIq26APZLY0fonM0scNCCy+6pBAWnLsJw5acUvgO6WDGlVbcwMtkOSeqZcISbNLuTqo8cxo4AVFIny/HqVJZZg3r05fP1LBIZEpp/nJnwuMHDIbLzs0hkMiiwfyz6oDkJVTE3Nz431h1gYsG2ztOQlUsB28UzxaFqtysThF5PX/Ja+M9wvOX8sjt47/eKea0Lia+J3vW8x55gf6rvZlubRL5whlTxHMg3jb042rhxH6MLI6Fqx8/1FF1Hxve16ZVQenaaCu0pvvl9fa/yMRGv72znqBP6ZQc7cAcvWE50VPqdsiX82fUHzNMafInpBKst+eOfWUp2ceKes1vGqZ956Q4j65ivCXHPX20eqHoSW50tFUE41/eTZ0fn3Qmk0adZwsO2oEymydKAg8SyXRMW0ijfsp0boybB1UoUU6qyNU5OyV0QlkT3kDt78xBOWBn06xSrGDrbfd0rOoXc0cbGodTYI3W3C/rSJzNcL5ZzxPL50LGuivkTuvP7dMLTtXtEtHIHUXTfC/kVgFKslCGs76UnqVklObkkOjZgzXpknKA+n/jikx09+iz6LLXJjejC9keXzSwm5vVJWQcwmmnapn+ZmWr802+kbMxVUDczaLy9j6iM7mZ5qHJgKCUTYaFvpvD22XBZDbw2PD3zuzDPD29CCSPM5jVW5zHpdVKuHHydI6rAxFxF7Y/eb5NWm+/v+8kYlPkgTGYX4AKVt7pnHwB1WUExNyDUjY9fzZ/lIYOTBFolPVz2ByJ45WMFxfqDYwh1M4FsgR1cdQFB+he4rdAAEazUQtakGIJi6QbEvO2wgwADdrdsAAqJgoAvvAQLaJJaxJ8VuJQCA+MoNgN0KNkhCYgb7I5QmQLrCYC0pZAfkgQ4CXlMAAB6CXO1LAeC+TfDZKgEIyQMOdgXcQMRgKiF4bq4FMDhAOL/7awOgbYkm9NaVAxA3D9N0QlF+KWA0zslx0Zdu98xgjdUP08awoQZg3RmDCCSsdGUBGYkr/wFgHNKRLULlwgAAAABJRU5ErkJggg==';
 
 const ART = {
   pages(x, w, h) {
@@ -61,19 +63,16 @@ const ART = {
     x.fillStyle = '#111'; x.fillRect(bx - 1, by - 22, 2, 18); x.beginPath(); x.moveTo(bx - 9, by); x.lineTo(bx + 9, by); x.lineTo(bx + 5, by - 6); x.lineTo(bx - 5, by - 6); x.fill();
     x.fillStyle = '#fff'; x.fillRect(bx - 3, by - 26, 6, 5);
   },
-  terminal(x, w, h) {
-    x.fillStyle = '#6a6a6a'; x.fillRect(0, 0, w, h);
-    x.strokeStyle = '#8c8c8c'; x.lineWidth = 1;
-    for (let r = 0; r < 8; r++) for (let q = 0; q < 22; q++) {
-      const cx = q * 22 + (r % 2) * 11, cy = r * 19, s = 11; x.beginPath();
-      for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; x.lineTo(cx + s * Math.cos(a), cy + s * Math.sin(a)); }
-      x.closePath(); x.stroke();
-    }
-    x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(64, 20, 300, 96);
-    x.fillStyle = '#fff'; x.fillRect(58, 14, 300, 96);
-    x.fillStyle = '#000'; x.fillRect(58, 14, 300, 14);
-    x.font = '12px ui-monospace, Menlo, monospace'; x.textBaseline = 'top';
-    ['$ hexkit new billing --template axum', '  ✓ config, logging, tracing', '  ✓ Dockerfile + CI workflow', '  ✓ 14 files in 0.8s', '$ _'].forEach((l, i) => x.fillText(l, 66, 34 + i * 14));
+  /* A scheduled run of the job hunter, in the log format hybrid_hunter.py prints */
+  hunter(x, w, h) {
+    x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#fff'; x.fillRect(0, 0, w, 15);
+    x.fillStyle = '#000'; x.font = '11px ui-monospace, Menlo, monospace'; x.textBaseline = 'top';
+    x.fillText('hunt.yml  ·  GitHub Actions  ·  scheduled', 8, 2);
+    x.fillStyle = '#fff'; x.font = '12px ui-monospace, Menlo, monospace';
+    ['$ python3 hybrid_hunter.py', 'Hunting ATS boards...', '  ✓ NVIDIA (workday): 1 match', '      → Software Engineering Intern | India',
+      '  — Figma (ashby): 0 matches', 'Hunting custom web pages (Playwright)...', '✓ Done!  1 alert sent to Telegram']
+      .forEach((l, i) => x.fillText(l, 10, 21 + i * 14));
   },
   ledger(x, w, h) {
     x.fillStyle = '#f2f2f2'; x.fillRect(0, 0, w, h);
@@ -87,37 +86,28 @@ const ART = {
     for (let i = 0; i < 18; i++) x.lineTo(30 + i * 21, h - 40 - i * 3.4 - Math.sin(i) * 6);
     x.stroke();
     x.fillStyle = '#000'; x.fillRect(0, h - 12, w, 1);
-  },
-  portrait(x, w, h) {
-    x.fillStyle = lin(x, 0, 0, w, h, [[0, '#e8e8e8'], [1, '#7a7a7a']]); x.fillRect(0, 0, w, h);
-    x.fillStyle = lin(x, 0, 44, 0, h, [[0, '#444'], [1, '#222']]);
-    x.beginPath(); x.ellipse(w / 2, h + 6, 32, 30, 0, Math.PI, 0); x.fill();
-    const g = x.createRadialGradient(w / 2 - 6, 26, 2, w / 2, 32, 20); g.addColorStop(0, '#f4f4f4'); g.addColorStop(1, '#8a8a8a');
-    x.fillStyle = g; x.beginPath(); x.ellipse(w / 2, 32, 15, 18, 0, 0, 7); x.fill();
-    x.fillStyle = '#2a2a2a'; x.beginPath(); x.ellipse(w / 2, 20, 16, 9, 0, Math.PI, 0); x.fill();
-    x.fillRect(w / 2 - 16, 18, 4, 10);
   }
 };
 
-/* A year of contributions, drawn in 1-bit fills */
-function drawHeat(cv) {
-  const x = cv.getContext('2d'), r = rng(42), cols = 53, P = 7, S = 6;
-  cv.width = cols * P; cv.height = 7 * P;
+/* Pushes per day over the last twelve weeks, drawn in 1-bit fills (days: {'2026-09-28': 3, ...}) */
+function drawActivity(cv, days) {
+  const x = cv.getContext('2d'), weeks = 12, P = 9, S = 7, today = new Date();
+  cv.width = weeks * P; cv.height = 7 * P;
   x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
-  let total = 0;
   const fills = [
     (px, py) => (px === 0 || py === 0 || px === S - 1 || py === S - 1) && (px + py) % 2 === 0,
-    (px, py) => (px % 3 === 0 && py % 3 === 0),
     (px, py) => (px + py) % 2 === 0,
     (px, py) => !(px % 2 === 1 && py % 2 === 1),
     () => true
   ];
-  for (let c = 0; c < cols; c++) for (let d = 0; d < 7; d++) {
-    const busy = Math.sin(c / 5) * 0.3 + (d > 0 && d < 6 ? 0.25 : -0.2) + r();
-    const lvl = busy < 0.35 ? 0 : busy < 0.65 ? 1 : busy < 0.9 ? 2 : busy < 1.1 ? 3 : 4;
-    total += [0, 2, 4, 7, 11][lvl];
-    x.fillStyle = '#000';
-    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) if (fills[lvl](px, py)) x.fillRect(c * P + px, d * P + py, 1, 1);
+  let total = 0;
+  const start = new Date(today); start.setDate(start.getDate() - today.getDay() - (weeks - 1) * 7);
+  for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) {
+    const day = new Date(start); day.setDate(start.getDate() + w * 7 + d);
+    if (day > today) continue;
+    const n = days[day.toISOString().slice(0, 10)] || 0, lvl = n === 0 ? 0 : n === 1 ? 1 : n < 5 ? 2 : 3;
+    total += n; x.fillStyle = '#000';
+    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) if (fills[lvl](px, py)) x.fillRect(w * P + px, d * P + py, 1, 1);
   }
   return total;
 }

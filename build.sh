@@ -5,9 +5,9 @@
 cd "$(dirname "$0")"
 frag() {
   cat src/head.html
-  echo '<style>'; cat src/room.css src/office.css src/screen.css src/hq.css; echo '</style>'
+  echo '<style>'; cat src/room.css src/office.css src/screen.css src/apps.css src/hq.css; echo '</style>'
   cat src/body.html
-  echo '<script>'; cat src/content.js src/core.js src/music.js src/wm.js src/art.js src/office.js src/views.js; echo '</script>'
+  echo '<script>'; cat src/content.js src/core.js src/music.js src/wm.js src/art.js src/office.js src/views.js src/demos.js src/md.js src/apps.js src/boot.js; echo '</script>'
   echo '<script type="module">'; cat src/hq-core.js src/hq-fx.js src/hq-models.js src/hq-main.js; echo '</script>'
 }
 frag > artifact.html
@@ -18,3 +18,5 @@ frag > artifact.html
   sed '1,/<\/style>/d' artifact.html
   echo '</body></html>'
 } > index.html
+# The plain text version of the portfolio, from the same content
+node tools/text.mjs

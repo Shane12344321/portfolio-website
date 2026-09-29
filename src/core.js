@@ -11,7 +11,7 @@ const store = {
 };
 const prefs = Object.assign({ pattern: 'gray', sound: true, scan: true, gfx: 'high', music: true }, store.get('prefs', {}));
 /* Filled in by the high-graphics module once three.js loads */
-const HQ = { ready: false, on: false, failed: false, setActive() {}, layout() {}, lightsUp() {}, power() {}, key() {}, mouse() {} };
+const HQ = { ready: false, on: false, failed: false, rainy: true, setActive() {}, layout() {}, lightsUp() {}, power() {}, dim() {}, eject() {}, key() {}, mouse() {} };
 const savePrefs = () => store.set('prefs', prefs);
 
 /* ───────── 1-bit sprites ('#' black, '.' white, ' ' clear) ───────── */
@@ -36,7 +36,15 @@ const SPR = {
   trash: bmp(['     ######     ', '     #....#     ', '################', '#..............#', '################', ' #............# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #..#..#..#...# ', ' #............# ', ' ############## ']),
   caution: bmp(['       ##       ', '      #..#      ', '      #..#      ', '     #....#     ', '     #.##.#     ', '    #..##..#    ', '    #..##..#    ', '   #...##...#   ', '   #...##...#   ', '  #....##....#  ', '  #..........#  ', ' #.....##.....# ', ' #.....##.....# ', '#..............#', '################']),
   note: bmp(['  ############  ', ' #............# ', '#......##......#', '#......##......#', '#..............#', '#.....###......#', '#......##......#', '#......##......#', '#......##......#', '#.....####.....#', ' #............# ', '  ####.#######  ', '     #.#        ', '    #.#         ', '    ##          ']),
-  arrow: bmp(['#          ', '##         ', '#.#        ', '#..#       ', '#...#      ', '#....#     ', '#.....#    ', '#......#   ', '#.......#  ', '#........# ', '#.....#####', '#..#..#    ', '#.# #..#   ', '##  #..#   ', '#    #..#  ', '     #..#  ', '      ##   '], 2)
+  arrow: bmp(['#          ', '##         ', '#.#        ', '#..#       ', '#...#      ', '#....#     ', '#.....#    ', '#......#   ', '#.......#  ', '#........# ', '#.....#####', '#..#..#    ', '#.# #..#   ', '##  #..#   ', '#    #..#  ', '     #..#  ', '      ##   '], 2),
+  folder: bmp(['                ', '                ', '  #####         ', ' #.....#        ', '################', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '#..............#', '################', '                ']),
+  doc: bmp(['   #########    ', '   #.......##   ', '   #.......#.#  ', '   #.......#..# ', '   #.......#####', '   #...........#', '   #.#######...#', '   #...........#', '   #.#########.#', '   #...........#', '   #.######....#', '   #...........#', '   #.########..#', '   #...........#', '   #...........#', '   #############']),
+  term: bmp(['################', '#..............#', '#.############.#', '#.############.#', '#.#.##########.#', '#.##.#########.#', '#.#.###....###.#', '#.############.#', '#.############.#', '#..............#', '################', '     #....#     ', '   ##########   ', '   #........#   ', '   ##########   ', '                ']),
+  knight: bmp(['      ##        ', '     #..#       ', '    #....##     ', '   #...#...#    ', '  #.........#   ', ' #..........#   ', ' #..#####...#   ', '  ##    #...#   ', '       #....#   ', '      #.....#   ', '     #......#   ', '     #......#   ', '    ##########  ', '    #........#  ', '    ##########  ', '                ']),
+  brush: bmp(['            ### ', '           #..# ', '          #..#  ', '         #..#   ', '        #..#    ', '       #..#     ', '      ####      ', '     #####      ', '    ######      ', '    #####       ', '   #####        ', '   ###          ', '  ##            ', '                ', '                ', '                ']),
+  mail: bmp(['                ', '                ', '################', '##............##', '#.#..........#.#', '#..#........#..#', '#...#......#...#', '#....#....#....#', '#.....####.....#', '#..............#', '#..............#', '#..............#', '################', '                ', '                ', '                ']),
+  clock: bmp(['     #####      ', '   ##.....##    ', '  #.........#   ', ' #......#....#  ', ' #......#....#  ', '#.......#.....# ', '#.......#.....# ', '#.......####..# ', '#.............# ', '#.............# ', ' #...........#  ', ' #...........#  ', '  #.........#   ', '   ##.....##    ', '     #####      ', '                ']),
+  app: bmp(['       #        ', '      #.#       ', '     #...#      ', '    #.....#     ', '   #...#...#    ', '  #...###...#   ', ' #...#####...#  ', '#...#######...# ', ' #...#####...#  ', '  #...###...#   ', '   #...#...#    ', '    #.....#     ', '     #...#      ', '      #.#       ', '       #        ', '                '])
 };
 const PATTERNS = {
   gray: ['#.#.#.#.', '.#.#.#.#'],
@@ -166,32 +174,46 @@ function lightsUp() {
 setTimeout(lightsUp, 2600);
 
 /* ───────── Power ───────── */
-let power = 'off', welcomed = false;
+let power = 'off', welcomed = store.get('welcomed', false);
 function crt(dir) {
   inner.classList.remove('crt-on', 'crt-off'); void inner.offsetWidth;
   if (!reduceMotion) inner.classList.add('crt-' + dir);
 }
-async function powerOn() {
+/* quick: a short boot for deep links and desk objects, without the welcome */
+async function powerOn({ quick = false } = {}) {
   if (power !== 'off') return;
   power = 'booting';
   audio.init(); audio.chime();
   setZoom(true);
-  const boot = $('#boot');
+  const boot = $('#boot'), fast = quick || reduceMotion;
   boot.hidden = false; boot.className = 'boot'; boot.innerHTML = '';
   screenEl.classList.add('on'); crt('on'); HQ.power(true);
-  await wait(reduceMotion ? 150 : 800);
+  await wait(fast ? 150 : 800);
   boot.className = 'boot gray';
   boot.innerHTML = `<img class="happy" src="${SPR.happy}" alt="Happy Mac">`;
   audio.floppy();
-  await wait(1600);
-  boot.innerHTML = '<div class="welcome">Welcome to Macintosh.</div>';
-  await wait(1300);
+  await wait(fast ? 550 : 1600);
+  if (!fast) { boot.innerHTML = '<div class="welcome">Welcome to Macintosh.</div>'; await wait(1300); }
   boot.hidden = true; power = 'on'; updatePlacard();
-  if (!welcomed) {
-    welcomed = true; await wait(350);
+  store.set('visited', true);
+  if (!welcomed && !quick) {
+    welcomed = true; store.set('welcomed', true); await wait(350);
     WM.alert({ icon: 'note', html: `<b>Welcome to ${esc(C.first)}'s Macintosh.</b><br>This portfolio is browsed entirely from the menu bar at the top of the screen. Start with <b>Projects</b>.`,
       buttons: [{ label: 'OK' }, { label: 'Show Me', def: true, act: () => WM.openMenuByTitle('Projects') }] });
   }
+}
+/* Returning visitors find the Mac already on */
+function wake() {
+  if (power !== 'off') return;
+  screenEl.classList.add('on'); HQ.power(true); power = 'on'; updatePlacard();
+}
+/* Open a window from outside the screen (a deep link, a desk object): boot and zoom in first */
+async function launch(id, opts) {
+  while (power === 'booting' || power === 'halting') await wait(120);
+  if (power === 'off') await powerOn({ quick: true });
+  if (!view.zoomed && !view.mobile) setZoom(true);
+  WM.dismissModal();
+  return WM.open(id, opts);
 }
 async function shutDown(restart) {
   if (power !== 'on') return;
@@ -202,7 +224,7 @@ async function shutDown(restart) {
   boot.innerHTML = restart ? '' : '<div class="welcome">You may now switch off<br>your Macintosh safely.</div>';
   await wait(restart ? 500 : 1700);
   crt('off'); await wait(reduceMotion ? 60 : 650);
-  screenEl.classList.remove('on'); HQ.power(false); boot.hidden = true; power = 'off'; updatePlacard();
+  screenEl.classList.remove('on'); HQ.power(false); HQ.eject(); boot.hidden = true; power = 'off'; updatePlacard();
   if (restart) { await wait(700); powerOn(); }
   else { await wait(250); setZoom(false); }
 }
