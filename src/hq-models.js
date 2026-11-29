@@ -76,10 +76,11 @@ function buildRoom() {
   mesh(new THREE.BoxGeometry(WW + 0.08, 0.028, RD + 0.06), M.plaster, CX, Y0 - 0.014, rz + 0.03);
   const FZ = -0.6, fp = 0.034, fd = 0.03;
   [[X0 + fp / 2, CY, fp, WH], [X1 - fp / 2, CY, fp, WH], [CX, Y1 - fp / 2, WW, fp], [CX, Y0 + fp / 2, WW, fp]]
-    .forEach(([x, y, w, h]) => mesh(new THREE.BoxGeometry(w, h, fd), M.steel, x, y, FZ));
-  for (let i = 1; i < 3; i++) mesh(new THREE.BoxGeometry(0.018, WH, fd * 0.8), M.steel, X0 + WW * i / 3, CY, FZ);
-  for (let i = 1; i < 4; i++) mesh(new THREE.BoxGeometry(WW, 0.018, fd * 0.8), M.steel, CX, Y0 + WH * i / 4, FZ);
-  mesh(new THREE.PlaneGeometry(WW - 0.01, WH - 0.01), rainMaterial(WW / WH), CX, CY, FZ - 0.008, null, false);
+    .forEach(([x, y, w, h]) => { mesh(new THREE.BoxGeometry(w, h, fd), M.steel, x, y, FZ).userData.pick = 'window'; });
+  for (let i = 1; i < 3; i++) mesh(new THREE.BoxGeometry(0.018, WH, fd * 0.8), M.steel, X0 + WW * i / 3, CY, FZ).userData.pick = 'window';
+  for (let i = 1; i < 4; i++) mesh(new THREE.BoxGeometry(WW, 0.018, fd * 0.8), M.steel, CX, Y0 + WH * i / 4, FZ).userData.pick = 'window';
+  const glass = mesh(new THREE.PlaneGeometry(WW - 0.01, WH - 0.01), rainMaterial(WW / WH), CX, CY, FZ - 0.008, null, false);
+  G.rainU = glass.material.uniforms; glass.userData.pick = 'window';
   mesh(new RoundedBoxGeometry(3.4, 0.04, 0.95, 2, 0.006), M.wood, 0, -0.02, -0.025).castShadow = false;
   const fl = mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: '#0b0b0a', roughness: 0.9 }), 0, -0.76, 0, null, false);
   fl.rotation.x = -Math.PI / 2;
@@ -123,7 +124,7 @@ function buildMac() {
   G.haloMesh = mesh(new THREE.PlaneGeometry(GW, GH), G.haloMat, 0, RCY, zS - 0.0008, g, false);
   G.SC = V3(0, 0.006 + RCY, -0.12 + zS);
   mesh(new THREE.BoxGeometry(0.226, 0.0014, 0.002), M.plasticDk, 0, 0.128, FZ - 0.0006, g, false);
-  mesh(new THREE.BoxGeometry(0.056, 0.0042, 0.004), M.black, 0.0385, 0.064, FZ - 0.0012, g, false);
+  mesh(new THREE.BoxGeometry(0.092, 0.0042, 0.004), M.black, 0.0185, 0.064, FZ - 0.0012, g, false);
   mesh(new THREE.BoxGeometry(0.019, 0.0125, 0.002), M.plasticDk, 0.0755, 0.064, FZ - 0.0003, g, false);
   mesh(new THREE.BoxGeometry(0.012, 0.0036, 0.002), M.black, 0.0755, 0.064, FZ + 0.0004, g, false);
   mesh(new THREE.CylinderGeometry(0.0011, 0.0011, 0.002, 12), M.black, 0.083, 0.0575, FZ, g, false).rotation.x = Math.PI / 2;
@@ -182,8 +183,9 @@ function buildMouse() {
   const M = G.M;
   mesh(new RoundedBoxGeometry(0.2, 0.003, 0.24, 2, 0.0012), M.fabric, 0.27, 0.0015, 0.165);
   blob(0.26, 0.3, 0.27, 0.165, 0.45);
-  const g = new THREE.Group();
+  const g = G.mouseG = new THREE.Group();
   g.position.set(0.27, 0.003, 0.17); g.rotation.y = -0.08; G.scene.add(g);
+  G.mouseHome = g.position.clone();
   mesh(new RoundedBoxGeometry(0.058, 0.032, 0.106, 4, 0.009), M.plastic, 0, 0.016, 0, g);
   G.mouseBtnY = 0.0305;
   G.mouseBtn = mesh(new RoundedBoxGeometry(0.047, 0.006, 0.041, 2, 0.0018), M.plasticDk, 0, G.mouseBtnY, -0.029, g);
@@ -231,11 +233,12 @@ function buildLamp() {
   cone.quaternion.setFromUnitVectors(V3(0, -1, 0), dir); s.add(cone);
   const beam = beamMaterial();
   cone.add(new THREE.Mesh(new THREE.ConeGeometry(br, bh, 48, 1, true), beam));
-  G.dust = dustPoints(bh, br, 420); cone.add(G.dust);
+  cone.traverse(o => { o.userData.nopick = true; });
+  G.dust = dustPoints(bh, br, 420); G.dust.userData.nopick = true; cone.add(G.dust);
   blob(0.22, 0.22, 0.4, -0.27, 0.6);
   /* Everything the lamp lights, on one dimmer (0 = off, 1 = on) for the warm-up at the start */
   G.setLamp = k => {
-    spot.intensity = 2.3 * k; spill.intensity = 0.18 * k; bounce.intensity = 0.9 * k;
+    spot.intensity = 2.3 * k; spill.intensity = 0.18 * k; bounce.intensity = 0.9 * k; G.scene.environmentIntensity = 0.3 + 0.7 * k;
     bulb.material.color.setRGB(0.2 + 8.8 * k, 0.18 + 6.2 * k, 0.15 + 3.45 * k);
     lining.emissiveIntensity = 0.35 * k; beam.uniforms.k.value = k; G.dust.material.uniforms.k.value = k;
   };
@@ -290,16 +293,35 @@ function buildMug() {
   mesh(new THREE.CircleGeometry(0.0356, 48), M.coffee, 0, 0.079, 0, g, false).rotation.x = -Math.PI / 2;
   mesh(new THREE.TorusGeometry(0.021, 0.0055, 14, 32, Math.PI), M.enamel, 0.04, 0.05, 0, g).rotation.z = -Math.PI / 2;
   const steam = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 0.18), steamMaterial());
+  steam.userData.nopick = true;
   steam.position.set(MUG.x, 0.18, MUG.z); G.scene.add(steam);
   blob(0.13, 0.13, MUG.x, MUG.z, 0.55);
 }
 function buildFloppies() {
   const edge = new THREE.MeshStandardMaterial({ color: '#262629', roughness: 0.5 });
-  [['Portfolio', 'System 1.1 · 400K', -0.255, 0.0017, 0.19, 0.35], ['System', 'Startup disk', -0.25, 0.0052, 0.186, 0.12]].forEach(([l, s, x, y, z, ry]) => {
-    const top = new THREE.MeshStandardMaterial({ map: floppyTexture(l, s), roughness: 0.45 });
-    mesh(new THREE.BoxGeometry(0.09, 0.0033, 0.094), [edge, edge, top, edge, edge, edge], x, y, z).rotation.y = ry;
+  /* In the lamplight, right of the Mac: visible whatever the window's shape, and clear of the label */
+  const [, disk] = [['System', 'Startup disk', 0.262, 0.0017, -0.128, 0.5], ['Portfolio', 'System 1.1 · 400K', 0.255, 0.0052, -0.121, 0.74]].map(([l, s, x, y, z, ry]) => {
+    const top = new THREE.MeshStandardMaterial({ map: floppyTexture(l, s), roughness: 0.45 }), m = mesh(new THREE.BoxGeometry(0.09, 0.0033, 0.094), [edge, edge, top, edge, edge, edge], x, y, z);
+    m.rotation.y = ry; return m;
   });
-  blob(0.14, 0.14, -0.25, 0.19, 0.5);
+  disk.userData.pick = 'floppy';
+  G.disk = { mesh: disk, home: disk.position.clone(), ry: disk.rotation.y, inside: false, anim: null };
+  blob(0.14, 0.14, 0.258, -0.125, 0.5);
+}
+/* The Portfolio disk's trip: lift off the pile, square up, carry to the drive, slide in shutter first */
+const SLOT = { x: 0.0185, y: 0.07, z: 0.017 };
+function diskPose(e) {
+  const d = G.disk, h = d.home, sm = k => k * k * (3 - 2 * k), seg = (a, b) => sm(Math.min(1, Math.max(0, (e - a) / (b - a))));
+  const lift = seg(0, 0.28), carry = seg(0.22, 0.72), push = seg(0.72, 1);
+  d.mesh.position.set(h.x + (SLOT.x - h.x) * carry, h.y + 0.07 * lift * (1 - carry) + (SLOT.y - h.y) * carry, h.z + (SLOT.z + 0.07 - h.z) * carry - 0.12 * push);
+  d.mesh.rotation.y = d.ry * (1 - Math.max(lift, carry));
+}
+function moveDisk(inward, done) { G.disk.anim = { t0: performance.now(), inward, done }; }
+function stepDisk(now) {
+  const a = G.disk.anim, k = Math.min(1, (now - a.t0) / (reduceMotion ? 1 : 1500));
+  diskPose(a.inward ? k : 1 - k);
+  G.renderer.shadowMap.needsUpdate = G.dirty = true;
+  if (k >= 1) { G.disk.anim = null; G.disk.inside = a.inward; a.done?.(); }
 }
 function buildPoster() {
   const M = G.M, g = new THREE.Group(), W = 0.3, H = 0.4, f = 0.012, d = 0.02;
@@ -314,7 +336,7 @@ function buildPoster() {
 function buildLights() {
   const s = G.scene;
   s.add(new THREE.HemisphereLight('#51608a', '#24170e', 0.45));
-  const win = new THREE.RectAreaLight('#8594c4', 1.3, G.win.w, G.win.h * 0.6);
+  const win = G.winLight = new THREE.RectAreaLight('#8594c4', 1.3, G.win.w, G.win.h * 0.6);
   win.position.set(G.win.x, G.win.y + G.win.h * 0.18, -0.52); win.lookAt(-0.5, 0.5, 1); s.add(win);
   const scr = G.screenLight = new THREE.RectAreaLight('#dfe8ff', 0, G.SW, G.SH);
   scr.position.set(G.SC.x, G.SC.y, G.SC.z + 0.002); scr.lookAt(G.SC.x, G.SC.y - 0.05, 2); s.add(scr);

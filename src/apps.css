@@ -1,0 +1,93 @@
+/* ───────── Demos and desk accessories ───────── */
+#screen canvas{image-rendering:pixelated}
+
+/* Chessboards: dithered dark squares, 1-bit pieces */
+.board{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid #000;box-shadow:1px 1px 0 #000}
+.board .sq{display:flex;align-items:center;justify-content:center;aspect-ratio:1;margin:0;padding:0;border:0;border-radius:0;background:#fff}
+.board .sq.dk{background:var(--checker) 0 0/2px 2px}
+.board img{image-rendering:pixelated}
+.board.mini{width:128px}.board.mini img{width:13px;height:13px}
+.board.big{width:256px;margin:0 auto}.board.big img{width:26px;height:26px}
+.board.big .sq{position:relative}
+.board.big .sq.sel,.board.big .sq.last{box-shadow:inset 0 0 0 2px #000}
+.board.big .sq.sel{box-shadow:inset 0 0 0 2px #000,inset 0 0 0 4px #fff}
+.board.big .sq.tgt::after{content:"";position:absolute;width:8px;height:8px;background:#000;box-shadow:0 0 0 2px #fff}
+.board.big .sq.tgt:has(img)::after{inset:2px;width:auto;height:auto;background:none;box-shadow:inset 0 0 0 2px #000}
+.board.big .sq:focus-visible{outline:2px dotted #000;outline-offset:-4px}
+.chess{padding:2px 0 0}
+.ch-status{min-height:18px;margin:8px 0 0;text-align:center;font-size:12px}
+.chess+.ch-status+.actions{justify-content:center;margin-top:8px}
+
+/* Probe Explorer */
+.pe{display:grid;grid-template-columns:136px 1fr;gap:12px;margin:10px 0 4px}
+.pe-list{display:flex;flex-direction:column;border:1px solid #000;align-self:start}
+.pe-list button{padding:2px 6px;border:0;border-radius:0;background:#fff;color:#000;font:500 12px/16px var(--ui);text-align:left}
+.pe-list button.on{background:#000;color:#fff}
+.pe-list button:focus-visible{outline:1px dotted #000;outline-offset:-2px}
+.pe-chart,.pe-heat{display:block;max-width:100%;border:1px solid #000}
+.pe-read{margin:6px 0 0;font-size:12px}
+.pe-hover{min-height:15px}
+.pe-ex{display:flex;gap:14px;align-items:flex-start}
+.pe-ex p{margin:0 0 6px}
+
+/* Path Race */
+.race{display:grid;grid-template-columns:190px 1fr;gap:14px;margin:8px 0}
+.race-g{border:1px solid #000;max-width:100%}
+.race .kv{margin:0 0 6px}
+.race-pick{margin:0;font-size:12px}
+.b .na{font-size:11px;grid-column:span 2}
+
+/* Test Case Builder */
+.tc-req .dim{margin:8px 0 0}
+.tc-log{margin:10px 0 6px;font:18px/1 "VT323",ui-monospace,monospace}
+.tc-log div{padding:1px 0}
+.tc-out td{font-size:12px}
+
+/* Chalkboard */
+.ch{display:grid;grid-template-columns:1fr 128px;gap:10px;margin:8px 0 4px}
+.ch-board{width:100%;height:auto;border:1px solid #000;background:#fff}
+.ch-log{margin:0;padding:0;list-style:none;font-size:11px;max-height:250px;overflow:hidden}
+.content .ch-log li{padding:0 0 5px;margin:0}
+.content .ch-log li::before{display:none}
+.ch-log code{font:15px/1 "VT323",ui-monospace,monospace}
+.ch-say{min-height:18px;margin:4px 0 0;font:italic 400 17px/1.2 var(--serif)}
+
+/* Terminal */
+.tty{background:#000;color:#fff;overflow:auto!important;padding:6px 8px!important;font:18px/1.05 "VT323",ui-monospace,monospace}
+.tty-out div{white-space:pre-wrap;word-break:break-word}
+.tty-line{display:flex;gap:8px;align-items:baseline}
+.tty-ps{flex:none}
+.tty input{flex:1;min-width:0;padding:0;border:0;border-radius:0;outline:0;background:none;color:#fff;font:inherit;caret-color:#fff}
+#screen .tty input{cursor:text}
+
+/* Paint */
+.paint{display:grid;grid-template-columns:78px 1fr;height:100%}
+.p-tools{display:flex;flex-direction:column;gap:4px;padding:6px;border-right:1px solid #000;overflow:auto}
+.p-tools .mbtn{min-width:0;padding:2px 4px;font-size:12px}
+.p-sep{height:1px;margin:3px 0;background:var(--checker) 0 0/2px 2px}
+.p-can{display:block;width:100%;height:100%;background:#fff;object-fit:contain}
+#screen .p-can{cursor:crosshair}
+
+/* Mail */
+.mail{display:flex;flex-direction:column;gap:6px;height:100%}
+.m-row{display:flex;gap:8px;align-items:center;font-size:12px;border-bottom:1px solid #000;padding:0 0 4px}
+.m-row span{flex:0 0 58px;font-weight:600}
+.m-row input{flex:1;min-width:0;padding:1px 4px;border:1px solid #000;border-radius:0;background:#fff;color:#000;font:500 13px/18px var(--ui);outline:0}
+.mail .np{flex:1;min-height:90px;border:1px solid #000}
+.mail .actions{margin-top:4px}
+
+/* Notes: MacWrite */
+.macwrite{padding-top:0!important}
+.ruler{position:sticky;top:0;z-index:1;height:16px;margin:0 -14px 10px;border-bottom:1px solid #000;background:#fff repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 8px) 0 100%/100% 5px no-repeat}
+.mw-body h2{margin:6px 0 10px;font:700 20px/1.15 var(--ui)}
+.mw-body h3{margin:16px 0 6px;letter-spacing:.06em}
+.mw-body p{line-height:1.5}
+.mw-body table{margin:8px 0 12px}
+.mw-body blockquote{margin:8px 0;padding:4px 10px;border-left:3px solid #000}
+.mw-body code{font:16px/1 "VT323",ui-monospace,monospace}
+.content .mw-body ol{margin:0 0 8px;padding-left:22px;list-style:decimal}
+.content .mw-body ol li{padding-left:2px}
+.content .mw-body ol li::before{display:none}
+
+/* Screen saver */
+.saver{position:absolute;inset:0;z-index:60;width:100%;height:100%;background:#000}
