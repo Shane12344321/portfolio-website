@@ -1,9 +1,10 @@
 <title>Shane Sarosh's Macintosh</title>
 <meta name="theme-color" content="#030403">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' width='12' height='14' rx='1.5' fill='%23e6dec8'/%3E%3Crect x='3' y='14' width='10' height='2' fill='%23b3a88f'/%3E%3Crect x='4' y='2' width='8' height='7' fill='%23101210'/%3E%3Crect x='5' y='3' width='6' height='5' fill='%23f4f6fb'/%3E%3Cpath d='M6 4h1v1H6zM9 4h1v1H9zM6 6h1v1H6zM9 6h1v1H9zM7 7h2v1H7z' fill='%23101210'/%3E%3Crect x='8' y='11' width='4' height='1' fill='%233a352c'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Shane Sarosh is a computer science undergraduate at VIT working on AI interpretability, developer tools and applied AI. His portfolio runs on a 1984 Macintosh.">
 <link rel="canonical" href="https://shanesarosh.xyz/">
 <meta property="og:type" content="website">
@@ -13,8 +14,11 @@
 <meta property="og:image" content="https://shanesarosh.xyz/social.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A 1984 Macintosh on a walnut desk under a lamp at dusk, beside a museum-style label reading Shane Sarosh">
+<meta property="og:site_name" content="Shane Sarosh">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shanesarosh.xyz/social.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shane Sarosh","url":"https://shanesarosh.xyz/","jobTitle":"CS Student, AI and Software Engineering","affiliation":{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology"},"sameAs":["https://github.com/Shane12344321","https://www.linkedin.com/in/shanesarosh"]}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script>/* Desktops will want three.js for the room: start fetching it now (phones never load it) */
-if (innerWidth >= 720) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.crossOrigin = 'anonymous'; l.href = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'; document.head.append(l); }</script>
+<script>/* Desktops will want three.js and the room built with it: start fetching both now (phones never load them) */
+if (innerWidth >= 720) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '/vendor/three-hq.js?v=0.170.0'; document.head.append(l);
+  const r = l.cloneNode(); r.href = '/hq.js?v=__HQV__'; document.head.append(r); }</script>

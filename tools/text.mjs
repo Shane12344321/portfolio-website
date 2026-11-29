@@ -8,6 +8,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const list = items => `<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
 const ext = (href, label) => `<a href="${esc(href)}">${esc(label)}</a>`;
 const SITE = 'https://shanesarosh.xyz';
+/* The two families this page sets, from the same files as the Macintosh */
+const FONTS = readFileSync('src/fonts.css', 'utf8').split('\n').filter(l => /IBM Plex Mono|Instrument Serif/.test(l)).join('\n');
 
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: C.name, url: SITE + '/', email: 'mailto:' + C.contact.email,
@@ -43,10 +45,11 @@ const html = `<!doctype html>
 <link rel="canonical" href="${SITE}/text/">
 <meta name="theme-color" content="#ece9e2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' width='12' height='14' rx='1.5' fill='%23e6dec8'/%3E%3Crect x='3' y='14' width='10' height='2' fill='%23b3a88f'/%3E%3Crect x='4' y='2' width='8' height='7' fill='%23101210'/%3E%3Crect x='5' y='3' width='6' height='5' fill='%23f4f6fb'/%3E%3Cpath d='M6 4h1v1H6zM9 4h1v1H9zM6 6h1v1H6zM9 6h1v1H9zM7 7h2v1H7z' fill='%23101210'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">${JSON.stringify(person)}</script>
 <style>
+${FONTS}
 :root{--paper:#ece9e2;--ink:#1b1a18;--mute:#6a665d;--rule:#cdc8bd;--signal:#c4432f;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
