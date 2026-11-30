@@ -107,6 +107,15 @@
   \resumeItemListEnd
 
   \resumeProjectHeading
+    {\textbf{Snitches Get Vetoed? --- LLM Agent Collusion} $|$ \emph{Apart Research, Python}}
+    {\href{https://apartresearch.com/sprints/projects/snitches-get-vetoed-reporter-avoidance-and-coalition-lockin-among-llm-agents-ypd6}{\underline{Report}} $|$ \href{https://github.com/Shane12344321/nobody-likes-a-rat}{\underline{GitHub}} $|$ Oct. 2026}
+  \resumeItemListStart
+    \resumeItem{Ported Reuben \& Stephenson's ``Nobody likes a rat'' experiment to a multi-agent LLM harness for the Apart Research AI Collusion Sprint, testing whether agents veto peer reviewers or lock in collusive teams.}
+    \resumeItem{Ran 11,952 matched-block admission vignettes across four models: honest-history OpenAI models showed no reporter bias (within $\pm 4.3$ pp), while DeepSeek-V4-Flash penalized reporters by 12.5 pp (95\% CI 7.1--17.6) even without reviews; given a lying history and goal, gpt-6.1-sol vetoed all reporters (160/160) and no others (0/320).}
+    \resumeItem{In a 6-pair stress test with private chat (480 coded chats), 75\% of lies followed explicit overstatement pacts and voting returned every separated agent to its group (48/48 vs.\ 11/48 random; 2\% vs.\ 13\% sanctioned).}
+  \resumeItemListEnd
+
+  \resumeProjectHeading
     {\textbf{Searchless Chess: Mechanistic Interpretability} $|$ \emph{Python, JAX, Scikit-learn}}
     {\href{https://github.com/Shane12344321}{\underline{GitHub}} $|$ Jun. 2026}
   \resumeItemListStart
@@ -114,14 +123,6 @@
     \resumeItem{Recovered board state with near-perfect fidelity from layer activations (material balance $R^2 = 0.999$, center control $R^2 = 0.989$, near-ceiling castling-rights AUC).}
     \resumeItem{Found that this interpretable structure peaks in layers 1--3 before degrading as later layers shift to encoding action values.}
     \resumeItem{Built a Chrome extension and WebSocket pipeline that visualizes the transformer's move preferences in real time during post-game analysis.}
-  \resumeItemListEnd
-
-  \resumeProjectHeading
-    {\textbf{Hybrid Job Hunter} $|$ \emph{Python, Playwright, GitHub Actions, Telegram API}}
-    {\href{https://github.com/Shane12344321/hybrid-job-hunter}{\underline{GitHub}} $|$ Jul. 2026}
-  \resumeItemListStart
-    \resumeItem{Engineered adapters for seven ATS and career platforms, combining structured APIs with Playwright browser automation to monitor JavaScript-rendered career pages on scheduled GitHub Actions runs with no dedicated infrastructure.}
-    \resumeItem{Designed for fault tolerance --- per-source health tracking, request budgets, and queued retries --- running unattended on a scheduled cadence.}
   \resumeItemListEnd
 \resumeSubHeadingListEnd
 
