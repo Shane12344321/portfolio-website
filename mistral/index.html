@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terra Viva — Grown, Not Made</title>
+<meta name="description" content="A living website grown in real time with three.js. Every blade of grass, tree and firefly is drawn by code." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-word">Terra&nbsp;Viva</div>
+  <div class="loader-count"><span id="loadNum">0</span></div>
+</div>
+
+<canvas id="scene"></canvas>
+
+<nav class="nav blend">
+  <a class="nav-logo" href="#hero" data-goto="#hero">Terra Viva<sup>®</sup></a>
+  <div class="nav-links">
+    <a href="#flora" data-goto="#flora">Flora</a>
+    <a href="#canopy" data-goto="#canopy">Canopy</a>
+    <a href="#visit" data-goto="#visit">Visit</a>
+  </div>
+</nav>
+
+<main id="smooth">
+  <div id="content">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <p class="eyebrow blend hero-fade">Procedural botany studio — est. 2025</p>
+        <h1 class="hero-title blend" aria-label="Terra Viva">
+          <span class="line"><span class="ch">T</span><span class="ch">E</span><span class="ch">R</span><span class="ch">R</span><span class="ch">A</span></span>
+          <span class="line line-2"><span class="ch">V</span><span class="ch">I</span><span class="ch">V</span><span class="ch">A</span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="hero-sub blend hero-fade">A living website, grown in real time.<br/>Every blade of grass, tree and firefly on this page is drawn by code — no photographs, no video.</p>
+          <p class="hero-scroll blend hero-fade" data-speed="0.35">Scroll to grow<span class="arrow">↓</span></p>
+        </div>
+      </div>
+      <p class="hero-meta blend hero-fade" data-speed="0.18">51.5072° N — a meadow, rendered live / three.js r160</p>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee blend" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Grown, not made ✦ Procedural ✦ Real-time ✦ Living ✦ Terra Viva ✦&nbsp;</span>
+        <span>Grown, not made ✦ Procedural ✦ Real-time ✦ Living ✦ Terra Viva ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto" id="manifesto">
+      <span class="ghost-word blend" data-speed="0.12" aria-hidden="true">BLOOM</span>
+      <p class="eyebrow blend">01 — Manifesto</p>
+      <h2 class="manifesto-text blend" data-split>We don't decorate with nature — we grow it. This page is a garden rendered live in your browser, shaped by wind, light and the motion of your scroll.</h2>
+      <div class="manifesto-cols">
+        <p class="blend reveal">No stock imagery. No pre-rendered video. The meadow you just scrolled past was seeded by a random number generator and bent by a simulated breeze.</p>
+        <p class="blend reveal">Scroll on — the garden changes biome with you: forest, still water, and first light over the ridge.</p>
+      </div>
+    </section>
+
+    <!-- ============ FLORA ============ -->
+    <section class="flora" id="flora">
+      <header class="flora-head">
+        <p class="eyebrow blend">02 — The Flora</p>
+        <h2 class="flora-title blend">Four studies,<br/><em>drawn by algorithm</em></h2>
+        <p class="blend reveal flora-note">Each portrait below is generated on a 2D canvas by a seeded procedure — the same math that grows the world behind this page.</p>
+      </header>
+      <div class="cards">
+        <div class="card-wrap" data-speed="-0.06">
+          <article class="card reveal" data-tilt>
+            <div class="card-art"><canvas data-art="fern" data-seed="11"></canvas></div>
+            <div class="card-meta"><span class="idx">Nº 01</span><h3>Silver Fern</h3><p class="latin">Polypodium vulgare</p></div>
+          </article>
+        </div>
+        <div class="card-wrap" data-speed="0.05">
+          <article class="card reveal" data-tilt>
+            <div class="card-art"><canvas data-art="bloom" data-seed="42"></canvas></div>
+            <div class="card-meta"><span class="idx">Nº 02</span><h3>Wild Bloom</h3><p class="latin">Papaver rhoeas</p></div>
+          </article>
+        </div>
+        <div class="card-wrap" data-speed="-0.05">
+          <article class="card reveal" data-tilt>
+            <div class="card-art"><canvas data-art="reeds" data-seed="7"></canvas></div>
+            <div class="card-meta"><span class="idx">Nº 03</span><h3>Reed Bed</h3><p class="latin">Phragmites australis</p></div>
+          </article>
+        </div>
+        <div class="card-wrap" data-speed="0.06">
+          <article class="card reveal" data-tilt>
+            <div class="card-art"><canvas data-art="leaf" data-seed="23"></canvas></div>
+            <div class="card-meta"><span class="idx">Nº 04</span><h3>Vein Leaf</h3><p class="latin">Ficus elastica</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CANOPY / ZONES ============ -->
+    <section class="zones" id="canopy">
+      <div class="zone-block">
+        <p class="eyebrow blend">03 — The Canopy</p>
+        <h2 class="zone-title blend">Into the <em>forest</em></h2>
+        <p class="blend zone-copy reveal">Recursive branches, instanced across the hillside. Fireflies wake as the light falls — each one a point of light with its own drift.</p>
+      </div>
+      <div class="zone-block right">
+        <p class="eyebrow blend">04 — The Still Water</p>
+        <h2 class="zone-title blend">A lake at <em>dusk</em></h2>
+        <p class="blend zone-copy reveal">The terrain dips into a basin and the water takes over. Ripples are a fragment shader; the mist is a handful of soft sprites breathing slowly.</p>
+      </div>
+      <div class="zone-block">
+        <p class="eyebrow blend">05 — First Light</p>
+        <h2 class="zone-title blend">Dawn over the <em>ridge</em></h2>
+        <p class="blend zone-copy reveal">The path climbs and the palette warms to amber. Butterflies — two triangles each — lift off as the sun clears the hill.</p>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" id="visit">
+      <p class="eyebrow blend">Visit the garden</p>
+      <a class="footer-word blend" href="#hero" data-goto="#hero">Terra&nbsp;Viva<sup>®</sup></a>
+      <div class="footer-row">
+        <p class="blend">© 2025 Terra Viva Studio</p>
+        <p class="blend">Grown with three.js — no images were harmed</p>
+        <a class="blend" href="#hero" data-goto="#hero">Back to the surface ↑</a>
+      </div>
+    </footer>
+
+  </div>
+</main>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
