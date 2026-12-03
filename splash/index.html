@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060d1c">
+<meta name="description" content="A pocket pool. Tilt your phone and the water sloshes with the gyroscope.">
+<meta property="og:title" content="splash — tilt the water">
+<meta property="og:description" content="A mobile experiment: move water by tilting your device.">
+<link rel="canonical" href="https://shanesarosh.xyz/splash/">
+<title>splash — tilt the water</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#060d1c;color:#eaf2ff;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#water{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(18px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px))}
+.ui header,.ui footer{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7d92b8}
+.ui a{pointer-events:auto;color:#c9d9f5;text-decoration:none;border-bottom:1px solid #3b4f78;padding-bottom:2px}
+.ui a:focus-visible,button:focus-visible{outline:2px solid #7fb2ff;outline-offset:4px}
+.center{margin:auto;text-align:center;transform:translateY(-6vh)}
+h1{margin:0;font:italic 400 clamp(64px,18vw,150px)/0.95 Georgia,'Times New Roman',serif;letter-spacing:-.04em;color:#f2f7ff;text-shadow:0 6px 40px #1d4ed855}
+#hint{margin:18px 0 0;font-size:14px;color:#9db1d6}
+#enable{pointer-events:auto;margin-top:22px;padding:13px 26px;border-radius:999px;border:1px solid #3b5a8f;background:#12244a;color:#dbe7ff;font:600 14px/1 inherit;cursor:pointer}
+#enable:hover{background:#1a3160}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){h1{text-shadow:none}}
+</style>
+</head>
+<body>
+<canvas id="water" aria-label="Interactive water that moves when you tilt the device"></canvas>
+<div class="ui">
+<header><a href="/">shanesarosh.xyz</a><span>gyroscope experiment</span></header>
+<div class="center">
+<h1>splash</h1>
+<p id="hint">tilt your device — the water follows</p>
+<button id="enable" hidden>enable motion</button>
+</div>
+<footer><span>tilt · slosh · splash</span><span>canvas · no libraries</span></footer>
+</div>
+<script>
+(()=>{'use strict';
+const canvas=document.getElementById('water'),ctx=canvas.getContext('2d'),hint=document.getElementById('hint'),btn=document.getElementById('enable');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL=4,TENSION=0.028,REST=0.01,GRAV=0.15,SLOPE=0.55,DAMP=0.988;
+let W=0,H=0,N=0,h=null,v=null,baseY=0,bubbles=[],lastInput=0;
+const tilt={x:0,y:0},sm={x:0,y:0};
+const clamp=(n,a,b)=>n<a?a:n>b?b:n;
+function resize(){
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  W=window.innerWidth;H=window.innerHeight;
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  N=Math.max(48,Math.ceil(W/COL)+2);
+  h=new Float32Array(N);v=new Float32Array(N);
+  baseY=H*0.52;bubbles=[];
+}
+window.addEventListener('resize',resize);resize();
+const surfY=i=>baseY+sm.y*H*0.03-h[i];
+function impulse(x,f){
+  const i=clamp(Math.round(x/COL),1,N-2);
+  f=clamp(f,-9,9);
+  v[i]+=f;v[i-1]+=f*0.5;v[i+1]+=f*0.5;
+  lastInput=performance.now();
+}
+let down=false,px=0,py=0;
+canvas.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY;impulse(e.clientX,5);canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse'||down){
+    impulse(e.clientX,(e.clientY-py)*0.6+(e.clientX-px)*0.15);
+    px=e.clientX;py=e.clientY;
+  }
+});
+canvas.addEventListener('pointerup',()=>{down=false;});
+canvas.addEventListener('pointercancel',()=>{down=false;});
+function onOrient(e){
+  const b=e.beta??0,g=e.gamma??0;
+  const a=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*Math.PI/180;
+  const c=Math.cos(a),s=Math.sin(a),dx=g,dy=-b;
+  tilt.x=clamp((dx*c+dy*s)/40,-1,1);
+  tilt.y=clamp((-dx*s+dy*c)/40,-1,1);
+  lastInput=performance.now();
+}
+function startMotion(){
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    btn.hidden=false;
+    hint.textContent='tap below — iOS asks before sharing the gyroscope';
+    btn.addEventListener('click',async()=>{
+      try{
+        const r=await DeviceOrientationEvent.requestPermission();
+        if(r==='granted'){window.addEventListener('deviceorientation',onOrient);btn.hidden=true;hint.textContent='tilt your device — the water follows';}
+        else{btn.hidden=true;hint.textContent='motion blocked — drag on the water to stir it';}
+      }catch(_){btn.hidden=true;hint.textContent='drag on the water to stir it';}
+    });
+  }else{
+    window.addEventListener('deviceorientation',onOrient);
+  }
+}
+startMotion();
+function step(){
+  sm.x+=(tilt.x-sm.x)*0.08;sm.y+=(tilt.y-sm.y)*0.08;
+  const mid=(N-1)/2;
+  for(let i=1;i<N-1;i++){
+    v[i]+=((h[i-1]+h[i+1])*0.5-h[i])*TENSION;
+    v[i]+=(sm.x*(i-mid)*SLOPE-h[i])*REST;
+    v[i]+=sm.x*GRAV;
+    v[i]*=DAMP;
+    h[i]+=v[i];
+  }
+  h[0]=h[1];h[N-1]=h[N-2];v[0]=0;v[N-1]=0;
+  const now=performance.now();
+  if(!reduce&&now-lastInput>2500){
+    const t=now/900;
+    for(let i=1;i<N-1;i++)v[i]+=Math.sin(i*0.35+t)*0.012;
+  }
+  for(let i=1;i<N-1;i++){
+    if(Math.abs(v[i])>2.2&&bubbles.length<220&&Math.random()<0.3){
+      bubbles.push({x:i*COL,y:surfY(i),vy:-0.4-Math.random()*0.7,r:1+Math.random()*2.2,life:1});
+    }
+  }
+  for(let i=bubbles.length-1;i>=0;i--){
+    const b=bubbles[i];
+    b.y+=b.vy;b.vy-=0.02;b.x+=Math.sin(b.y*0.12)*0.3;b.life-=0.008;
+    if(b.life<=0||b.y<surfY(clamp(Math.round(b.x/COL),0,N-1))-14)bubbles.splice(i,1);
+  }
+}
+function draw(){
+  const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#0b1a36');bg.addColorStop(1,'#040a17');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const moon=ctx.createRadialGradient(W*0.78,H*0.16,4,W*0.78,H*0.16,H*0.5);
+  moon.addColorStop(0,'rgba(190,215,255,0.20)');moon.addColorStop(1,'rgba(190,215,255,0)');
+  ctx.fillStyle=moon;ctx.fillRect(0,0,W,H);
+  const wg=ctx.createLinearGradient(0,baseY-H*0.25,0,H);
+  wg.addColorStop(0,'rgba(125,180,255,0.95)');
+  wg.addColorStop(0.22,'rgba(45,110,235,0.92)');
+  wg.addColorStop(1,'#071a40');
+  ctx.beginPath();
+  ctx.moveTo(-COL,H);
+  for(let i=0;i<N;i++)ctx.lineTo(i*COL,surfY(i));
+  ctx.lineTo(W+COL,H);
+  ctx.closePath();
+  ctx.fillStyle=wg;ctx.fill();
+  ctx.beginPath();
+  for(let i=0;i<N;i++){const x=i*COL,y=surfY(i);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.strokeStyle='rgba(200,226,255,0.85)';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='rgba(230,242,255,0.75)';
+  for(let i=1;i<N-1;i++){
+    const a=Math.abs(v[i]);
+    if(a>1.1){ctx.beginPath();ctx.arc(i*COL,surfY(i),1+Math.min(2.4,a*0.5),0,6.2832);ctx.fill();}
+  }
+  for(const b of bubbles){
+    ctx.fillStyle='rgba(191,219,254,'+(b.life*0.45).toFixed(3)+')';
+    ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.2832);ctx.fill();
+  }
+  const vig=ctx.createRadialGradient(W/2,H*0.55,H*0.35,W/2,H*0.55,H*0.95);
+  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(2,6,16,0.55)');
+  ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
+}
+function frame(){step();draw();requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
