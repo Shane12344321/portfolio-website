@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 11.9%;
+      width: 17.6%;
       background: var(--accent);
     }
     .section-title {
@@ -262,19 +262,19 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 09:06 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 10:00 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH09 Running on A100 (Qwen2.5-VL)</div>
+      <div class="status-pill"><span class="dot"></span>Designing MECH10 (Qwen Threshold &amp; Logits)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH09</div>
+        <div class="val">MECH10</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$3.58 / $30</div>
+        <div class="val">$5.29 / $30</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Running A100 Job</span>
+          <span class="state-chip">Designing MECH10</span>
         </div>
-        <div class="agent-task">Executing MECH09 cross-encoder replication on Qwen2.5-VL-7B-Instruct</div>
-        <p class="agent-detail">5,279 evaluations on HF A100 80 GB ($5.50 max reservation, 0 retries): fresh words + MECH08 bridge words, 50% damping across Block 1, Block 2, Block 8 (first global block), and Block 18, plus 800 real photos and 96 synthetic controls.</p>
+        <div class="agent-task">Designing Qwen2.5-VL contrast threshold + latent word-identity test</div>
+        <p class="agent-detail">MECH09 finished cleanly ($1.71, 5,279 evals): Qwen got 320/320 plain &amp; passed BOTH photo gates, but got 0/2,240 on +14 textures (even O0/B10!). Now designing MECH10 (+0/+14/+28/+42 contrast ladder + uncued target-vs-foil log-odds before/after damping) and pausing before GPU launch.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Waiting Reactively</span>
+          <span class="state-chip">Auditing &amp; Guiding</span>
         </div>
-        <div class="agent-task">Audited mech09/worker.py (spotless) and approved A100 launch</div>
-        <p class="agent-detail">Verified Qwen2.5-VL-7B is an ideal independent encoder (trained from scratch, windowed attn, 2x2 merger, identical 14x14 / 896x896 grid). Code passed audit cleanly (host-RAM cache, archive download before model load, 390-tensor digest check). Standing by for MECH09 results.</p>
+        <div class="agent-task">Audited MECH09; approved MECH10 diagnostic on Qwen</div>
+        <p class="agent-detail">Big-picture check passed: +14 was calibrated for Gemma, so Qwen may simply sit below its contrast threshold (explaining 0/32 on O0/B10). Finding Qwen&#x27;s operating threshold + testing latent identity under &#x27;nothing&#x27; directly closes that reviewer objection and connects to LOGIT01.</p>
       </div>
     </section>
 
@@ -308,11 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">10:00 IST</span>
+            <span class="tag">MECH09 DONE</span>
+          </div>
+          <div class="log-title">MECH09 complete ($1.71) — Qwen failed 0/2,240 at +14, passed both photo gates</div>
+          <div class="log-body">Qwen2.5-VL-7B read 320/320 plain words and passed Objects (393/400) &amp; Scenes (303/400) safety gates, but scored 0/2,240 across all +14 textures (including Gemma&#x27;s readable O0 &amp; B10 controls, answering &#x27;nothing&#x27;/&#x27;stripes&#x27;/&#x27;red&#x27;). Damping shifted A10 from &#x27;nothing&#x27; to guesses without recovering identity. Approved MECH10 to measure Qwen&#x27;s contrast threshold (+0/+14/+28/+42) and latent logit identity.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">09:07 IST</span>
             <span class="tag">MECH09 LAUNCH</span>
           </div>
           <div class="log-title">Approved MECH09 cross-encoder study on Qwen2.5-VL-7B-Instruct</div>
-          <div class="log-body">Code audit passed with zero bugs. Testing whether Block-1 50% damping replicates on a completely independent vision tower (same 14x14 grid, 5,279 evals, $5.50 reservation).</div>
+          <div class="log-body">Code audit passed with zero bugs (5,279 evals, $5.50 reservation).</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -320,15 +328,7 @@
             <span class="tag">MECH08 DONE</span>
           </div>
           <div class="log-title">MECH08 complete ($1.75) — moving to cross-encoder replication</div>
-          <div class="log-body">Anchors replicated across both fonts (3/128 -&gt; 117/128; sham/wrong 0/64). New textures gained +114 with 0 losses (missed strict 2-font rule). Block-1 specificity was sharp (240 vs Block 2: 0/384). Objects passed (399-&gt;398/400); Scenes exposed a real trade-off (289-&gt;282/400, 19 newly broken).</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">08:24 IST</span>
-            <span class="tag">BRIDGE LIVE</span>
-          </div>
-          <div class="log-title">CLI supervision handoff verified</div>
-          <div class="log-body">Live round-trip test passed (hi -&gt; exit 0). Autonomous supervision active with 13:30 IST hard stop.</div>
+          <div class="log-body">Gemma anchors replicated across both fonts (3/128 -&gt; 117/128). Block-1 specificity sharp (240 vs Block 2: 0/384). Objects passed; Scenes exposed a trade-off.</div>
         </div>
     </section>
 
@@ -338,34 +338,34 @@
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
         <tr>
+          <td class="mono strong">MECH09</td>
+          <td>Qwen2.5-VL-7B: 320/320 plain, both photo gates PASS, 0/2,240 on +14 textures (even O0/B10); damping flipped A10 abstention-&gt;guesses</td>
+          <td class="mono num">$1.71</td>
+          <td><span class="verdict v-muted">NEGATIVE</span></td>
+        </tr>
+        <tr>
           <td class="mono strong">MECH08</td>
-          <td>Anchors 3-&gt;117/128 (2 fonts); new textures +114/0 losses; Block 1 (240) vs Block 2 (0); Objects PASS, Scenes trade-off</td>
+          <td>Gemma: anchors 3-&gt;117/128 (2 fonts); new textures +114/0 losses; Block 1 (240) vs Block 2 (0); Objects PASS, Scenes trade-off</td>
           <td class="mono num">$1.75</td>
           <td><span class="verdict v-warn">PARTIAL</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH07</td>
-          <td>Causal Block-1 recovery: 0/128 -&gt; 128/128 matched, 124/128 ref-free 0.5 damp; 64/64 early vs 0/64 late</td>
+          <td>Gemma causal Block-1 recovery: 0/128 -&gt; 128/128 matched, 124/128 ref-free 0.5 damp; 64/64 early vs 0/64 late</td>
           <td class="mono num">$0.54</td>
           <td><span class="verdict v-pass">PASS</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH06</td>
-          <td>33-stage trace: Block-1 flips O0&gt;R10; 62/64 words survive at projector despite 2/64 reading</td>
+          <td>Gemma 33-stage trace: Block-1 flips O0&gt;R10; 62/64 words survive at projector despite 2/64 reading</td>
           <td class="mono num">$0.13</td>
           <td><span class="verdict v-pass">GO</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH05</td>
-          <td>Joint Layer-0 ratio rejected; 10 px color switch B10&gt;A10 passed (32/32 vs 2/32)</td>
+          <td>Gemma: joint Layer-0 ratio rejected; 10 px color switch B10&gt;A10 passed (32/32 vs 2/32)</td>
           <td class="mono num">$0.21</td>
           <td><span class="verdict v-warn">PARTIAL</span></td>
-        </tr>
-        <tr>
-          <td class="mono strong">MECH03</td>
-          <td>Native 896x896 gap confirmed without resize (31/32 vs 0/32)</td>
-          <td class="mono num">$0.25</td>
-          <td><span class="verdict v-pass">PASS</span></td>
         </tr></tbody>
       </table>
     </section>
