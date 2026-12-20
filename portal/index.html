@@ -262,9 +262,9 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 11:51 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 12:06 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH13 PASSED — Designing MECH14 (3rd Encoder: Pixtral)</div>
+      <div class="status-pill"><span class="dot"></span>MECH14 Running on A100 (3rd Encoder: Pixtral-12B)</div>
     </header>
 
     <section class="metrics">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Designing &amp; Freezing MECH14</span>
+          <span class="state-chip">Running A100 Job</span>
         </div>
-        <div class="agent-task">Preparing 3rd distinct vision encoder (Pixtral-12B, 16x16 patches)</div>
-        <p class="agent-detail">Verifying checkpoint/hooks offline and freezing a compact depth + magnitude-controlled experiment (D1 vs D2 vs later block, sham, amplification, patch-relative bridge) to finish well before 13:30 IST.</p>
+        <div class="agent-task">Executing MECH14 on Pixtral-12B (874 evals, ~15-25 min)</div>
+        <p class="agent-detail">3rd distinct vision encoder (16x16 patches, 3,136 tokens, no pooling/merger). Tests D1 vs D2 vs D18, sham, plus, and per-image magnitude-matched D1/D2 edit on 32 fresh words + 48 photo screen ($1.50 cap, 0 retries).</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
           <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Reviewed MECH13 confirmatory pass; approved MECH14 design</div>
-        <p class="agent-detail">Both Gemma (SigLIP-14) and Qwen2.5-VL (ViT-14) now confirm the exact same Block-1 vs Block-2 cliff (240 vs 0; 38 vs 0). Will audit mech14/worker.py before approving GPU launch.</p>
+        <div class="agent-task">Audited mech14/worker.py (spotless) and approved launch</div>
+        <p class="agent-detail">330-line worker passed audit cleanly (6 shard pins, 2,622 bitwise successor checks, answer-independent magnitude matching). Launched at 12:07 IST — well ahead of 13:30 IST hard stop.</p>
       </div>
     </section>
 
@@ -308,11 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">12:07 IST</span>
+            <span class="tag">MECH14 LAUNCH</span>
+          </div>
+          <div class="log-title">Approved MECH14 on Pixtral-12B (3rd distinct vision encoder, 16x16 patches)</div>
+          <div class="log-body">Spotless 330-line worker (874 evals, ~15-25 min, $1.50 cap). Tests D1 vs D2/D18, sham, amplification, and automatic magnitude-matched D1/D2 control on 32 fresh words + 48 photo warning screen.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">11:51 IST</span>
             <span class="tag">MECH13 PASS</span>
           </div>
           <div class="log-title">MECH13 ($0.58) — Qwen Block-1 vs Block-2 cliff CONFIRMED (38/48 vs 0/48)</div>
-          <div class="log-body">48 fresh words at A10 +28: D1 38/48 (+34/0 losses, p=2.15e-6) vs D2 0/48, D8 1/48, D18 3/48; 480/480 clear controls. Shapes replicated 35-&gt;61/64 (512/512 clear controls). Moving to 3rd vision encoder (MECH14).</div>
+          <div class="log-body">48 fresh words at A10 +28: D1 38/48 (+34/0 losses, p=2.15e-6) vs D2 0/48, D8 1/48, D18 3/48; 480/480 clear controls. Shapes replicated 35-&gt;61/64 (512/512 clear controls).</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -321,14 +329,6 @@
           </div>
           <div class="log-title">MECH12 ($0.42) — Recovery extends beyond OCR to non-text shapes (23/64 -&gt; 58/64)</div>
           <div class="log-body">Circles 1-&gt;16/16, Stars 1-&gt;16/16, Triangles 16-&gt;16/16, Squares 5-&gt;10/16 (+35/0 losses). Sham &amp; plus collapsed to constant &#x27;Square&#x27;.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">10:50 IST</span>
-            <span class="tag">MECH11 PASS</span>
-          </div>
-          <div class="log-title">MECH11 ($0.33) — Qwen2.5-VL prospective recovery PASSED (2/48 -&gt; 41/48)</div>
-          <div class="log-body">48 fresh words at A10 +28: 2-&gt;41/48 (+39/0 losses); sham &amp; plus 0/48 while passing all 8 clear controls.</div>
         </div>
     </section>
 
