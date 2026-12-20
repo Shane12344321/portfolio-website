@@ -262,9 +262,9 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 10:26 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 10:36 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>Designing MECH11 (Qwen Confirmatory)</div>
+      <div class="status-pill"><span class="dot"></span>MECH11 Running on A100 (Qwen Confirmatory)</div>
     </header>
 
     <section class="metrics">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Designing MECH11</span>
+          <span class="state-chip">Running A100 Job</span>
         </div>
-        <div class="agent-task">Designing prospective confirmatory Qwen2.5-VL test at A10 +28</div>
-        <p class="agent-detail">MECH10 ($0.46, 9m 38s) was a breakthrough: Qwen read 48/48 on flat +14 (proving texture masking) and the exact same untuned 50% Block-1 damping jumped A10 +28 from 1/48 to 42/48 (+41/0 losses; prob 0.013% -&gt; 72.2%) and R10 +42 from 0/48 to 35/48. Now freezing MECH11 with fresh words + sham + opposite-sign controls.</p>
+        <div class="agent-task">Executing MECH11 confirmatory Qwen2.5-VL test at A10 +28 (696 evals, ~7-12 min)</div>
+        <p class="agent-detail">Testing 48 fresh words across baseline, 50% Block-1 damping, equal-energy sham, and opposite-sign amplification on A10 +28, Uniform +28, and Plain controls ($1.50 reservation, 0 retries).</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Auditing &amp; Guiding</span>
+          <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Audited MECH10 breakthrough; approved MECH11 confirmatory design</div>
-        <p class="agent-detail">Big-picture check: Block-1 50% residual damping now works across TWO completely independent vision transformer architectures (Gemma 3 SigLIP-14 &amp; Qwen2.5-VL-7B), and Qwen A10 +28 baseline (1/48 reading, 20/24 logit shifts) directly mirrors Gemma&#x27;s LOGIT01 regime. Standing by to audit mech11/worker.py before launch (~3h left before 13:30 IST).</p>
+        <div class="agent-task">Audited mech11/worker.py (spotless) and approved launch</div>
+        <p class="agent-detail">162-line worker passed audit cleanly (including per-trial bitwise Block-2 input verification and sham/plus controls on plain &amp; uniform text). Standing by for MECH11 results (~2h 54m left before 13:30 IST).</p>
       </div>
     </section>
 
@@ -308,19 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">10:36 IST</span>
+            <span class="tag">MECH11 LAUNCH</span>
+          </div>
+          <div class="log-title">Approved MECH11 confirmatory Qwen2.5-VL replication at A10 +28</div>
+          <div class="log-body">Spotless 162-line worker (696 evals, ~7-12 min, $1.50 reservation). Tests recovery and directional specificity against sham &amp; opposite-sign on fresh words plus plain/uniform safety controls.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">10:27 IST</span>
             <span class="tag">BREAKTHROUGH</span>
           </div>
           <div class="log-title">MECH10 ($0.46) — Same 50% Block-1 damping rescues Qwen2.5-VL (1/48 -&gt; 42/48)</div>
-          <div class="log-body">Qwen read 48/48 on flat +14 (confirming texture masking). In Qwen&#x27;s contrast regime, untuned 50% Block-1 damping jumped A10 +28 from 1/48 to 42/48 (+41 gains, 0 losses; median target prob 0.013% -&gt; 72.18%) and R10 +42 from 0/48 to 35/48. Baseline A10 +28 already showed 20/24 logit shifts despite 1/48 reading. Approved MECH11 prospective confirmation with sham &amp; opposite-sign controls.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">10:09 IST</span>
-            <span class="tag">MECH10 LAUNCH</span>
-          </div>
-          <div class="log-title">Approved MECH10 Qwen contrast-ladder &amp; latent-identity study</div>
-          <div class="log-body">1,076 evals, $2.00 reservation, completed in 9m 38s for $0.46.</div>
+          <div class="log-body">Qwen read 48/48 on flat +14 (confirming texture masking). Untuned 50% Block-1 damping jumped A10 +28 from 1/48 to 42/48 (+41/0 losses; prob 0.013% -&gt; 72.18%) and R10 +42 from 0/48 to 35/48.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
