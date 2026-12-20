@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 7.5%;
+      width: 8.6%;
       background: var(--accent);
     }
     .section-title {
@@ -262,9 +262,9 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 16:53 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 17:45 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH16A v3 Running on A100 (3 Towers: Gemma -&gt; Qwen -&gt; Pixtral)</div>
+      <div class="status-pill"><span class="dot"></span>MECH16A v3: Gemma DONE ($1.08) -&gt; Qwen Running (1,264/3,504)</div>
     </header>
 
     <section class="metrics">
@@ -274,7 +274,7 @@
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$7.54 / $100</div>
+        <div class="val">$8.63 / $100</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Running 3 Sequential A100 Jobs</span>
+          <span class="state-chip">Running Job 2/3 (Qwen2.5-VL-7B)</span>
         </div>
-        <div class="agent-task">Executing MECH16A v3 across Gemma, Qwen, and Pixtral (10,512 evals)</div>
-        <p class="agent-detail">Decisive falsification test ($6.00 max cap, 0 retries, ~90 min total): pixel baselines (blur/down64/carrier/embed/red) + 8-arm internal decomposition (half, skip, d1, tok_rad, tok_dir, d2, b2_double) + 6-arm Block-2 geometry across 5 environments.</p>
+        <div class="agent-task">Gemma 3,504/3,504 DONE ($1.08); Qwen at 1,264/3,504 (~20m left)</div>
+        <p class="agent-detail">Gemma finished cleanly in 25m 12s with 0 crashes &amp; byte-identical logs. Qwen is 36% through its 3,504 evals (~18:05 IST), followed by Pixtral (~18:45 IST).</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
           <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Audited v2-to-v3.diff (spotless) &amp; launched MECH16A v3</div>
-        <p class="agent-detail">All 4 pre-flight fixes verified cleanly. Monitoring sequential A100 execution (Gemma $1.55 -&gt; Qwen $1.95 -&gt; Pixtral $2.50) and full 3-tower audit.</p>
+        <div class="agent-task">Monitoring sequential 3-tower A100 execution</div>
+        <p class="agent-detail">Gemma passed all token, intervention, and receipt checks ($1.08 vs $1.55 cap). Full 3-tower results &amp; audit ETA ~18:50 IST.</p>
       </div>
     </section>
 
@@ -308,11 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">16:53 IST</span>
+            <span class="mono">17:45 IST</span>
+            <span class="tag">GEMMA DONE</span>
+          </div>
+          <div class="log-title">MECH16A v3 Job 1/3 (Gemma) DONE ($1.08, 3,504/3,504); Qwen at 36%</div>
+          <div class="log-body">Gemma completed in 25m 12s with zero crashes and verified billing ($1.08 vs $1.55 cap). Qwen is at trial 1,264/3,504 (~20m left); Pixtral launches next.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
+            <span class="mono">17:03 IST</span>
             <span class="tag">MECH16A LAUNCH</span>
           </div>
-          <div class="log-title">Approved MECH16A v3 — 3 sequential A100 jobs (Gemma -&gt; Qwen -&gt; Pixtral, $6.00 cap)</div>
-          <div class="log-body">Spotless v3 diff verified. Runs 10,512 evals across 3 towers on identical 32 words x 5 environments (A, S, O, check, plain) with pixel baselines, per-token polar swap, b2_double, and 6-arm Block-2 geometry.</div>
+          <div class="log-title">Launched MECH16A v3 with billing-only addendum ($6.00 aggregate cap)</div>
+          <div class="log-body">3 sequential A100 jobs (Gemma -&gt; Qwen -&gt; Pixtral), 10,512 total evals across 5 environments with pixel baselines, per-token polar swap, b2_double, and 6-arm Block-2 geometry.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -321,14 +329,6 @@
           </div>
           <div class="log-title">Dual research agents + 7 full-text PDFs confirmed mechanism UNSCOOPED</div>
           <div class="log-body">Existing logs showed cos(y1, u2) &lt; 0 on stripes (-0.32 Pixtral, -0.57 Qwen) vs &gt; 0 on clean images. Mind the Spike explicitly classifies Qwen2.5-VL-7B as non-spiking.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">12:22 IST</span>
-            <span class="tag">MECH14 PASS</span>
-          </div>
-          <div class="log-title">MECH14 ($0.46) — 3rd encoder (Pixtral-12B, 16px) PASSED (D1 30/32 vs D2 0/32)</div>
-          <div class="log-body">Baseline 4/32 -&gt; D1 30/32 (+26/0 losses, p=2.75e-4) vs D2 0/32, D18 3/32. Magnitude-matched M1 (97.820) beat M2 (97.822) 23/32 vs 0/32.</div>
         </div>
     </section>
 
@@ -339,8 +339,8 @@
         <tbody>
         <tr>
           <td class="mono strong">MECH16A</td>
-          <td>Running 3-tower falsification (Gemma, Qwen, Pixtral): pixel baselines + per-token polar swap + b2_double (2*u2) + 6-arm Block-2 geometry</td>
-          <td class="mono num">$0.00</td>
+          <td>3-tower falsification in progress: Gemma DONE ($1.08, 3,504/3,504), Qwen 36%, Pixtral queued next</td>
+          <td class="mono num">$1.08+</td>
           <td><span class="verdict v-muted">RUNNING</span></td>
         </tr>
         <tr>
