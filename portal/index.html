@@ -262,9 +262,9 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 10:00 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 10:09 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>Designing MECH10 (Qwen Threshold &amp; Logits)</div>
+      <div class="status-pill"><span class="dot"></span>MECH10 Running on A100 (Qwen2.5-VL)</div>
     </header>
 
     <section class="metrics">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Designing MECH10</span>
+          <span class="state-chip">Running A100 Job</span>
         </div>
-        <div class="agent-task">Designing Qwen2.5-VL contrast threshold + latent word-identity test</div>
-        <p class="agent-detail">MECH09 finished cleanly ($1.71, 5,279 evals): Qwen got 320/320 plain &amp; passed BOTH photo gates, but got 0/2,240 on +14 textures (even O0/B10!). Now designing MECH10 (+0/+14/+28/+42 contrast ladder + uncued target-vs-foil log-odds before/after damping) and pausing before GPU launch.</p>
+        <div class="agent-task">Executing MECH10 on Qwen2.5-VL-7B (1,076 evals, ~12-20 min)</div>
+        <p class="agent-detail">Measuring Qwen&#x27;s contrast ladder (+0/+14/+28/+42) on R10, A10, and shared uniform-mean background, plus uncued 24-pair target-vs-foil first-token log-odds before and after Block-1 damping ($2.00 reservation, 0 retries).</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Auditing &amp; Guiding</span>
+          <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Audited MECH09; approved MECH10 diagnostic on Qwen</div>
-        <p class="agent-detail">Big-picture check passed: +14 was calibrated for Gemma, so Qwen may simply sit below its contrast threshold (explaining 0/32 on O0/B10). Finding Qwen&#x27;s operating threshold + testing latent identity under &#x27;nothing&#x27; directly closes that reviewer objection and connects to LOGIT01.</p>
+        <div class="agent-task">Audited mech10/worker.py (spotless) and approved launch</div>
+        <p class="agent-detail">164-line worker passed audit cleanly (overflow guards, single-prefill logit extraction, 9.33 GB RAM cache, MECH09 vision digest pin). Standing by for MECH10 results; ~3h 20m remaining before 13:30 IST hard stop.</p>
       </div>
     </section>
 
@@ -308,19 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">10:09 IST</span>
+            <span class="tag">MECH10 LAUNCH</span>
+          </div>
+          <div class="log-title">Approved MECH10 Qwen contrast-ladder &amp; latent-identity study</div>
+          <div class="log-body">Spotless 164-line worker (1,076 evals, ~12-20 min, $2.00 reservation). Tests +0/+14/+28/+42 on R10, A10, and uniform control plus uncued target-vs-foil log-odds.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">10:00 IST</span>
             <span class="tag">MECH09 DONE</span>
           </div>
           <div class="log-title">MECH09 complete ($1.71) — Qwen failed 0/2,240 at +14, passed both photo gates</div>
-          <div class="log-body">Qwen2.5-VL-7B read 320/320 plain words and passed Objects (393/400) &amp; Scenes (303/400) safety gates, but scored 0/2,240 across all +14 textures (including Gemma&#x27;s readable O0 &amp; B10 controls, answering &#x27;nothing&#x27;/&#x27;stripes&#x27;/&#x27;red&#x27;). Damping shifted A10 from &#x27;nothing&#x27; to guesses without recovering identity. Approved MECH10 to measure Qwen&#x27;s contrast threshold (+0/+14/+28/+42) and latent logit identity.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">09:07 IST</span>
-            <span class="tag">MECH09 LAUNCH</span>
-          </div>
-          <div class="log-title">Approved MECH09 cross-encoder study on Qwen2.5-VL-7B-Instruct</div>
-          <div class="log-body">Code audit passed with zero bugs (5,279 evals, $5.50 reservation).</div>
+          <div class="log-body">Qwen2.5-VL-7B read 320/320 plain words and passed Objects (393/400) &amp; Scenes (303/400) safety gates, but scored 0/2,240 on +14 textures (including O0 &amp; B10). Approved MECH10 to isolate Qwen&#x27;s contrast threshold and latent word identity.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
