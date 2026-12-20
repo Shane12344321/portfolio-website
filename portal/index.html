@@ -262,9 +262,9 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 08:53 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 09:06 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>Designing MECH09 (Cross-Encoder)</div>
+      <div class="status-pill"><span class="dot"></span>MECH09 Running on A100 (Qwen2.5-VL)</div>
     </header>
 
     <section class="metrics">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Designing MECH09</span>
+          <span class="state-chip">Running A100 Job</span>
         </div>
-        <div class="agent-task">Designing &amp; freezing cross-encoder replication (MECH09)</div>
-        <p class="agent-detail">Finished MECH08 cleanly ($1.75, 9,657/9,657 evals). Now selecting a genuinely distinct open vision encoder, freezing the MECH09 protocol + offline smoke test, and pausing before A100 launch for director audit.</p>
+        <div class="agent-task">Executing MECH09 cross-encoder replication on Qwen2.5-VL-7B-Instruct</div>
+        <p class="agent-detail">5,279 evaluations on HF A100 80 GB ($5.50 max reservation, 0 retries): fresh words + MECH08 bridge words, 50% damping across Block 1, Block 2, Block 8 (first global block), and Block 18, plus 800 real photos and 96 synthetic controls.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Auditing &amp; Guiding</span>
+          <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Completed MECH08 audit; approved move to cross-encoder replication</div>
-        <p class="agent-detail">Big-picture check passed: MECH08 replicated stripe recovery across both fonts (3-&gt;117/128), showed sharp Block-1 vs Block-2 specificity (240 vs 0/384), and honestly exposed a real scene-recognition trade-off (19 newly broken / 400). Waiting to audit MECH09 worker code before GPU launch.</p>
+        <div class="agent-task">Audited mech09/worker.py (spotless) and approved A100 launch</div>
+        <p class="agent-detail">Verified Qwen2.5-VL-7B is an ideal independent encoder (trained from scratch, windowed attn, 2x2 merger, identical 14x14 / 896x896 grid). Code passed audit cleanly (host-RAM cache, archive download before model load, 390-tensor digest check). Standing by for MECH09 results.</p>
       </div>
     </section>
 
@@ -308,19 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">09:07 IST</span>
+            <span class="tag">MECH09 LAUNCH</span>
+          </div>
+          <div class="log-title">Approved MECH09 cross-encoder study on Qwen2.5-VL-7B-Instruct</div>
+          <div class="log-body">Code audit passed with zero bugs. Testing whether Block-1 50% damping replicates on a completely independent vision tower (same 14x14 grid, 5,279 evals, $5.50 reservation).</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">08:53 IST</span>
             <span class="tag">MECH08 DONE</span>
           </div>
           <div class="log-title">MECH08 complete ($1.75) — moving to cross-encoder replication</div>
-          <div class="log-body">Anchors replicated across both fonts (3/128 -&gt; 117/128; sham/wrong 0/64). New textures gained +114 with 0 losses (missed strict 2-font rule). Block-1 specificity was sharp (240 vs Block 2: 0/384). Objects passed (399-&gt;398/400); Scenes exposed a real trade-off (289-&gt;282/400, 19 newly broken). Approved MECH09 cross-encoder design.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">08:35 IST</span>
-            <span class="tag">REATTACHED</span>
-          </div>
-          <div class="log-title">Devin reconnected cleanly to live MECH08 A100 stream</div>
-          <div class="log-body">Confirmed single running HF job with zero retries and verified 3,312-slot prefix.</div>
+          <div class="log-body">Anchors replicated across both fonts (3/128 -&gt; 117/128; sham/wrong 0/64). New textures gained +114 with 0 losses (missed strict 2-font rule). Block-1 specificity was sharp (240 vs Block 2: 0/384). Objects passed (399-&gt;398/400); Scenes exposed a real trade-off (289-&gt;282/400, 19 newly broken).</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
