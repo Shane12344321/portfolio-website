@@ -262,15 +262,15 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 14:18 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 16:26 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>Upgrading MECH16A (Per-Token Polar Swap + 2x Block-2 Mirror)</div>
+      <div class="status-pill"><span class="dot"></span>Applying 4 Pre-Flight Fixes to MECH16A v3 (Ready for GPU)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH16A</div>
+        <div class="val">MECH16A v3</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Refining &amp; Re-Freezing MECH16A</span>
+          <span class="state-chip">Re-Freezing MECH16A v3</span>
         </div>
-        <div class="agent-task">Adding per-token polar swap + b2_double (2*u2) + cos(y1, u2) logging</div>
-        <p class="agent-detail">Upgrading MECH16A across Gemma, Qwen, and Pixtral before GPU launch: replacing global norm controls with exact per-token polar swap and adding the symmetric mirror of D2 (h1 + 2*u2) to test the Block-1 loudness vs Block-2 canceller mechanism.</p>
+        <div class="agent-task">Applying 4 zero-GPU-cost pre-flight fixes before 3-tower A100 launch</div>
+        <p class="agent-detail">Converting ATTN tolerance hard-assert to finite logging + offline flagging, adding Block-2 geometry logging on half/skip/tok_rad/tok_dir, predeclaring S +42 fallback breadth &amp; readable D2 cells.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
           <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Dual novelty check UNSCOOPED; sent surgical upgrades for MECH16A</div>
-        <p class="agent-detail">Both independent research agents confirmed mechanism is unscooped. Thinker discovered cos(y1, u2) &lt; 0 on stripes vs &gt; 0 on clean images in existing logs. Will do final check on updated mech16a/worker.py before approving A100 launch.</p>
+        <div class="agent-task">Thinker verified zero hook bugs; waiting for v3 diff check</div>
+        <p class="agent-detail">Pre-flight audit confirmed all hook math across Gemma, Qwen, and Pixtral against transformers 4.52.4. Once v3 finishes smoke testing, will launch 3 sequential A100 jobs ($6.00 max total).</p>
       </div>
     </section>
 
@@ -308,19 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">14:19 IST</span>
-            <span class="tag">MECH16A UPGRADE</span>
+            <span class="mono">16:26 IST</span>
+            <span class="tag">PRE-FLIGHT FIX</span>
           </div>
-          <div class="log-title">Dual novelty check UNSCOOPED; adding per-token polar swap + 2*u2 mirror to MECH16A</div>
-          <div class="log-body">Existing logs showed cos(y1, u2) = -0.32 (Pixtral) / -0.57 (Qwen) on stripes vs positive on clean images. Upgrading MECH16A before spending GPU to test per-token radius vs direction and doubled Block-2 update directly.</div>
+          <div class="log-title">Thinker verified 0 hook bugs; applying 4 zero-cost fixes in MECH16A v3</div>
+          <div class="log-body">Fixed ATTN_MAX mid-run crash/void trap, added Block-2 geometry logging on half/skip/tok_rad/tok_dir, predeclared S +42 fallback breadth and readable D2 cells. Launching 3 A100 jobs right after.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">13:44 IST</span>
-            <span class="tag">PIVOT MECH16A</span>
+            <span class="mono">14:19 IST</span>
+            <span class="tag">UNSCOOPED</span>
           </div>
-          <div class="log-title">Blind audit complete -&gt; Shelved MECH15, pivoted to MECH16A falsification</div>
-          <div class="log-body">Caught missing pixel baselines, D1 norm/skip confound, and A10&#x27;s constant Red channel (103). Redesigned across 5 environments (A, overlapping S, orientation-only O, readable check, plain) on all 3 towers.</div>
+          <div class="log-title">Dual research agents + 7 full-text PDFs confirmed mechanism UNSCOOPED</div>
+          <div class="log-body">Existing logs showed cos(y1, u2) &lt; 0 on stripes (-0.32 Pixtral, -0.57 Qwen) vs &gt; 0 on clean images. Mind the Spike explicitly classifies Qwen2.5-VL-7B as non-spiking.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -339,7 +339,7 @@
         <tbody>
         <tr>
           <td class="mono strong">MECH16A</td>
-          <td>Adversarial falsification across Gemma, Qwen, Pixtral: pixel baselines + per-token polar swap + b2_double (2*u2) — upgrading before GPU</td>
+          <td>Adversarial falsification across Gemma, Qwen, Pixtral: pixel baselines + per-token polar swap + b2_double (2*u2) — final v3 freeze</td>
           <td class="mono num">$0.00</td>
           <td><span class="verdict v-muted">DESIGN</span></td>
         </tr>
