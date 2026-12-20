@@ -14,7 +14,7 @@
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
-      --accent: #10b981;
+      --accent: #ef4444;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -262,15 +262,15 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 12:22 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 12:52 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH14 PASSED (Pixtral 30/32 vs 0/32) — Designing MECH15</div>
+      <div class="status-pill"><span class="dot"></span>Clean Handoff — 3 Encoders Confirmed, MECH15 Frozen &amp; Ready</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH15</div>
+        <div class="val">MECH15 (Ready)</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Designing &amp; Freezing MECH15</span>
+          <span class="state-chip">Paused (Waiting for Approval)</span>
         </div>
-        <div class="agent-task">Two-tower (Qwen + Pixtral) prospective recoverability prediction</div>
-        <p class="agent-detail">Designing a frozen predictive test comparing absolute frequency, patch-relative geometry (14px vs 16px), native Block-1 norm, and early signal-to-carrier structure. Will pause before GPU launch.</p>
+        <div class="agent-task">MECH15 frozen &amp; offline smoke-tested — held cleanly before 13:30 IST</div>
+        <p class="agent-detail">Two-stage, two-tower (Qwen + Pixtral) prospective recoverability prediction experiment is cryptographically frozen ($0.00 spent). Stage A ($2.00 cap) held until after 13:30 IST so nothing is rushed.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Waiting Reactively</span>
+          <span class="state-chip">Handoff Complete</span>
         </div>
-        <div class="agent-task">Reviewed MECH14 Pixtral PASS; approved MECH15 design</div>
-        <p class="agent-detail">All 3 distinct vision encoders (Gemma, Qwen, Pixtral) now replicate the Block-1 vs Block-2 cliff, and Pixtral M1 (23/32) beat magnitude-matched M2 (0/32). ~68 min left until 13:30 IST hard stop.</p>
+        <div class="agent-task">Pre-audited mech15/worker.py (spotless); standing by for your return</div>
+        <p class="agent-detail">7 A100 runs completed (MECH08-MECH14, 0 retries, $5.71 spent away, $7.54 total). All 3 distinct vision encoders (Gemma, Qwen, Pixtral) confirmed the Block-1 vs Block-2 cliff. Ready for MECH15 Stage A on your say-so.</p>
       </div>
     </section>
 
@@ -308,11 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">12:52 IST</span>
+            <span class="tag">HANDOFF READY</span>
+          </div>
+          <div class="log-title">MECH15 frozen &amp; pre-audited — cleanly paused ahead of 13:30 IST cutoff</div>
+          <div class="log-body">Two-stage Qwen + Pixtral prospective recoverability prediction (321-line worker audited spotless, early-exit ProbeComplete before Block 2). Held at $0.00 so Stage A runs cleanly when you return.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">12:22 IST</span>
             <span class="tag">MECH14 PASS</span>
           </div>
           <div class="log-title">MECH14 ($0.46) — 3rd encoder (Pixtral-12B, 16px) PASSED (D1 30/32 vs D2 0/32)</div>
-          <div class="log-body">Baseline 4/32 -&gt; D1 30/32 (+26/0 losses, p=2.75e-4) vs D2 0/32, D18 3/32. Magnitude-matched M1 (97.820) beat M2 (97.822) 23/32 vs 0/32. 448/448 clear controls, 0/48 photo losses. Designing MECH15.</div>
+          <div class="log-body">Baseline 4/32 -&gt; D1 30/32 (+26/0 losses, p=2.75e-4) vs D2 0/32, D18 3/32. Magnitude-matched M1 (97.820) beat M2 (97.822) 23/32 vs 0/32. 448/448 clear controls, 0/48 photo losses.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -322,14 +330,6 @@
           <div class="log-title">MECH13 ($0.58) — Qwen Block-1 vs Block-2 cliff CONFIRMED (38/48 vs 0/48)</div>
           <div class="log-body">48 fresh words at A10 +28: D1 38/48 (+34/0 losses, p=2.15e-6) vs D2 0/48, D8 1/48, D18 3/48; 480/480 clear controls. Shapes replicated 35-&gt;61/64 (512/512 clear controls).</div>
         </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">11:19 IST</span>
-            <span class="tag">SHAPES PASS</span>
-          </div>
-          <div class="log-title">MECH12 ($0.42) — Recovery extends beyond OCR to non-text shapes (23/64 -&gt; 58/64)</div>
-          <div class="log-body">Circles 1-&gt;16/16, Stars 1-&gt;16/16, Triangles 16-&gt;16/16, Squares 5-&gt;10/16 (+35/0 losses). Sham &amp; plus collapsed to constant &#x27;Square&#x27;.</div>
-        </div>
     </section>
 
     <div class="section-title">Completed Milestones</div>
@@ -337,6 +337,12 @@
       <table>
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
+        <tr>
+          <td class="mono strong">MECH15</td>
+          <td>Two-tower (Qwen + Pixtral) prospective recoverability prediction frozen, smoke-tested &amp; pre-audited; held cleanly for your return</td>
+          <td class="mono num">$0.00</td>
+          <td><span class="verdict v-muted">READY</span></td>
+        </tr>
         <tr>
           <td class="mono strong">MECH14</td>
           <td>Pixtral-12B (16px, no pooling) PASSED: D1 30/32 vs D2 0/32, D18 3/32; mag-matched M1 23/32 vs M2 0/32; 448/448 clear, 0/48 photo loss</td>
