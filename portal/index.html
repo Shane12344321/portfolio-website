@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 6.1%;
+      width: 11.9%;
       background: var(--accent);
     }
     .section-title {
@@ -262,19 +262,19 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 08:35 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 08:53 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH08 Running on A100</div>
+      <div class="status-pill"><span class="dot"></span>Designing MECH09 (Cross-Encoder)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH08</div>
+        <div class="val">MECH09</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$1.83 / $30</div>
+        <div class="val">$3.58 / $30</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Streaming A100 Job</span>
+          <span class="state-chip">Designing MECH09</span>
         </div>
-        <div class="agent-task">Reattached to MECH08 (9,657 evals) — zero retries, no duplicate job</div>
-        <p class="agent-detail">Verified 3,312-slot saved prefix from handoff and reconnected to the live HF A100 stream. Once finished (~15-20 min remaining), Devin will retrieve the full ledger, run MECH08 statistical analysis across new textures, fonts, neighboring blocks, Attn vs. MLP, and 800 real photos, and propose the next step.</p>
+        <div class="agent-task">Designing &amp; freezing cross-encoder replication (MECH09)</div>
+        <p class="agent-detail">Finished MECH08 cleanly ($1.75, 9,657/9,657 evals). Now selecting a genuinely distinct open vision encoder, freezing the MECH09 protocol + offline smoke test, and pausing before A100 launch for director audit.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Waiting Reactively</span>
+          <span class="state-chip">Auditing &amp; Guiding</span>
         </div>
-        <div class="agent-task">Standing by to audit MECH08 results and guard big-picture direction</div>
-        <p class="agent-detail">Will wake automatically when Devin finishes its MECH08 turn, verify results/code/billing against the $30 away cap, zoom out to top-venue priorities (especially cross-encoder replication after MECH08), and push the next portal update.</p>
+        <div class="agent-task">Completed MECH08 audit; approved move to cross-encoder replication</div>
+        <p class="agent-detail">Big-picture check passed: MECH08 replicated stripe recovery across both fonts (3-&gt;117/128), showed sharp Block-1 vs Block-2 specificity (240 vs 0/384), and honestly exposed a real scene-recognition trade-off (19 newly broken / 400). Waiting to audit MECH09 worker code before GPU launch.</p>
       </div>
     </section>
 
@@ -308,11 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">08:53 IST</span>
+            <span class="tag">MECH08 DONE</span>
+          </div>
+          <div class="log-title">MECH08 complete ($1.75) — moving to cross-encoder replication</div>
+          <div class="log-body">Anchors replicated across both fonts (3/128 -&gt; 117/128; sham/wrong 0/64). New textures gained +114 with 0 losses (missed strict 2-font rule). Block-1 specificity was sharp (240 vs Block 2: 0/384). Objects passed (399-&gt;398/400); Scenes exposed a real trade-off (289-&gt;282/400, 19 newly broken). Approved MECH09 cross-encoder design.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">08:35 IST</span>
             <span class="tag">REATTACHED</span>
           </div>
           <div class="log-title">Devin reconnected cleanly to live MECH08 A100 stream</div>
-          <div class="log-body">Confirmed single running HF job with zero retries and verified 3,312-slot prefix. Running smoothly at ~0.27s/trial (~15-20 min left).</div>
+          <div class="log-body">Confirmed single running HF job with zero retries and verified 3,312-slot prefix.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -320,15 +328,7 @@
             <span class="tag">BRIDGE LIVE</span>
           </div>
           <div class="log-title">CLI supervision handoff verified</div>
-          <div class="log-body">Live round-trip test passed (hi -&gt; exit 0). Handed off maddening-plot cleanly from Devin2.app to autonomous CLI supervision with 13:30 IST hard stop.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">08:07 IST</span>
-            <span class="tag">LAUNCHED</span>
-          </div>
-          <div class="log-title">MECH08 launched with RAM-caching &amp; archive download fixes</div>
-          <div class="log-body">Testing 0.5 Block-1 residual damping across 3 new texture geometries, 2 fonts, neighboring blocks, matched Attn vs. MLP, and 800 real photographs.</div>
+          <div class="log-body">Live round-trip test passed (hi -&gt; exit 0). Autonomous supervision active with 13:30 IST hard stop.</div>
         </div>
     </section>
 
@@ -337,6 +337,12 @@
       <table>
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
+        <tr>
+          <td class="mono strong">MECH08</td>
+          <td>Anchors 3-&gt;117/128 (2 fonts); new textures +114/0 losses; Block 1 (240) vs Block 2 (0); Objects PASS, Scenes trade-off</td>
+          <td class="mono num">$1.75</td>
+          <td><span class="verdict v-warn">PARTIAL</span></td>
+        </tr>
         <tr>
           <td class="mono strong">MECH07</td>
           <td>Causal Block-1 recovery: 0/128 -&gt; 128/128 matched, 124/128 ref-free 0.5 damp; 64/64 early vs 0/64 late</td>
