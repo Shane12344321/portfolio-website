@@ -14,7 +14,7 @@
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
-      --accent: #ef4444;
+      --accent: #10b981;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 25.1%;
+      width: 7.5%;
       background: var(--accent);
     }
     .section-title {
@@ -262,24 +262,24 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 12:52 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 13:44 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>Clean Handoff — 3 Encoders Confirmed, MECH15 Frozen &amp; Ready</div>
+      <div class="status-pill"><span class="dot"></span>Designing MECH16A — Mechanism Falsification (3 Towers)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH15 (Ready)</div>
+        <div class="val">MECH16A</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$7.54 / $30</div>
+        <div class="val">$7.54 / $100</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
         <div class="label">Hard Stop</div>
-        <div class="val">13:30 IST</div>
+        <div class="val">Interactive</div>
       </div>
     </section>
 
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Paused (Waiting for Approval)</span>
+          <span class="state-chip">Designing &amp; Freezing MECH16A</span>
         </div>
-        <div class="agent-task">MECH15 frozen &amp; offline smoke-tested — held cleanly before 13:30 IST</div>
-        <p class="agent-detail">Two-stage, two-tower (Qwen + Pixtral) prospective recoverability prediction experiment is cryptographically frozen ($0.00 spent). Stage A ($2.00 cap) held until after 13:30 IST so nothing is rushed.</p>
+        <div class="agent-task">Pixel baselines + D1 residual factorial across Gemma, Qwen, Pixtral</div>
+        <p class="agent-detail">Following external blind audit, shelved MECH15 ($0 spent) and pivoted to adversarial falsification: testing blur/downscale/contrast baselines, y/2 vs 2x+u vs norm-matched D1 decomposition, and readable-texture D2 controls across all 3 towers.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Handoff Complete</span>
+          <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Pre-audited mech15/worker.py (spotless); standing by for your return</div>
-        <p class="agent-detail">7 A100 runs completed (MECH08-MECH14, 0 retries, $5.71 spent away, $7.54 total). All 3 distinct vision encoders (Gemma, Qwen, Pixtral) confirmed the Block-1 vs Block-2 cliff. Ready for MECH15 Stage A on your say-so.</p>
+        <div class="agent-task">Ran external blind audit; approved MECH16A design</div>
+        <p class="agent-detail">External audit caught 2 real blind spots (no pixel baseline; D1 mixes stream-norm scaling with skip weighting), and Devin spotted A10&#x27;s constant Red channel (103). Will audit mech16a/worker.py before GPU launch.</p>
       </div>
     </section>
 
@@ -308,11 +308,11 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">12:52 IST</span>
-            <span class="tag">HANDOFF READY</span>
+            <span class="mono">13:44 IST</span>
+            <span class="tag">PIVOT MECH16A</span>
           </div>
-          <div class="log-title">MECH15 frozen &amp; pre-audited — cleanly paused ahead of 13:30 IST cutoff</div>
-          <div class="log-body">Two-stage Qwen + Pixtral prospective recoverability prediction (321-line worker audited spotless, early-exit ProbeComplete before Block 2). Held at $0.00 so Stage A runs cleanly when you return.</div>
+          <div class="log-title">Blind audit complete -&gt; Shelved MECH15, approved MECH16A falsification design</div>
+          <div class="log-body">Auditing caught missing pixel baselines, D1 norm/skip confound (u1 is 92-99% of y1), and A10&#x27;s constant Red channel. MECH16A tests pixel baselines + y/2 vs 2x+u vs D1 across all 3 encoders on common images.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -338,10 +338,16 @@
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
         <tr>
-          <td class="mono strong">MECH15</td>
-          <td>Two-tower (Qwen + Pixtral) prospective recoverability prediction frozen, smoke-tested &amp; pre-audited; held cleanly for your return</td>
+          <td class="mono strong">MECH16A</td>
+          <td>Adversarial mechanism falsification (pixel baselines + y/2 vs 2x+u vs D1 factorial across all 3 towers) — currently designing</td>
           <td class="mono num">$0.00</td>
-          <td><span class="verdict v-muted">READY</span></td>
+          <td><span class="verdict v-muted">DESIGN</span></td>
+        </tr>
+        <tr>
+          <td class="mono strong">MECH15</td>
+          <td>Shelved after blind audit flagged shuffle variance collapse &amp; premature predictive focus (frozen untouched)</td>
+          <td class="mono num">$0.00</td>
+          <td><span class="verdict v-muted">SHELVED</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH14</td>
@@ -366,29 +372,11 @@
           <td>Qwen2.5-VL prospective fresh-word replication at A10 +28: 2-&gt;41/48 (+39/0 losses), sham &amp; plus 0/48, 8/8 clear controls PASS</td>
           <td class="mono num">$0.33</td>
           <td><span class="verdict v-pass">PASS</span></td>
-        </tr>
-        <tr>
-          <td class="mono strong">MECH10</td>
-          <td>Qwen2.5-VL: flat +14 48/48; 50% Block-1 damp rescues A10 +28 (1-&gt;42/48, prob 0.01%-&gt;72%) &amp; R10 +42 (0-&gt;35/48)</td>
-          <td class="mono num">$0.46</td>
-          <td><span class="verdict v-pass">GO</span></td>
-        </tr>
-        <tr>
-          <td class="mono strong">MECH09</td>
-          <td>Qwen2.5-VL: 320/320 plain, both photo gates PASS, 0/2,240 on +14 textures</td>
-          <td class="mono num">$1.71</td>
-          <td><span class="verdict v-muted">NEGATIVE</span></td>
-        </tr>
-        <tr>
-          <td class="mono strong">MECH08</td>
-          <td>Gemma: anchors 3-&gt;117/128 (2 fonts); new textures +114/0 losses; Block 1 (240) vs Block 2 (0); Objects PASS, Scenes trade-off</td>
-          <td class="mono num">$1.75</td>
-          <td><span class="verdict v-warn">PARTIAL</span></td>
         </tr></tbody>
       </table>
     </section>
 
-    <footer>Private research dashboard (noindex) · Stops automatically at 13:30 IST</footer>
+    <footer>Private research dashboard (noindex) · Stops automatically at Interactive</footer>
   </div>
 </body>
 </html>
