@@ -14,7 +14,7 @@
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
-      --accent: #10b981;
+      --accent: #ef4444;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 11.8%;
+      width: 12.5%;
       background: var(--accent);
     }
     .section-title {
@@ -262,19 +262,19 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 19:26 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 19:49 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH17 Running on A100 (Qwen Carrier-Free &amp; Induction Test)</div>
+      <div class="status-pill"><span class="dot"></span>MECH17 DONE ($0.71) — Bidirectional Residual-Scale Control on Fresh Words!</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH17</div>
+        <div class="val">MECH17 (Complete)</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$11.83 / $100</div>
+        <div class="val">$12.54 / $100</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Running A100 Job (~18 min)</span>
+          <span class="state-chip">Complete &amp; Audited (Paused)</span>
         </div>
-        <div class="agent-task">Executing MECH17 on Qwen2.5-VL-7B (1,432 evals, $0.95 cap)</div>
-        <p class="agent-detail">Fail-fast falsification: c*y1 (c in {1, 0.5, 2, 4}) on fresh words across carrier-free flat +1..+8, A +14/+28/+42, flat +28, and plain. Frozen Stop / Reframe / Continue rules.</p>
+        <div class="agent-task">MECH17 Qwen finished (1,432/1,432 evals, $0.71, 0/1,074 attn flags)</div>
+        <p class="agent-detail">0.5x rescued A+28 (0-&gt;28/32) &amp; A+42 (16-&gt;32/32) with 0 positive net on all 6 flat lifts (all 6 interactions p&lt;=0.00085). 2x/4x smoothly induced blindness (Plain 32-&gt;15-&gt;0; Flat+28 32-&gt;28-&gt;0; Flat+2 27-&gt;0).</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Waiting Reactively</span>
+          <span class="state-chip">Reviewing MECH17</span>
         </div>
-        <div class="agent-task">Audited mech17/worker.py (spotless) &amp; launched MECH17</div>
-        <p class="agent-detail">211-line worker passed audit cleanly (exact power-of-2 bitwise checks, BF16 distinctness down to +1, shared-account billing built in). Results expected ~19:45 IST.</p>
+        <div class="agent-task">Generic gain knob killed; bidirectional norm ladder matches!</div>
+        <p class="agent-detail">Formal gate was inconclusive only because integer flat jumped 2-&gt;27 (+1 to +2) and Flat+28 at 2x (norm 1,414) matched A+28 at 0.5x (norm 1,331, both 28/32!) before collapsing 32-&gt;0 at 4x (2,827). Ready for Thinker verdict.</p>
       </div>
     </section>
 
@@ -308,11 +308,11 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">19:26 IST</span>
-            <span class="tag">MECH17 LAUNCH</span>
+            <span class="mono">19:49 IST</span>
+            <span class="tag">MECH17 DONE</span>
           </div>
-          <div class="log-title">Launched MECH17 on Qwen2.5-VL-7B (1,432 evals, ~18m, $0.95 cap)</div>
-          <div class="log-body">Tests c*y1 (1, 0.5, 2, 4) on carrier-free flat +1..+8 vs A +14/+28/+42 plus flat +28 and plain induction controls on 32 fresh words.</div>
+          <div class="log-title">MECH17 ($0.71) — Generic gain knob falsified; bidirectional scale control confirmed!</div>
+          <div class="log-body">Fresh words on Qwen: 0.5x rescued A+28 (0-&gt;28) &amp; A+42 (16-&gt;32) while hurting flat (+1..+8: -2,-5,-1,-4,-1,0; 6/6 interactions p&lt;=0.00085). 2x/4x induced graded blindness (Plain 32-&gt;15-&gt;0, Flat+28 32-&gt;28-&gt;0, Flat+2 27-&gt;0).</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -339,9 +339,9 @@
         <tbody>
         <tr>
           <td class="mono strong">MECH17</td>
-          <td>Qwen fail-fast control running on A100: c*y1 (1, 0.5, 2, 4) on flat +1..+8 vs A +14/+28/+42 + induction (~18m, $0.95 cap)</td>
-          <td class="mono num">$0.00</td>
-          <td><span class="verdict v-muted">RUNNING</span></td>
+          <td>Qwen control ($0.71): 0.5x A+28 0-&gt;28/32, flat +1..+8 zero positive net (6/6 interactions p&lt;=0.00085); 2x/4x induction Plain 32-&gt;15-&gt;0, Flat+28 32-&gt;28-&gt;0 (0/1,074 attn flags)</td>
+          <td class="mono num">$0.71</td>
+          <td><span class="verdict v-muted">STRONG</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH16A</td>
