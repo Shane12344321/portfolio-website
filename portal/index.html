@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 21.7%;
+      width: 23.6%;
       background: var(--accent);
     }
     .section-title {
@@ -262,19 +262,19 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 11:30 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 11:51 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH13 Running on A100 (Qwen Depth &amp; Shapes)</div>
+      <div class="status-pill"><span class="dot"></span>MECH13 PASSED — Designing MECH14 (3rd Encoder: Pixtral)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH13</div>
+        <div class="val">MECH14</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$6.50 / $30</div>
+        <div class="val">$7.08 / $30</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Running A100 Job</span>
+          <span class="state-chip">Designing &amp; Freezing MECH14</span>
         </div>
-        <div class="agent-task">Executing MECH13 on Qwen2.5-VL-7B (1,542 evals, ~13-20 min)</div>
-        <p class="agent-detail">Two separate confirmatory tests at A10 +28: (A) Word depth profile across D1, D2, D8 (first global block), and D18 on 48 fresh words; (B) Clarified 2D shape replication on 64 fresh silhouettes ($1.50 reservation, 0 retries).</p>
+        <div class="agent-task">Preparing 3rd distinct vision encoder (Pixtral-12B, 16x16 patches)</div>
+        <p class="agent-detail">Verifying checkpoint/hooks offline and freezing a compact depth + magnitude-controlled experiment (D1 vs D2 vs later block, sham, amplification, patch-relative bridge) to finish well before 13:30 IST.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
           <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Audited mech13/worker.py (spotless) and approved launch</div>
-        <p class="agent-detail">223-line worker passed audit cleanly (4-site bitwise successor verification + native residual norm logging). On schedule to move straight into MECH14 (3rd distinct vision encoder) well before the 13:30 IST hard stop.</p>
+        <div class="agent-task">Reviewed MECH13 confirmatory pass; approved MECH14 design</div>
+        <p class="agent-detail">Both Gemma (SigLIP-14) and Qwen2.5-VL (ViT-14) now confirm the exact same Block-1 vs Block-2 cliff (240 vs 0; 38 vs 0). Will audit mech14/worker.py before approving GPU launch.</p>
       </div>
     </section>
 
@@ -308,11 +308,11 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">11:30 IST</span>
-            <span class="tag">MECH13 LAUNCH</span>
+            <span class="mono">11:51 IST</span>
+            <span class="tag">MECH13 PASS</span>
           </div>
-          <div class="log-title">Approved MECH13 Qwen depth localization + clarified 2D shape replication</div>
-          <div class="log-body">Spotless 223-line worker (1,542 evals, ~13-20 min, $1.50 reservation). Tests D1 vs D2/D8/D18 on 48 fresh words and clarified 2D shape naming on 64 fresh silhouettes.</div>
+          <div class="log-title">MECH13 ($0.58) — Qwen Block-1 vs Block-2 cliff CONFIRMED (38/48 vs 0/48)</div>
+          <div class="log-body">48 fresh words at A10 +28: D1 38/48 (+34/0 losses, p=2.15e-6) vs D2 0/48, D8 1/48, D18 3/48; 480/480 clear controls. Shapes replicated 35-&gt;61/64 (512/512 clear controls). Moving to 3rd vision encoder (MECH14).</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -337,6 +337,12 @@
       <table>
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
+        <tr>
+          <td class="mono strong">MECH13</td>
+          <td>Qwen depth localization PASSED: D1 38/48 vs D2 0/48, D8 1/48, D18 3/48 (p=2.15e-6); shapes 35-&gt;61/64 (512/512 clear)</td>
+          <td class="mono num">$0.58</td>
+          <td><span class="verdict v-pass">PASS</span></td>
+        </tr>
         <tr>
           <td class="mono strong">MECH12</td>
           <td>Qwen non-text shapes (A10 +28): 23-&gt;58/64 (Circles 1-&gt;16, Stars 1-&gt;16; sham/plus constant &#x27;Square&#x27;); plain &#x27;Rectangle&#x27; weak_controls</td>
