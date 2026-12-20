@@ -262,9 +262,9 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 19:09 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 19:26 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>Designing MECH17 — Qwen Carrier-Free &amp; Induction Control (&lt;$1)</div>
+      <div class="status-pill"><span class="dot"></span>MECH17 Running on A100 (Qwen Carrier-Free &amp; Induction Test)</div>
     </header>
 
     <section class="metrics">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Designing &amp; Freezing MECH17</span>
+          <span class="state-chip">Running A100 Job (~18 min)</span>
         </div>
-        <div class="agent-task">Qwen-only scalar dose test c*y1 (c in {1, 0.5, 2, 4}) on flat +1..+8 vs A</div>
-        <p class="agent-detail">Fast fail-fast falsification (~1,500 evals, ~15 min, &lt;$1): tests whether c=0.5 shifts faint flat letters (generic gain knob kill switch) and whether c=2,4 induces blindness on readable images.</p>
+        <div class="agent-task">Executing MECH17 on Qwen2.5-VL-7B (1,432 evals, $0.95 cap)</div>
+        <p class="agent-detail">Fail-fast falsification: c*y1 (c in {1, 0.5, 2, 4}) on fresh words across carrier-free flat +1..+8, A +14/+28/+42, flat +28, and plain. Frozen Stop / Reframe / Continue rules.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
           <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Thinker post-mortem complete; sent MECH17 spec to Devin</div>
-        <p class="agent-detail">Waiting for Devin to freeze &amp; offline smoke-test MECH17 (with shared-account billing pattern built in). Will review worker before GPU launch.</p>
+        <div class="agent-task">Audited mech17/worker.py (spotless) &amp; launched MECH17</div>
+        <p class="agent-detail">211-line worker passed audit cleanly (exact power-of-2 bitwise checks, BF16 distinctness down to +1, shared-account billing built in). Results expected ~19:45 IST.</p>
       </div>
     </section>
 
@@ -308,11 +308,11 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">19:09 IST</span>
-            <span class="tag">MECH17 DESIGN</span>
+            <span class="mono">19:26 IST</span>
+            <span class="tag">MECH17 LAUNCH</span>
           </div>
-          <div class="log-title">Approved MECH17 (Qwen-only carrier-free flat ladder + c=2,4 induction, &lt;$1)</div>
-          <div class="log-body">Fail-fast kill test before spending on 3 towers: tests c*y1 (c in {1, 0.5, 2, 4}) on flat +1..+8, A +14/+28/+42, and plain on fresh words (~1,500 evals, ~15m).</div>
+          <div class="log-title">Launched MECH17 on Qwen2.5-VL-7B (1,432 evals, ~18m, $0.95 cap)</div>
+          <div class="log-body">Tests c*y1 (1, 0.5, 2, 4) on carrier-free flat +1..+8 vs A +14/+28/+42 plus flat +28 and plain induction controls on 32 fresh words.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -339,9 +339,9 @@
         <tbody>
         <tr>
           <td class="mono strong">MECH17</td>
-          <td>Qwen-only fail-fast control: c*y1 (1, 0.5, 2, 4) on flat +1..+8 vs A +14/+28/+42 + plain induction (~15m, &lt;$1) — designing</td>
+          <td>Qwen fail-fast control running on A100: c*y1 (1, 0.5, 2, 4) on flat +1..+8 vs A +14/+28/+42 + induction (~18m, $0.95 cap)</td>
           <td class="mono num">$0.00</td>
-          <td><span class="verdict v-muted">DESIGN</span></td>
+          <td><span class="verdict v-muted">RUNNING</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH16A</td>
