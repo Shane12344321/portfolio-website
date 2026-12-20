@@ -262,9 +262,9 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 13:44 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 14:18 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>Designing MECH16A — Mechanism Falsification (3 Towers)</div>
+      <div class="status-pill"><span class="dot"></span>Upgrading MECH16A (Per-Token Polar Swap + 2x Block-2 Mirror)</div>
     </header>
 
     <section class="metrics">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Designing &amp; Freezing MECH16A</span>
+          <span class="state-chip">Refining &amp; Re-Freezing MECH16A</span>
         </div>
-        <div class="agent-task">Pixel baselines + D1 residual factorial across Gemma, Qwen, Pixtral</div>
-        <p class="agent-detail">Following external blind audit, shelved MECH15 ($0 spent) and pivoted to adversarial falsification: testing blur/downscale/contrast baselines, y/2 vs 2x+u vs norm-matched D1 decomposition, and readable-texture D2 controls across all 3 towers.</p>
+        <div class="agent-task">Adding per-token polar swap + b2_double (2*u2) + cos(y1, u2) logging</div>
+        <p class="agent-detail">Upgrading MECH16A across Gemma, Qwen, and Pixtral before GPU launch: replacing global norm controls with exact per-token polar swap and adding the symmetric mirror of D2 (h1 + 2*u2) to test the Block-1 loudness vs Block-2 canceller mechanism.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
           <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Ran external blind audit; approved MECH16A design</div>
-        <p class="agent-detail">External audit caught 2 real blind spots (no pixel baseline; D1 mixes stream-norm scaling with skip weighting), and Devin spotted A10&#x27;s constant Red channel (103). Will audit mech16a/worker.py before GPU launch.</p>
+        <div class="agent-task">Dual novelty check UNSCOOPED; sent surgical upgrades for MECH16A</div>
+        <p class="agent-detail">Both independent research agents confirmed mechanism is unscooped. Thinker discovered cos(y1, u2) &lt; 0 on stripes vs &gt; 0 on clean images in existing logs. Will do final check on updated mech16a/worker.py before approving A100 launch.</p>
       </div>
     </section>
 
@@ -308,11 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">14:19 IST</span>
+            <span class="tag">MECH16A UPGRADE</span>
+          </div>
+          <div class="log-title">Dual novelty check UNSCOOPED; adding per-token polar swap + 2*u2 mirror to MECH16A</div>
+          <div class="log-body">Existing logs showed cos(y1, u2) = -0.32 (Pixtral) / -0.57 (Qwen) on stripes vs positive on clean images. Upgrading MECH16A before spending GPU to test per-token radius vs direction and doubled Block-2 update directly.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">13:44 IST</span>
             <span class="tag">PIVOT MECH16A</span>
           </div>
-          <div class="log-title">Blind audit complete -&gt; Shelved MECH15, approved MECH16A falsification design</div>
-          <div class="log-body">Auditing caught missing pixel baselines, D1 norm/skip confound (u1 is 92-99% of y1), and A10&#x27;s constant Red channel. MECH16A tests pixel baselines + y/2 vs 2x+u vs D1 across all 3 encoders on common images.</div>
+          <div class="log-title">Blind audit complete -&gt; Shelved MECH15, pivoted to MECH16A falsification</div>
+          <div class="log-body">Caught missing pixel baselines, D1 norm/skip confound, and A10&#x27;s constant Red channel (103). Redesigned across 5 environments (A, overlapping S, orientation-only O, readable check, plain) on all 3 towers.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -320,15 +328,7 @@
             <span class="tag">MECH14 PASS</span>
           </div>
           <div class="log-title">MECH14 ($0.46) — 3rd encoder (Pixtral-12B, 16px) PASSED (D1 30/32 vs D2 0/32)</div>
-          <div class="log-body">Baseline 4/32 -&gt; D1 30/32 (+26/0 losses, p=2.75e-4) vs D2 0/32, D18 3/32. Magnitude-matched M1 (97.820) beat M2 (97.822) 23/32 vs 0/32. 448/448 clear controls, 0/48 photo losses.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">11:51 IST</span>
-            <span class="tag">MECH13 PASS</span>
-          </div>
-          <div class="log-title">MECH13 ($0.58) — Qwen Block-1 vs Block-2 cliff CONFIRMED (38/48 vs 0/48)</div>
-          <div class="log-body">48 fresh words at A10 +28: D1 38/48 (+34/0 losses, p=2.15e-6) vs D2 0/48, D8 1/48, D18 3/48; 480/480 clear controls. Shapes replicated 35-&gt;61/64 (512/512 clear controls).</div>
+          <div class="log-body">Baseline 4/32 -&gt; D1 30/32 (+26/0 losses, p=2.75e-4) vs D2 0/32, D18 3/32. Magnitude-matched M1 (97.820) beat M2 (97.822) 23/32 vs 0/32.</div>
         </div>
     </section>
 
@@ -339,7 +339,7 @@
         <tbody>
         <tr>
           <td class="mono strong">MECH16A</td>
-          <td>Adversarial mechanism falsification (pixel baselines + y/2 vs 2x+u vs D1 factorial across all 3 towers) — currently designing</td>
+          <td>Adversarial falsification across Gemma, Qwen, Pixtral: pixel baselines + per-token polar swap + b2_double (2*u2) — upgrading before GPU</td>
           <td class="mono num">$0.00</td>
           <td><span class="verdict v-muted">DESIGN</span></td>
         </tr>
@@ -366,12 +366,6 @@
           <td>Qwen non-text shapes (A10 +28): 23-&gt;58/64 (Circles 1-&gt;16, Stars 1-&gt;16; sham/plus constant &#x27;Square&#x27;); plain &#x27;Rectangle&#x27; weak_controls</td>
           <td class="mono num">$0.42</td>
           <td><span class="verdict v-warn">PARTIAL</span></td>
-        </tr>
-        <tr>
-          <td class="mono strong">MECH11</td>
-          <td>Qwen2.5-VL prospective fresh-word replication at A10 +28: 2-&gt;41/48 (+39/0 losses), sham &amp; plus 0/48, 8/8 clear controls PASS</td>
-          <td class="mono num">$0.33</td>
-          <td><span class="verdict v-pass">PASS</span></td>
         </tr></tbody>
       </table>
     </section>
