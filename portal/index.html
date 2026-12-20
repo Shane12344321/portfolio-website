@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 17.6%;
+      width: 19.2%;
       background: var(--accent);
     }
     .section-title {
@@ -262,19 +262,19 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 10:09 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 10:26 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH10 Running on A100 (Qwen2.5-VL)</div>
+      <div class="status-pill"><span class="dot"></span>Designing MECH11 (Qwen Confirmatory)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH10</div>
+        <div class="val">MECH11</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$5.29 / $30</div>
+        <div class="val">$5.75 / $30</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Running A100 Job</span>
+          <span class="state-chip">Designing MECH11</span>
         </div>
-        <div class="agent-task">Executing MECH10 on Qwen2.5-VL-7B (1,076 evals, ~12-20 min)</div>
-        <p class="agent-detail">Measuring Qwen&#x27;s contrast ladder (+0/+14/+28/+42) on R10, A10, and shared uniform-mean background, plus uncued 24-pair target-vs-foil first-token log-odds before and after Block-1 damping ($2.00 reservation, 0 retries).</p>
+        <div class="agent-task">Designing prospective confirmatory Qwen2.5-VL test at A10 +28</div>
+        <p class="agent-detail">MECH10 ($0.46, 9m 38s) was a breakthrough: Qwen read 48/48 on flat +14 (proving texture masking) and the exact same untuned 50% Block-1 damping jumped A10 +28 from 1/48 to 42/48 (+41/0 losses; prob 0.013% -&gt; 72.2%) and R10 +42 from 0/48 to 35/48. Now freezing MECH11 with fresh words + sham + opposite-sign controls.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Waiting Reactively</span>
+          <span class="state-chip">Auditing &amp; Guiding</span>
         </div>
-        <div class="agent-task">Audited mech10/worker.py (spotless) and approved launch</div>
-        <p class="agent-detail">164-line worker passed audit cleanly (overflow guards, single-prefill logit extraction, 9.33 GB RAM cache, MECH09 vision digest pin). Standing by for MECH10 results; ~3h 20m remaining before 13:30 IST hard stop.</p>
+        <div class="agent-task">Audited MECH10 breakthrough; approved MECH11 confirmatory design</div>
+        <p class="agent-detail">Big-picture check: Block-1 50% residual damping now works across TWO completely independent vision transformer architectures (Gemma 3 SigLIP-14 &amp; Qwen2.5-VL-7B), and Qwen A10 +28 baseline (1/48 reading, 20/24 logit shifts) directly mirrors Gemma&#x27;s LOGIT01 regime. Standing by to audit mech11/worker.py before launch (~3h left before 13:30 IST).</p>
       </div>
     </section>
 
@@ -308,11 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">10:27 IST</span>
+            <span class="tag">BREAKTHROUGH</span>
+          </div>
+          <div class="log-title">MECH10 ($0.46) — Same 50% Block-1 damping rescues Qwen2.5-VL (1/48 -&gt; 42/48)</div>
+          <div class="log-body">Qwen read 48/48 on flat +14 (confirming texture masking). In Qwen&#x27;s contrast regime, untuned 50% Block-1 damping jumped A10 +28 from 1/48 to 42/48 (+41 gains, 0 losses; median target prob 0.013% -&gt; 72.18%) and R10 +42 from 0/48 to 35/48. Baseline A10 +28 already showed 20/24 logit shifts despite 1/48 reading. Approved MECH11 prospective confirmation with sham &amp; opposite-sign controls.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">10:09 IST</span>
             <span class="tag">MECH10 LAUNCH</span>
           </div>
           <div class="log-title">Approved MECH10 Qwen contrast-ladder &amp; latent-identity study</div>
-          <div class="log-body">Spotless 164-line worker (1,076 evals, ~12-20 min, $2.00 reservation). Tests +0/+14/+28/+42 on R10, A10, and uniform control plus uncued target-vs-foil log-odds.</div>
+          <div class="log-body">1,076 evals, $2.00 reservation, completed in 9m 38s for $0.46.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -320,15 +328,7 @@
             <span class="tag">MECH09 DONE</span>
           </div>
           <div class="log-title">MECH09 complete ($1.71) — Qwen failed 0/2,240 at +14, passed both photo gates</div>
-          <div class="log-body">Qwen2.5-VL-7B read 320/320 plain words and passed Objects (393/400) &amp; Scenes (303/400) safety gates, but scored 0/2,240 on +14 textures (including O0 &amp; B10). Approved MECH10 to isolate Qwen&#x27;s contrast threshold and latent word identity.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">08:53 IST</span>
-            <span class="tag">MECH08 DONE</span>
-          </div>
-          <div class="log-title">MECH08 complete ($1.75) — moving to cross-encoder replication</div>
-          <div class="log-body">Gemma anchors replicated across both fonts (3/128 -&gt; 117/128). Block-1 specificity sharp (240 vs Block 2: 0/384). Objects passed; Scenes exposed a trade-off.</div>
+          <div class="log-body">320/320 plain, both photo gates passed, 0/2,240 at +14 (below Qwen&#x27;s contrast regime).</div>
         </div>
     </section>
 
@@ -338,8 +338,14 @@
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
         <tr>
+          <td class="mono strong">MECH10</td>
+          <td>Qwen2.5-VL: flat +14 48/48; 50% Block-1 damp rescues A10 +28 (1-&gt;42/48, prob 0.01%-&gt;72%) &amp; R10 +42 (0-&gt;35/48)</td>
+          <td class="mono num">$0.46</td>
+          <td><span class="verdict v-pass">GO</span></td>
+        </tr>
+        <tr>
           <td class="mono strong">MECH09</td>
-          <td>Qwen2.5-VL-7B: 320/320 plain, both photo gates PASS, 0/2,240 on +14 textures (even O0/B10); damping flipped A10 abstention-&gt;guesses</td>
+          <td>Qwen2.5-VL: 320/320 plain, both photo gates PASS, 0/2,240 on +14 textures</td>
           <td class="mono num">$1.71</td>
           <td><span class="verdict v-muted">NEGATIVE</span></td>
         </tr>
@@ -360,12 +366,6 @@
           <td>Gemma 33-stage trace: Block-1 flips O0&gt;R10; 62/64 words survive at projector despite 2/64 reading</td>
           <td class="mono num">$0.13</td>
           <td><span class="verdict v-pass">GO</span></td>
-        </tr>
-        <tr>
-          <td class="mono strong">MECH05</td>
-          <td>Gemma: joint Layer-0 ratio rejected; 10 px color switch B10&gt;A10 passed (32/32 vs 2/32)</td>
-          <td class="mono num">$0.21</td>
-          <td><span class="verdict v-warn">PARTIAL</span></td>
         </tr></tbody>
       </table>
     </section>
