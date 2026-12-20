@@ -5,186 +5,366 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <meta http-equiv="refresh" content="60" />
-  <title>Research Portal</title>
+  <title>Paper 1 · Live Portal</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #131722;
-      --border: #23293a;
-      --text: #e6ebf5;
-      --muted: #8b95ab;
-      --accent: #22c55e;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --subtle: #f3f4f6;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #10b981;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0a0c;
+        --card: #121216;
+        --subtle: #19191f;
+        --border: #26262f;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 16px 48px;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      padding: 24px 16px 56px;
       background: var(--bg);
       color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
       line-height: 1.5;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    header {
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
-      margin-bottom: 18px;
       flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
     }
-    h1 { font-size: 1.25rem; margin: 0; letter-spacing: -0.02em; }
-    .pill {
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin-top: 3px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(255,255,255,0.05);
+      background: var(--card);
       border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
     }
     .dot {
-      width: 8px; height: 8px; border-radius: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
     }
-    .grid {
+    .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
-    .stat {
-      background: var(--surface);
+    @media (max-width: 560px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+    .metric {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
     }
-    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
-    .bar { height: 6px; background: #1e2433; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar > div { height: 100%; background: var(--accent); width: 6.1%; }
-    h2 {
-      font-size: 0.85rem;
+    .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .val {
+      margin-top: 4px;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .bar {
+      height: 4px;
+      background: var(--subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar > div {
+      height: 100%;
+      width: 6.1%;
+      background: var(--accent);
+    }
+    .section-title {
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
+      font-weight: 600;
       margin: 24px 0 10px;
     }
-    .card {
-      background: var(--surface);
+    .agents {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .agents { grid-template-columns: 1fr; }
+    }
+    .agent-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .agent-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .agent-name {
+      font-weight: 650;
+      font-size: 0.94rem;
+    }
+    .agent-role {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-left: 6px;
+      font-weight: 500;
+    }
+    .state-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .agent-task {
+      font-size: 0.88rem;
+      font-weight: 550;
+      margin-bottom: 6px;
+    }
+    .agent-detail {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .log-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .log-item {
       padding: 14px 16px;
-      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .time { font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, monospace; }
-    .badge {
-      font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+    .log-item:last-child { border-bottom: none; }
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 0.74rem;
+      color: var(--muted);
     }
-    .card h3 { margin: 0 0 6px; font-size: 0.98rem; }
-    .card p { margin: 0; font-size: 0.88rem; color: #cbd5e1; white-space: pre-line; }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .log-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .log-body {
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: pre-line;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
     table {
-      width: 100%; border-collapse: collapse;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden; font-size: 0.84rem;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
     }
-    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
     tr:last-child td { border-bottom: none; }
-    .num { text-align: right; font-family: ui-monospace, monospace; }
-    footer { margin-top: 26px; font-size: 0.76rem; color: var(--muted); text-align: center; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .strong { font-weight: 650; }
+    .num { text-align: right; white-space: nowrap; }
+    .verdict {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 650;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .v-pass { background: rgba(16,185,129,0.14); color: #10b981; }
+    .v-warn { background: rgba(245,158,11,0.14); color: #f59e0b; }
+    .v-muted { background: var(--subtle); color: var(--muted); }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>Paper 1 — Live Supervision Portal</h1>
-      <div class="pill"><span class="dot"></span>MECH08 Running on A100</div>
+    <header class="top">
+      <div class="title-block">
+        <h1>Paper 1 · Autonomous Supervision</h1>
+        <div class="subtitle">Updated 20 Dec · 08:35 IST · Auto-refreshes every 60s</div>
+      </div>
+      <div class="status-pill"><span class="dot"></span>MECH08 Running on A100</div>
     </header>
 
-    <div class="grid">
-      <div class="stat">
-        <div class="stat-label">Active Stage</div>
-        <div class="stat-val">MECH08</div>
+    <section class="metrics">
+      <div class="metric">
+        <div class="label">Active Experiment</div>
+        <div class="val">MECH08</div>
       </div>
-      <div class="stat">
-        <div class="stat-label">HF Spend (Reconciled)</div>
-        <div class="stat-val">$1.83 / $30 cap</div>
+      <div class="metric">
+        <div class="label">HF Spend / Away Cap</div>
+        <div class="val">$1.83 / $30</div>
         <div class="bar"><div></div></div>
       </div>
-      <div class="stat">
-        <div class="stat-label">Hard Stop</div>
-        <div class="stat-val">13:30 IST</div>
+      <div class="metric">
+        <div class="label">Hard Stop</div>
+        <div class="val">13:30 IST</div>
       </div>
-      <div class="stat">
-        <div class="stat-label">Last Updated</div>
-        <div class="stat-val" style="font-size:0.92rem">2026-12-20 08:27 IST</div>
-      </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <div class="card-head">
-        <span class="time">Current Focus</span>
-        <span class="badge">Big-Picture Check</span>
+    <div class="section-title">What Both Agents Are Doing Now</div>
+    <section class="agents">
+      <div class="agent-card">
+        <div class="agent-head">
+          <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
+          <span class="state-chip">Streaming A100 Job</span>
+        </div>
+        <div class="agent-task">Reattached to MECH08 (9,657 evals) — zero retries, no duplicate job</div>
+        <p class="agent-detail">Verified 3,312-slot saved prefix from handoff and reconnected to the live HF A100 stream. Once finished (~15-20 min remaining), Devin will retrieve the full ledger, run MECH08 statistical analysis across new textures, fonts, neighboring blocks, Attn vs. MLP, and 800 real photos, and propose the next step.</p>
       </div>
-      <p>Devin CLI takeover verified and reattached to the active MECH08 A100 job (9,657 evaluations across new textures, fonts, neighboring blocks, Attention vs. MLP, and 800 real photos). Waiting for MECH08 to finish and analyze; next big-picture priority after MECH08 is cross-encoder generalization.</p>
-    </div>
+      <div class="agent-card">
+        <div class="agent-head">
+          <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
+          <span class="state-chip">Waiting Reactively</span>
+        </div>
+        <div class="agent-task">Standing by to audit MECH08 results and guard big-picture direction</div>
+        <p class="agent-detail">Will wake automatically when Devin finishes its MECH08 turn, verify results/code/billing against the $30 away cap, zoom out to top-venue priorities (especially cross-encoder replication after MECH08), and push the next portal update.</p>
+      </div>
+    </section>
 
-    <h2>Live Updates</h2>
-    
-        <article class="card">
-          <div class="card-head">
-            <span class="time">2026-12-20 08:26 IST</span>
-            <span class="badge">PORTAL LIVE</span>
+    <div class="section-title">Live Feed</div>
+    <section class="log-list">
+      
+        <div class="log-item">
+          <div class="log-meta">
+            <span class="mono">08:35 IST</span>
+            <span class="tag">REATTACHED</span>
           </div>
-          <h3>Autonomous supervision active</h3>
-          <p>Live CLI bridge verified (hi -> exit 0). Devin reattached to MECH08 on HF A100 without launching a duplicate job. Hard stop armed for 13:30 IST; unsupervised spend cap $30.</p>
-        </article>
-        <article class="card">
-          <div class="card-head">
-            <span class="time">2026-12-20 08:07 IST</span>
-            <span class="badge">LAUNCHED</span>
+          <div class="log-title">Devin reconnected cleanly to live MECH08 A100 stream</div>
+          <div class="log-body">Confirmed single running HF job with zero retries and verified 3,312-slot prefix. Running smoothly at ~0.27s/trial (~15-20 min left).</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
+            <span class="mono">08:24 IST</span>
+            <span class="tag">BRIDGE LIVE</span>
           </div>
-          <h3>MECH08 launched with RAM-caching & download fixes</h3>
-          <p>Running at ~0.27s/trial (expected ~40-45 min total, ~$2.00). Testing 0.5 Block-1 residual damping across 3 new texture families, 2 fonts, neighboring blocks, matched Attn vs. MLP, and 800 real photos.</p>
-        </article>
+          <div class="log-title">CLI supervision handoff verified</div>
+          <div class="log-body">Live round-trip test passed (hi -&gt; exit 0). Handed off maddening-plot cleanly from Devin2.app to autonomous CLI supervision with 13:30 IST hard stop.</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
+            <span class="mono">08:07 IST</span>
+            <span class="tag">LAUNCHED</span>
+          </div>
+          <div class="log-title">MECH08 launched with RAM-caching &amp; archive download fixes</div>
+          <div class="log-body">Testing 0.5 Block-1 residual damping across 3 new texture geometries, 2 fonts, neighboring blocks, matched Attn vs. MLP, and 800 real photographs.</div>
+        </div>
+    </section>
 
-    <h2>Recent Milestones</h2>
-    <table>
-      <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
-      <tbody>
+    <div class="section-title">Completed Milestones</div>
+    <section class="table-wrap">
+      <table>
+        <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
+        <tbody>
         <tr>
-          <td><strong>MECH07</strong></td>
-          <td>Causal Block-1 recovery: 0/128 -> 128/128 matched, 124/128 ref-free 0.5 damp; 64/64 early vs 0/64 late</td>
-          <td class="num">$0.54</td>
-          <td>PASS</td>
+          <td class="mono strong">MECH07</td>
+          <td>Causal Block-1 recovery: 0/128 -&gt; 128/128 matched, 124/128 ref-free 0.5 damp; 64/64 early vs 0/64 late</td>
+          <td class="mono num">$0.54</td>
+          <td><span class="verdict v-pass">PASS</span></td>
         </tr>
         <tr>
-          <td><strong>MECH06</strong></td>
-          <td>33-stage trace: Block-1 flips O0>R10; 62/64 words survive at projector despite 2/64 reading</td>
-          <td class="num">$0.13</td>
-          <td>GO</td>
+          <td class="mono strong">MECH06</td>
+          <td>33-stage trace: Block-1 flips O0&gt;R10; 62/64 words survive at projector despite 2/64 reading</td>
+          <td class="mono num">$0.13</td>
+          <td><span class="verdict v-pass">GO</span></td>
         </tr>
         <tr>
-          <td><strong>MECH05</strong></td>
-          <td>Joint Layer-0 ratio rejected; 10 px color switch B10>A10 passed (32/32 vs 2/32)</td>
-          <td class="num">$0.21</td>
-          <td>PARTIAL</td>
+          <td class="mono strong">MECH05</td>
+          <td>Joint Layer-0 ratio rejected; 10 px color switch B10&gt;A10 passed (32/32 vs 2/32)</td>
+          <td class="mono num">$0.21</td>
+          <td><span class="verdict v-warn">PARTIAL</span></td>
         </tr>
         <tr>
-          <td><strong>MECH03</strong></td>
+          <td class="mono strong">MECH03</td>
           <td>Native 896x896 gap confirmed without resize (31/32 vs 0/32)</td>
-          <td class="num">$0.25</td>
-          <td>PASS</td>
+          <td class="mono num">$0.25</td>
+          <td><span class="verdict v-pass">PASS</span></td>
         </tr></tbody>
-    </table>
+      </table>
+    </section>
 
-    <footer>Auto-refreshes every 60s · Private status portal (noindex)</footer>
+    <footer>Private research dashboard (noindex) · Stops automatically at 13:30 IST</footer>
   </div>
 </body>
 </html>
