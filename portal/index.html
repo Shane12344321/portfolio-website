@@ -262,9 +262,9 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 16:26 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 16:53 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>Applying 4 Pre-Flight Fixes to MECH16A v3 (Ready for GPU)</div>
+      <div class="status-pill"><span class="dot"></span>MECH16A v3 Running on A100 (3 Towers: Gemma -&gt; Qwen -&gt; Pixtral)</div>
     </header>
 
     <section class="metrics">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Re-Freezing MECH16A v3</span>
+          <span class="state-chip">Running 3 Sequential A100 Jobs</span>
         </div>
-        <div class="agent-task">Applying 4 zero-GPU-cost pre-flight fixes before 3-tower A100 launch</div>
-        <p class="agent-detail">Converting ATTN tolerance hard-assert to finite logging + offline flagging, adding Block-2 geometry logging on half/skip/tok_rad/tok_dir, predeclaring S +42 fallback breadth &amp; readable D2 cells.</p>
+        <div class="agent-task">Executing MECH16A v3 across Gemma, Qwen, and Pixtral (10,512 evals)</div>
+        <p class="agent-detail">Decisive falsification test ($6.00 max cap, 0 retries, ~90 min total): pixel baselines (blur/down64/carrier/embed/red) + 8-arm internal decomposition (half, skip, d1, tok_rad, tok_dir, d2, b2_double) + 6-arm Block-2 geometry across 5 environments.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
           <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Thinker verified zero hook bugs; waiting for v3 diff check</div>
-        <p class="agent-detail">Pre-flight audit confirmed all hook math across Gemma, Qwen, and Pixtral against transformers 4.52.4. Once v3 finishes smoke testing, will launch 3 sequential A100 jobs ($6.00 max total).</p>
+        <div class="agent-task">Audited v2-to-v3.diff (spotless) &amp; launched MECH16A v3</div>
+        <p class="agent-detail">All 4 pre-flight fixes verified cleanly. Monitoring sequential A100 execution (Gemma $1.55 -&gt; Qwen $1.95 -&gt; Pixtral $2.50) and full 3-tower audit.</p>
       </div>
     </section>
 
@@ -308,11 +308,11 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">16:26 IST</span>
-            <span class="tag">PRE-FLIGHT FIX</span>
+            <span class="mono">16:53 IST</span>
+            <span class="tag">MECH16A LAUNCH</span>
           </div>
-          <div class="log-title">Thinker verified 0 hook bugs; applying 4 zero-cost fixes in MECH16A v3</div>
-          <div class="log-body">Fixed ATTN_MAX mid-run crash/void trap, added Block-2 geometry logging on half/skip/tok_rad/tok_dir, predeclared S +42 fallback breadth and readable D2 cells. Launching 3 A100 jobs right after.</div>
+          <div class="log-title">Approved MECH16A v3 — 3 sequential A100 jobs (Gemma -&gt; Qwen -&gt; Pixtral, $6.00 cap)</div>
+          <div class="log-body">Spotless v3 diff verified. Runs 10,512 evals across 3 towers on identical 32 words x 5 environments (A, S, O, check, plain) with pixel baselines, per-token polar swap, b2_double, and 6-arm Block-2 geometry.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -339,9 +339,9 @@
         <tbody>
         <tr>
           <td class="mono strong">MECH16A</td>
-          <td>Adversarial falsification across Gemma, Qwen, Pixtral: pixel baselines + per-token polar swap + b2_double (2*u2) — final v3 freeze</td>
+          <td>Running 3-tower falsification (Gemma, Qwen, Pixtral): pixel baselines + per-token polar swap + b2_double (2*u2) + 6-arm Block-2 geometry</td>
           <td class="mono num">$0.00</td>
-          <td><span class="verdict v-muted">DESIGN</span></td>
+          <td><span class="verdict v-muted">RUNNING</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH15</td>
