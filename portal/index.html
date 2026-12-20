@@ -14,7 +14,7 @@
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
-      --accent: #ef4444;
+      --accent: #10b981;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -262,15 +262,15 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 20:22 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 20:23 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH18 Frozen &amp; Audited Spotless — Ready for Launch ($3.95 Cap)</div>
+      <div class="status-pill"><span class="dot"></span>MECH18 Running on A100 (Gemma -&gt; Qwen -&gt; Pixtral, ~60m)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH18 (Ready)</div>
+        <div class="val">MECH18</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Paused (Waiting for Go)</span>
+          <span class="state-chip">Running 3 Sequential A100 Jobs</span>
         </div>
-        <div class="agent-task">MECH18 frozen &amp; smoke-tested across Gemma, Qwen, Pixtral ($3.95 cap)</div>
-        <p class="agent-detail">4,890 evals (1,630/tower, ~55 min total). Tests norm-ratio predicted doses (0.65 Gemma, 0.25 Qwen/Pixtral) across A +14..+42 vs flat +1..+3, plus Block-2 attn/MLP &amp; Blocks 2-6 stack.</p>
+        <div class="agent-task">Executing MECH18 across Gemma, Qwen, Pixtral (4,890 evals, $3.95 cap)</div>
+        <p class="agent-detail">Moment of truth: testing whether untreated clean-to-stripe norm ratios (0.65 Gemma, 0.25 Qwen/Pixtral) predict optimal dose across A +14..+42 vs flat +1..+3, plus Block-2 attn/MLP &amp; Blocks 2-6 stack. ETA ~21:25 IST.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Waiting for User Go</span>
+          <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Audited mech18/worker.py (spotless) &amp; pinged phone via ntfy</div>
-        <p class="agent-detail">249-line worker verified cleanly (exact Block-2 residual checks, non-fatal attention flags, Blocks 2-6 stack, shared-account billing). Ready to launch on your say-so.</p>
+        <div class="agent-task">Audited mech18/worker.py (spotless) &amp; launched MECH18</div>
+        <p class="agent-detail">Will ping phone via ntfy the moment all 3 towers finish and audit completes (~21:25 IST).</p>
       </div>
     </section>
 
@@ -308,11 +308,11 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">20:22 IST</span>
-            <span class="tag">MECH18 READY</span>
+            <span class="mono">20:23 IST</span>
+            <span class="tag">MECH18 LAUNCH</span>
           </div>
-          <div class="log-title">MECH18 frozen &amp; audited spotless — ready for 3-tower launch ($3.95 cap)</div>
-          <div class="log-body">4,890 evals across Gemma (0.65 pred), Qwen (0.25 pred), Pixtral (0.25 pred) with Block-2 attn/MLP sublayers &amp; Blocks 2-6 stack. Sent ntfy ping to your phone.</div>
+          <div class="log-title">Launched MECH18 across Gemma, Qwen, Pixtral (4,890 evals, $3.95 cap, ~60m)</div>
+          <div class="log-body">Tests norm-ratio optimal-dose law (0.65 Gemma, 0.25 Qwen/Pixtral) on A +14..+42 vs flat +1..+3 with Block-2 attn/MLP sublayers &amp; Blocks 2-6 stack. ETA ~21:25 IST.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -339,9 +339,9 @@
         <tbody>
         <tr>
           <td class="mono strong">MECH18</td>
-          <td>3-tower scalar dose surface frozen &amp; audited spotless (Gemma 0.65, Qwen 0.25, Pixtral 0.25; Blocks 2-6 trace; $3.95 cap) — ready</td>
+          <td>Running 3-tower dose surface (Gemma 0.65 pred, Qwen 0.25, Pixtral 0.25; Blocks 2-6 trace; $3.95 cap, ~60m)</td>
           <td class="mono num">$0.00</td>
-          <td><span class="verdict v-muted">READY</span></td>
+          <td><span class="verdict v-muted">RUNNING</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH17</td>
