@@ -14,7 +14,7 @@
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
-      --accent: #10b981;
+      --accent: #ef4444;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 14.0%;
+      width: 14.9%;
       background: var(--accent);
     }
     .section-title {
@@ -262,24 +262,24 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 21:02 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 21:30 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH18: Gemma &amp; Qwen DONE ($1.46) -&gt; Pixtral Launching (~22m)</div>
+      <div class="status-pill"><span class="dot"></span>MECH18 DONE ($2.33) — Pre-Locked Verdict: Short Mechanistic Paper (Stop GPU)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH18</div>
+        <div class="val">MECH18 (Complete)</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$14.00 / $100</div>
+        <div class="val">$14.88 / $100</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
         <div class="label">Hard Stop</div>
-        <div class="val">Interactive</div>
+        <div class="val">Complete</div>
       </div>
     </section>
 
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Running Job 3/3 (Pixtral-12B)</span>
+          <span class="state-chip">Complete &amp; Audited (Paused)</span>
         </div>
-        <div class="agent-task">Gemma ($0.63) &amp; Qwen ($0.83) DONE (0 attn flags); running Pixtral (~22m)</div>
-        <p class="agent-detail">Cleared a 17-ms HF billing-clock rounding hold on Qwen (1.017s vs 1.000s, zero data/cost impact) and continuing to Pixtral (1,630 evals, $1.65 cap). Full 3-tower results ~21:25 IST.</p>
+        <div class="agent-task">MECH18 finished all 3 towers (4,890/4,890 evals, $2.33, $85.12 left)</div>
+        <p class="agent-detail">Qwen 0.50x rescued +95/0 losses (A+21: 0-&gt;31/32, closing 52.5% of gap) &amp; localized clean compensation to Block-2 MLP (3.47x vs 0.82x on stripes). Norm-ratio prediction missed max in 0/3 towers.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Waiting Reactively</span>
+          <span class="state-chip">Decision Ready (Pinged Phone)</span>
         </div>
-        <div class="agent-task">Approved 17-ms administrative clock addendum; waiting on Pixtral</div>
-        <p class="agent-detail">3,260/3,260 Gemma+Qwen evals verified with 0/2,608 attention flags. Will ping phone via ntfy as soon as Pixtral finishes and all 3 towers are scored.</p>
+        <div class="agent-task">Evaluated MECH18 against pre-locked tiers -&gt; Tier 2 (4-page Short Paper)</div>
+        <p class="agent-detail">Specificity passed (0/36 flat gains, 28/36 interactions), but exact norm-matching law failed in 3/3 towers. Recommending STOP synthetic GPU and write the 4-page paper now ($85.12 budget saved!).</p>
       </div>
     </section>
 
@@ -308,27 +308,27 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">21:02 IST</span>
-            <span class="tag">PIXTRAL NEXT</span>
+            <span class="mono">21:30 IST</span>
+            <span class="tag">MECH18 DONE</span>
           </div>
-          <div class="log-title">MECH18 Gemma ($0.63) &amp; Qwen ($0.83) DONE (0/2,608 attn flags); continuing to Pixtral</div>
-          <div class="log-body">Cleared a 17-ms HF billing-clock jitter hold on Qwen (1.017s vs 1.000s, all 1,634 events byte-identical) and resumed Pixtral (Job 3/3, ~22m). Full audit ~21:25 IST.</div>
+          <div class="log-title">MECH18 ($2.33) — Qwen 0.5x +95/0 losses (52.5% gap); norm-ratio law falsified -&gt; Tier 2 Short Paper</div>
+          <div class="log-body">Exact norm match missed max in 0/3 towers (Qwen peaked at 0.50: 132/160 &gt; 0.25: 112/160, p=0.019; Gemma 0.65 gave 2/32 on A+14; Pixtral 0.50/0.35 gave 89/91). 0/36 supported flat gains. Pre-locked verdict: stop GPU, draft 4-page paper.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">20:23 IST</span>
-            <span class="tag">MECH18 LAUNCH</span>
+            <span class="mono">21:02 IST</span>
+            <span class="tag">PIXTRAL NEXT</span>
           </div>
-          <div class="log-title">Launched MECH18 across Gemma, Qwen, Pixtral (4,890 evals, $3.95 cap, ~60m)</div>
-          <div class="log-body">Tests norm-ratio optimal-dose law (0.65 Gemma, 0.25 Qwen/Pixtral) on A +14..+42 vs flat +1..+3 with Block-2 attn/MLP sublayers &amp; Blocks 2-6 stack.</div>
+          <div class="log-title">MECH18 Gemma ($0.63) &amp; Qwen ($0.83) DONE; resumed Pixtral</div>
+          <div class="log-body">Cleared 17-ms HF billing-clock jitter on Qwen and completed Pixtral ($0.88).</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
             <span class="mono">19:49 IST</span>
             <span class="tag">MECH17 DONE</span>
           </div>
-          <div class="log-title">MECH17 ($0.71) — Generic gain knob falsified; bidirectional scale control confirmed!</div>
-          <div class="log-body">Fresh words on Qwen: 0.5x rescued A+28 (0-&gt;28) &amp; A+42 (16-&gt;32) while hurting flat (+1..+8: -2,-5,-1,-4,-1,0; 6/6 interactions p&lt;=0.00085).</div>
+          <div class="log-title">MECH17 ($0.71) — Generic gain knob falsified; bidirectional scale control confirmed</div>
+          <div class="log-body">Fresh words on Qwen: 0.5x rescued A+28 (0-&gt;28) &amp; A+42 (16-&gt;32) while hurting flat (+1..+8).</div>
         </div>
     </section>
 
@@ -339,13 +339,13 @@
         <tbody>
         <tr>
           <td class="mono strong">MECH18</td>
-          <td>3-tower dose surface: Gemma ($0.63) &amp; Qwen ($0.83) DONE (0/2,608 attn flags); Pixtral running now (~22m)</td>
-          <td class="mono num">$1.46+</td>
-          <td><span class="verdict v-muted">RUNNING</span></td>
+          <td>3-tower dose surface ($2.33): Qwen 0.5x +95/0 losses (A+21 0-&gt;31/32, 52.5% gap) &amp; Block-2 MLP 3.47x clean compensation; exact norm-match falsified 0/3 -&gt; Tier 2 Short Paper</td>
+          <td class="mono num">$2.33</td>
+          <td><span class="verdict v-muted">TIER 2</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH17</td>
-          <td>Qwen control ($0.71): generic gain ruled out (0.5x A+28 0-&gt;28, flat 1 gain/14 losses, 6/6 interactions p&lt;=0.00085); asymmetric Block-2 self-stabilization</td>
+          <td>Qwen control ($0.71): generic gain ruled out (0.5x A+28 0-&gt;28, flat 1 gain/14 losses, 6/6 interactions p&lt;=0.00085)</td>
           <td class="mono num">$0.71</td>
           <td><span class="verdict v-muted">CONTINUE</span></td>
         </tr>
@@ -364,7 +364,7 @@
       </table>
     </section>
 
-    <footer>Private research dashboard (noindex) · Stops automatically at Interactive</footer>
+    <footer>Private research dashboard (noindex) · Stops automatically at Complete</footer>
   </div>
 </body>
 </html>
