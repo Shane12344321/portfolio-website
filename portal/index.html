@@ -14,7 +14,7 @@
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
-      --accent: #ef4444;
+      --accent: #10b981;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -262,15 +262,15 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 19:49 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 19:58 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH17 DONE ($0.71) — Bidirectional Residual-Scale Control on Fresh Words!</div>
+      <div class="status-pill"><span class="dot"></span>Designing MECH18 — 3-Tower Scalar Dose Surface &amp; Norm-Ratio Law</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH17 (Complete)</div>
+        <div class="val">MECH18</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Complete &amp; Audited (Paused)</span>
+          <span class="state-chip">Designing &amp; Freezing MECH18</span>
         </div>
-        <div class="agent-task">MECH17 Qwen finished (1,432/1,432 evals, $0.71, 0/1,074 attn flags)</div>
-        <p class="agent-detail">0.5x rescued A+28 (0-&gt;28/32) &amp; A+42 (16-&gt;32/32) with 0 positive net on all 6 flat lifts (all 6 interactions p&lt;=0.00085). 2x/4x smoothly induced blindness (Plain 32-&gt;15-&gt;0; Flat+28 32-&gt;28-&gt;0; Flat+2 27-&gt;0).</p>
+        <div class="agent-task">3-tower scalar dose surface (Gemma, Qwen, Pixtral) + Blocks 2-6 stack trace</div>
+        <p class="agent-detail">Testing whether untreated clean-to-stripe Block-1 norm ratio (~0.27 Qwen, ~0.29 Pixtral, ~0.65 Gemma) predicts optimal dose across A +14..+42 vs flat +1/+2/+3, plus Block-2 attn/MLP sublayers &amp; Blocks 2-6 update share.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Reviewing MECH17</span>
+          <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Generic gain knob killed; bidirectional norm ladder matches!</div>
-        <p class="agent-detail">Formal gate was inconclusive only because integer flat jumped 2-&gt;27 (+1 to +2) and Flat+28 at 2x (norm 1,414) matched A+28 at 0.5x (norm 1,331, both 28/32!) before collapsing 32-&gt;0 at 4x (2,827). Ready for Thinker verdict.</p>
+        <div class="agent-task">Thinker passed MECH17 (Continue); sent MECH18 spec to Devin</div>
+        <p class="agent-detail">MECH17 ruled out generic gain and exposed asymmetric Block-2 self-stabilization (re-normalizes quiet clean streams, cannot damp loud streams). Will audit mech18/worker.py before approving A100 launch.</p>
       </div>
     </section>
 
@@ -308,11 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">19:59 IST</span>
+            <span class="tag">MECH18 DESIGN</span>
+          </div>
+          <div class="log-title">Thinker passed MECH17 (CONTINUE) -&gt; Designing MECH18 3-tower dose surface</div>
+          <div class="log-body">Tests norm-ratio optimal-dose prediction (0.25-0.35 Qwen/Pixtral; 0.65-0.85 Gemma) on A +14..+42 vs flat +1/+2/+3, with Block-2 attn/MLP sublayer norms &amp; Blocks 2-6 update share (~$3.50 total).</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">19:49 IST</span>
             <span class="tag">MECH17 DONE</span>
           </div>
           <div class="log-title">MECH17 ($0.71) — Generic gain knob falsified; bidirectional scale control confirmed!</div>
-          <div class="log-body">Fresh words on Qwen: 0.5x rescued A+28 (0-&gt;28) &amp; A+42 (16-&gt;32) while hurting flat (+1..+8: -2,-5,-1,-4,-1,0; 6/6 interactions p&lt;=0.00085). 2x/4x induced graded blindness (Plain 32-&gt;15-&gt;0, Flat+28 32-&gt;28-&gt;0, Flat+2 27-&gt;0).</div>
+          <div class="log-body">Fresh words on Qwen: 0.5x rescued A+28 (0-&gt;28) &amp; A+42 (16-&gt;32) while hurting flat (+1..+8: -2,-5,-1,-4,-1,0; 6/6 interactions p&lt;=0.00085). Block 2 re-normalizes quiet clean streams but is scale-rigid on stripes.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -322,14 +330,6 @@
           <div class="log-title">MECH16A v3 ($4.29) — Pure residual loudness (y/2 &amp; tok_rad) rescues; direction fails!</div>
           <div class="log-body">Anchors: Base 0/0/4 -&gt; Half (y/2) 0/31/25, tok_rad 14/28/25 vs Skip 0/0/0 &amp; tok_dir 0/0/10 (0/1,788 attn flags!). S+42 Pixtral: 5-&gt;30/32. Blur hit 672/672.</div>
         </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">17:03 IST</span>
-            <span class="tag">MECH16A LAUNCH</span>
-          </div>
-          <div class="log-title">Launched MECH16A v3 across Gemma, Qwen, Pixtral ($6.00 cap)</div>
-          <div class="log-body">10,512 total evals across 5 environments with pixel baselines, per-token polar swap, b2_double, and 6-arm Block-2 geometry.</div>
-        </div>
     </section>
 
     <div class="section-title">Completed Milestones</div>
@@ -338,10 +338,16 @@
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
         <tr>
+          <td class="mono strong">MECH18</td>
+          <td>3-tower scalar dose surface (0.25-1.0 Qwen/Pixtral, 0.5-1.0 Gemma) testing norm-ratio optimal-dose prediction + Blocks 2-6 trace — designing</td>
+          <td class="mono num">$0.00</td>
+          <td><span class="verdict v-muted">DESIGN</span></td>
+        </tr>
+        <tr>
           <td class="mono strong">MECH17</td>
-          <td>Qwen control ($0.71): 0.5x A+28 0-&gt;28/32, flat +1..+8 zero positive net (6/6 interactions p&lt;=0.00085); 2x/4x induction Plain 32-&gt;15-&gt;0, Flat+28 32-&gt;28-&gt;0 (0/1,074 attn flags)</td>
+          <td>Qwen control ($0.71): generic gain ruled out (0.5x A+28 0-&gt;28, flat 1 gain/14 losses, 6/6 interactions p&lt;=0.00085); asymmetric Block-2 self-stabilization</td>
           <td class="mono num">$0.71</td>
-          <td><span class="verdict v-muted">STRONG</span></td>
+          <td><span class="verdict v-muted">CONTINUE</span></td>
         </tr>
         <tr>
           <td class="mono strong">MECH16A</td>
@@ -354,12 +360,6 @@
           <td>Shelved after blind audit flagged shuffle variance collapse &amp; premature predictive focus (frozen untouched)</td>
           <td class="mono num">$0.00</td>
           <td><span class="verdict v-muted">SHELVED</span></td>
-        </tr>
-        <tr>
-          <td class="mono strong">MECH14</td>
-          <td>Pixtral-12B (16px, no pooling) PASSED: D1 30/32 vs D2 0/32, D18 3/32; mag-matched M1 23/32 vs M2 0/32</td>
-          <td class="mono num">$0.46</td>
-          <td><span class="verdict v-pass">PASS</span></td>
         </tr></tbody>
       </table>
     </section>
