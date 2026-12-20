@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="refresh" content="60" />
+  <title>Research Portal</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --border: #23293a;
+      --text: #e6ebf5;
+      --muted: #8b95ab;
+      --accent: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 1.25rem; margin: 0; letter-spacing: -0.02em; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .bar { height: 6px; background: #1e2433; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar > div { height: 100%; background: var(--accent); width: 6.1%; }
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 24px 0 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .time { font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, monospace; }
+    .badge {
+      font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 0.98rem; }
+    .card p { margin: 0; font-size: 0.88rem; color: #cbd5e1; white-space: pre-line; }
+    table {
+      width: 100%; border-collapse: collapse;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; font-size: 0.84rem;
+    }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-family: ui-monospace, monospace; }
+    footer { margin-top: 26px; font-size: 0.76rem; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Paper 1 — Live Supervision Portal</h1>
+      <div class="pill"><span class="dot"></span>MECH08 Running on A100</div>
+    </header>
+
+    <div class="grid">
+      <div class="stat">
+        <div class="stat-label">Active Stage</div>
+        <div class="stat-val">MECH08</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">HF Spend (Reconciled)</div>
+        <div class="stat-val">$1.83 / $30 cap</div>
+        <div class="bar"><div></div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Hard Stop</div>
+        <div class="stat-val">13:30 IST</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Last Updated</div>
+        <div class="stat-val" style="font-size:0.92rem">2026-12-20 08:27 IST</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="time">Current Focus</span>
+        <span class="badge">Big-Picture Check</span>
+      </div>
+      <p>Devin CLI takeover verified and reattached to the active MECH08 A100 job (9,657 evaluations across new textures, fonts, neighboring blocks, Attention vs. MLP, and 800 real photos). Waiting for MECH08 to finish and analyze; next big-picture priority after MECH08 is cross-encoder generalization.</p>
+    </div>
+
+    <h2>Live Updates</h2>
+    
+        <article class="card">
+          <div class="card-head">
+            <span class="time">2026-12-20 08:26 IST</span>
+            <span class="badge">PORTAL LIVE</span>
+          </div>
+          <h3>Autonomous supervision active</h3>
+          <p>Live CLI bridge verified (hi -> exit 0). Devin reattached to MECH08 on HF A100 without launching a duplicate job. Hard stop armed for 13:30 IST; unsupervised spend cap $30.</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <span class="time">2026-12-20 08:07 IST</span>
+            <span class="badge">LAUNCHED</span>
+          </div>
+          <h3>MECH08 launched with RAM-caching & download fixes</h3>
+          <p>Running at ~0.27s/trial (expected ~40-45 min total, ~$2.00). Testing 0.5 Block-1 residual damping across 3 new texture families, 2 fonts, neighboring blocks, matched Attn vs. MLP, and 800 real photos.</p>
+        </article>
+
+    <h2>Recent Milestones</h2>
+    <table>
+      <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>MECH07</strong></td>
+          <td>Causal Block-1 recovery: 0/128 -> 128/128 matched, 124/128 ref-free 0.5 damp; 64/64 early vs 0/64 late</td>
+          <td class="num">$0.54</td>
+          <td>PASS</td>
+        </tr>
+        <tr>
+          <td><strong>MECH06</strong></td>
+          <td>33-stage trace: Block-1 flips O0>R10; 62/64 words survive at projector despite 2/64 reading</td>
+          <td class="num">$0.13</td>
+          <td>GO</td>
+        </tr>
+        <tr>
+          <td><strong>MECH05</strong></td>
+          <td>Joint Layer-0 ratio rejected; 10 px color switch B10>A10 passed (32/32 vs 2/32)</td>
+          <td class="num">$0.21</td>
+          <td>PARTIAL</td>
+        </tr>
+        <tr>
+          <td><strong>MECH03</strong></td>
+          <td>Native 896x896 gap confirmed without resize (31/32 vs 0/32)</td>
+          <td class="num">$0.25</td>
+          <td>PASS</td>
+        </tr></tbody>
+    </table>
+
+    <footer>Auto-refreshes every 60s · Private status portal (noindex)</footer>
+  </div>
+</body>
+</html>
