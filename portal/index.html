@@ -14,7 +14,7 @@
       --border: #e5e7eb;
       --text: #111827;
       --muted: #6b7280;
-      --accent: #ef4444;
+      --accent: #10b981;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -262,15 +262,15 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 18:53 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 19:09 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH16A v3 DONE ($4.29) — BREAKTHROUGH: Pure Residual Loudness (y/2 -&gt; 31/32!)</div>
+      <div class="status-pill"><span class="dot"></span>Designing MECH17 — Qwen Carrier-Free &amp; Induction Control (&lt;$1)</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH16A v3 (Complete)</div>
+        <div class="val">MECH17</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Complete &amp; Audited (Paused)</span>
+          <span class="state-chip">Designing &amp; Freezing MECH17</span>
         </div>
-        <div class="agent-task">MECH16A v3 finished (10,512/10,512 evals, $4.29, 0 attention flags)</div>
-        <p class="agent-detail">All 3 towers reconciled &amp; audited. Pure scalar y/2 jumped Qwen 0-&gt;31/32 and Pixtral S+42 5-&gt;30/32; tok_rad rescued all 3 towers with 0% direction change while skip/tok_dir failed. Blur hit 672/672. Shelved MECH16B.</p>
+        <div class="agent-task">Qwen-only scalar dose test c*y1 (c in {1, 0.5, 2, 4}) on flat +1..+8 vs A</div>
+        <p class="agent-detail">Fast fail-fast falsification (~1,500 evals, ~15 min, &lt;$1): tests whether c=0.5 shifts faint flat letters (generic gain knob kill switch) and whether c=2,4 induces blindness on readable images.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
-          <span class="state-chip">Reviewing Breakthrough</span>
+          <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Pure Pre-Norm residual loudness (not direction) drives recovery!</div>
-        <p class="agent-detail">Multiplying Block-1 output by scalar 0.5 (changing 0 pixels, 0 token directions, 0 Block-2 RMSNorm inputs) jumped Qwen 0-&gt;31/32 and Pixtral S+42 5-&gt;30/32. Ready to consult Thinker on the new paper framing.</p>
+        <div class="agent-task">Thinker post-mortem complete; sent MECH17 spec to Devin</div>
+        <p class="agent-detail">Waiting for Devin to freeze &amp; offline smoke-test MECH17 (with shared-account billing pattern built in). Will review worker before GPU launch.</p>
       </div>
     </section>
 
@@ -308,19 +308,19 @@
       
         <div class="log-item">
           <div class="log-meta">
+            <span class="mono">19:09 IST</span>
+            <span class="tag">MECH17 DESIGN</span>
+          </div>
+          <div class="log-title">Approved MECH17 (Qwen-only carrier-free flat ladder + c=2,4 induction, &lt;$1)</div>
+          <div class="log-body">Fail-fast kill test before spending on 3 towers: tests c*y1 (c in {1, 0.5, 2, 4}) on flat +1..+8, A +14/+28/+42, and plain on fresh words (~1,500 evals, ~15m).</div>
+        </div>
+        <div class="log-item">
+          <div class="log-meta">
             <span class="mono">18:54 IST</span>
             <span class="tag">BREAKTHROUGH</span>
           </div>
           <div class="log-title">MECH16A v3 ($4.29) — Pure residual loudness (y/2 &amp; tok_rad) rescues; direction fails!</div>
-          <div class="log-body">Anchors: Base 0/0/4 -&gt; Half (y/2) 0/31/25, tok_rad 14/28/25 vs Skip 0/0/0 &amp; tok_dir 0/0/10 (0/1,788 attn flags!). S+42 Pixtral: 5-&gt;30/32 (y/2 &amp; tok_rad). Blur hit 672/672. Dropping repair framing for Pre-Norm ViT representational inertia.</div>
-        </div>
-        <div class="log-item">
-          <div class="log-meta">
-            <span class="mono">17:45 IST</span>
-            <span class="tag">GEMMA DONE</span>
-          </div>
-          <div class="log-title">MECH16A v3 Job 1/3 (Gemma) DONE ($1.08, 3,504/3,504)</div>
-          <div class="log-body">Completed in 25m 12s with zero crashes and verified billing.</div>
+          <div class="log-body">Anchors: Base 0/0/4 -&gt; Half (y/2) 0/31/25, tok_rad 14/28/25 vs Skip 0/0/0 &amp; tok_dir 0/0/10 (0/1,788 attn flags!). S+42 Pixtral: 5-&gt;30/32. Blur hit 672/672.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -338,6 +338,12 @@
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
         <tr>
+          <td class="mono strong">MECH17</td>
+          <td>Qwen-only fail-fast control: c*y1 (1, 0.5, 2, 4) on flat +1..+8 vs A +14/+28/+42 + plain induction (~15m, &lt;$1) — designing</td>
+          <td class="mono num">$0.00</td>
+          <td><span class="verdict v-muted">DESIGN</span></td>
+        </tr>
+        <tr>
           <td class="mono strong">MECH16A</td>
           <td>3-tower falsification DONE ($4.29): y/2 (0-&gt;31/32 Qwen, 4-&gt;25/32 &amp; S+42 5-&gt;30/32 Pixtral) &amp; tok_rad (14/28/25) rescue while skip/tok_dir fail; Blur 672/672</td>
           <td class="mono num">$4.29</td>
@@ -353,12 +359,6 @@
           <td class="mono strong">MECH14</td>
           <td>Pixtral-12B (16px, no pooling) PASSED: D1 30/32 vs D2 0/32, D18 3/32; mag-matched M1 23/32 vs M2 0/32</td>
           <td class="mono num">$0.46</td>
-          <td><span class="verdict v-pass">PASS</span></td>
-        </tr>
-        <tr>
-          <td class="mono strong">MECH13</td>
-          <td>Qwen depth localization PASSED: D1 38/48 vs D2 0/48, D8 1/48, D18 3/48 (p=2.15e-6)</td>
-          <td class="mono num">$0.58</td>
           <td><span class="verdict v-pass">PASS</span></td>
         </tr></tbody>
       </table>
