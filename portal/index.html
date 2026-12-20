@@ -113,7 +113,7 @@
     }
     .bar > div {
       height: 100%;
-      width: 23.6%;
+      width: 25.1%;
       background: var(--accent);
     }
     .section-title {
@@ -262,19 +262,19 @@
     <header class="top">
       <div class="title-block">
         <h1>Paper 1 · Autonomous Supervision</h1>
-        <div class="subtitle">Updated 20 Dec · 12:06 IST · Auto-refreshes every 60s</div>
+        <div class="subtitle">Updated 20 Dec · 12:22 IST · Auto-refreshes every 60s</div>
       </div>
-      <div class="status-pill"><span class="dot"></span>MECH14 Running on A100 (3rd Encoder: Pixtral-12B)</div>
+      <div class="status-pill"><span class="dot"></span>MECH14 PASSED (Pixtral 30/32 vs 0/32) — Designing MECH15</div>
     </header>
 
     <section class="metrics">
       <div class="metric">
         <div class="label">Active Experiment</div>
-        <div class="val">MECH14</div>
+        <div class="val">MECH15</div>
       </div>
       <div class="metric">
         <div class="label">HF Spend / Away Cap</div>
-        <div class="val">$7.08 / $30</div>
+        <div class="val">$7.54 / $30</div>
         <div class="bar"><div></div></div>
       </div>
       <div class="metric">
@@ -288,18 +288,18 @@
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Devin</span><span class="agent-role">Researcher</span></div>
-          <span class="state-chip">Running A100 Job</span>
+          <span class="state-chip">Designing &amp; Freezing MECH15</span>
         </div>
-        <div class="agent-task">Executing MECH14 on Pixtral-12B (874 evals, ~15-25 min)</div>
-        <p class="agent-detail">3rd distinct vision encoder (16x16 patches, 3,136 tokens, no pooling/merger). Tests D1 vs D2 vs D18, sham, plus, and per-image magnitude-matched D1/D2 edit on 32 fresh words + 48 photo screen ($1.50 cap, 0 retries).</p>
+        <div class="agent-task">Two-tower (Qwen + Pixtral) prospective recoverability prediction</div>
+        <p class="agent-detail">Designing a frozen predictive test comparing absolute frequency, patch-relative geometry (14px vs 16px), native Block-1 norm, and early signal-to-carrier structure. Will pause before GPU launch.</p>
       </div>
       <div class="agent-card">
         <div class="agent-head">
           <div><span class="agent-name">Antigravity</span><span class="agent-role">Director</span></div>
           <span class="state-chip">Waiting Reactively</span>
         </div>
-        <div class="agent-task">Audited mech14/worker.py (spotless) and approved launch</div>
-        <p class="agent-detail">330-line worker passed audit cleanly (6 shard pins, 2,622 bitwise successor checks, answer-independent magnitude matching). Launched at 12:07 IST — well ahead of 13:30 IST hard stop.</p>
+        <div class="agent-task">Reviewed MECH14 Pixtral PASS; approved MECH15 design</div>
+        <p class="agent-detail">All 3 distinct vision encoders (Gemma, Qwen, Pixtral) now replicate the Block-1 vs Block-2 cliff, and Pixtral M1 (23/32) beat magnitude-matched M2 (0/32). ~68 min left until 13:30 IST hard stop.</p>
       </div>
     </section>
 
@@ -308,11 +308,11 @@
       
         <div class="log-item">
           <div class="log-meta">
-            <span class="mono">12:07 IST</span>
-            <span class="tag">MECH14 LAUNCH</span>
+            <span class="mono">12:22 IST</span>
+            <span class="tag">MECH14 PASS</span>
           </div>
-          <div class="log-title">Approved MECH14 on Pixtral-12B (3rd distinct vision encoder, 16x16 patches)</div>
-          <div class="log-body">Spotless 330-line worker (874 evals, ~15-25 min, $1.50 cap). Tests D1 vs D2/D18, sham, amplification, and automatic magnitude-matched D1/D2 control on 32 fresh words + 48 photo warning screen.</div>
+          <div class="log-title">MECH14 ($0.46) — 3rd encoder (Pixtral-12B, 16px) PASSED (D1 30/32 vs D2 0/32)</div>
+          <div class="log-body">Baseline 4/32 -&gt; D1 30/32 (+26/0 losses, p=2.75e-4) vs D2 0/32, D18 3/32. Magnitude-matched M1 (97.820) beat M2 (97.822) 23/32 vs 0/32. 448/448 clear controls, 0/48 photo losses. Designing MECH15.</div>
         </div>
         <div class="log-item">
           <div class="log-meta">
@@ -337,6 +337,12 @@
       <table>
         <thead><tr><th>Run</th><th>Summary</th><th class="num">Cost</th><th>Verdict</th></tr></thead>
         <tbody>
+        <tr>
+          <td class="mono strong">MECH14</td>
+          <td>Pixtral-12B (16px, no pooling) PASSED: D1 30/32 vs D2 0/32, D18 3/32; mag-matched M1 23/32 vs M2 0/32; 448/448 clear, 0/48 photo loss</td>
+          <td class="mono num">$0.46</td>
+          <td><span class="verdict v-pass">PASS</span></td>
+        </tr>
         <tr>
           <td class="mono strong">MECH13</td>
           <td>Qwen depth localization PASSED: D1 38/48 vs D2 0/48, D8 1/48, D18 3/48 (p=2.15e-6); shapes 35-&gt;61/64 (512/512 clear)</td>
