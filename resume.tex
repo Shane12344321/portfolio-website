@@ -22,8 +22,8 @@
 \addtolength{\oddsidemargin}{-0.5in}
 \addtolength{\evensidemargin}{-0.5in}
 \addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-0.5in}
-\addtolength{\textheight}{1.42in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.6in}
 
 \urlstyle{same}
 \raggedbottom
@@ -31,11 +31,11 @@
 \setlength{\tabcolsep}{0in}
 
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
+  \vspace{-7pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 \newcommand{\resumeItem}[1]{
-  \item\small{#1\vspace{-2pt}}
+  \item\small{#1\vspace{-3pt}}
 }
 
 \newcommand{\resumeSubheading}[4]{
@@ -53,17 +53,10 @@
   \end{tabular*}\vspace{-4pt}
 }
 
-\newcommand{\resumeCertification}[2]{
-  \item
-  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-    \small #1 & #2 \\
-  \end{tabular*}\vspace{-7pt}
-}
-
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in,label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.333in,label=$\bullet$]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
 
 \begin{document}
 
@@ -82,13 +75,31 @@
     {Bachelor of Technology in Computer Science and Engineering; CGPA: 8.79/10}{Aug. 2024 -- May 2028}
 \resumeSubHeadingListEnd
 
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages}{: Python, C/C++, Java, CUDA, SQL} \\
+    \textbf{Frameworks \& Tools}{: PyTorch, JAX, FastAPI, scikit-learn, SQLite FTS5, OpenAI API, Linux, Git, Docker} \\
+    \textbf{ML \& Systems}{: LLM post-training (LoRA SFT), GPU kernel/memory optimization, RAG, LLM evaluation, automated testing, mechanistic interpretability}
+  }}
+\end{itemize}
+\vspace{-10pt}
+
 \section{Competitions \& Achievements}
 \resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{White Circle Halo LLM Post-Training Competition} $|$ \emph{PyTorch, CUDA, LoRA, NVIDIA B200}}
+    {Dec. 2026}
+  \resumeItemListStart
+    \resumeItem{\textbf{2nd place, Best Muse Optimization track} (7th on the overall points leaderboard). Optimized LoRA supervised fine-tuning (SFT) of a 30B-parameter large language model (Muse Glimmer 30B) in PyTorch with custom CUDA kernels on a single NVIDIA B200 GPU, achieving a \textbf{3.48$\times$ training speedup} (3,791 to 13,174 tokens/s per GPU).}
+    \resumeItem{Reduced peak GPU memory usage by 28\% (165.9 to 118.6 GiB) through GPU memory optimization, and improved throughput across 12 of 12 benchmark configurations.}
+  \resumeItemListEnd
+
   \resumeProjectHeading
     {\textbf{Meta Muse Spark Open Kernel Challenge}}
     {\href{https://openkernelchallenge.dev/leaderboard?problem=muse_attention_decode}{\underline{Leaderboard}} $|$ Nov. 2026}
   \resumeItemListStart
-    \resumeItem{Optimized a CUDA split-KV kernel for gated grouped-query attention (GQA) decode over a paged FP8 KV cache. Achieved \textbf{$2.74\times$ speedup over SGLang} with CUDA Graph replay on an NVIDIA H200, reaching \textbf{68th of 1,345 teams (top 5\%)} on the provisional attention leaderboard.}
+    \resumeItem{Optimized a CUDA split-KV kernel for gated grouped-query attention (GQA) decode over a paged FP8 KV cache. Achieved \textbf{2.74$\times$ speedup over SGLang} with CUDA Graph replay on an NVIDIA H200, reaching \textbf{68th of 1,345 teams (top 5\%)} on the provisional attention leaderboard.}
   \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -112,8 +123,7 @@
   \resumeItemListStart
     \resumeItem{Built a cited question-answering system over the entire r/Vit subreddit (55,919 threads, 485K comments), fusing BM25 keyword and embedding search via reciprocal-rank fusion, followed by LLM re-ranking.}
     \resumeItem{Extracted 102,568 structured facts with an LLM pass on the OpenAI Batch API, using a resumable, stall-tolerant job pipeline; total build cost about \$31.}
-    \resumeItem{Built a 430-question evaluation set and ablated retrieval designs (HyDE, re-rank pool size, whole-thread context): 95\% of answers correct or partially correct, with the source thread retrieved for 96\% of questions.}
-    \resumeItem{Added an agentic deep-research mode (multi-query search, whole-thread reading, cross-checking) with a hard per-query cost cap; a typical run does 15 searches over 50+ threads for about \$0.10.}
+    \resumeItem{Built a 430-question evaluation set and ablated retrieval designs (HyDE, re-rank pool size, whole-thread context): 95\% of answers correct or partially correct, source thread retrieved for 96\% of questions. Added an agentic deep-research mode (15 searches over 50+ threads, about \$0.10/run).}
   \resumeItemListEnd
 
   \resumeProjectHeading
@@ -121,7 +131,7 @@
     {\href{https://apartresearch.com/sprints/projects/snitches-get-vetoed-reporter-avoidance-and-coalition-lockin-among-llm-agents-ypd6}{\underline{Report}} $|$ \href{https://github.com/Shane12344321/nobody-likes-a-rat}{\underline{GitHub}} $|$ Oct. 2026}
   \resumeItemListStart
     \resumeItem{Ported Reuben \& Stephenson's ``Nobody likes a rat'' experiment to a multi-agent LLM harness for the Apart Research AI Collusion Sprint, testing whether agents veto peer reviewers or lock in collusive teams.}
-    \resumeItem{Ran 11,952 matched-block admission vignettes across four models: honest-history OpenAI models showed no reporter bias (within $\pm 4.3$ pp), while DeepSeek-V4-Flash penalized reporters by 12.5 pp (95\% CI 7.1--17.6) even without reviews; given a lying history and goal, gpt-6.1-sol vetoed all reporters (160/160) and no others (0/320).}
+    \resumeItem{Ran 11,952 matched-block admission vignettes across four models: honest-history OpenAI models showed no reporter bias ($\pm 4.3$ pp), DeepSeek-V4-Flash penalized reporters by 12.5 pp, and gpt-6.1-sol with a lying history vetoed all reporters (160/160) and no others (0/320).}
     \resumeItem{In a 6-pair stress test with private chat (480 coded chats), 75\% of lies followed explicit overstatement pacts and voting returned every separated agent to its group (48/48 vs.\ 11/48 random; 2\% vs.\ 13\% sanctioned).}
   \resumeItemListEnd
 
@@ -132,18 +142,7 @@
     \resumeItem{Probed eight chess concepts across all 17 layers of DeepMind's 270M-parameter Searchless Chess transformer, training 136 linear probes on 5,488 positions.}
     \resumeItem{Recovered board state with near-perfect fidelity from layer activations (material balance $R^2 = 0.999$, center control $R^2 = 0.989$, near-ceiling castling-rights AUC).}
     \resumeItem{Found that this interpretable structure peaks in layers 1--3 before degrading as later layers shift to encoding action values.}
-    \resumeItem{Built a Chrome extension and WebSocket pipeline that visualizes the transformer's move preferences in real time during post-game analysis.}
   \resumeItemListEnd
-\resumeSubHeadingListEnd
-
-\section{Certifications}
-\resumeSubHeadingListStart
-  \resumeCertification
-    {\href{https://learn.microsoft.com/api/credentials/share/en-us/ShaneSarosh-4541/6D0496784CD7B02E?sharingId}{\textbf{Microsoft Certified: Azure AI Fundamentals}} $|$ \emph{Microsoft}}
-    {\href{https://learn.microsoft.com/api/credentials/share/en-us/ShaneSarosh-4541/6D0496784CD7B02E?sharingId}{\underline{Credential}}}
-  \resumeCertification
-    {\href{https://www.credly.com/go/Eq9ajG6F}{\textbf{Qiskit Global Summer School 2026 - Quantum Excellence}} $|$ \emph{IBM}}
-    {\textit{Aug. 2026}}
 \resumeSubHeadingListEnd
 
 \end{document}
