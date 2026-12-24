@@ -40,15 +40,24 @@ details[open] h3{color:#b13615}
   h2{font-size:min(7.2vw,29px)}
   .flex{gap:16px;flex-wrap:wrap}
 }
-.cursor-dot{
+@media (any-pointer:fine){
+  html{
+    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='4.5' fill='%23232321' stroke='%23fcfbf8' stroke-width='1.5'/%3E%3C/svg%3E") 8 8, auto;
+  }
+  p,h1,h2{cursor:text}
+  a,button,summary,summary p{cursor:pointer}
+}
+.cursor-shadow{
   position:fixed;
+  top:0;
+  left:0;
   z-index:10;
   pointer-events:none;
-  width:6px;
-  height:6px;
-  margin:-3px;
+  width:12px;
+  height:12px;
+  margin:-6px;
   border-radius:50%;
-  background:#ee491c;
+  background:radial-gradient(#30261f55,transparent 72%);
   opacity:0;
 }
 </style>
@@ -103,58 +112,40 @@ btn.onclick=()=>{running=!running;sync()};draw(0);sync();
 new IntersectionObserver(([entry])=>{if(entry.isIntersecting)sync()}).observe(c);
 document.querySelector('#copy').onclick=async function(){try{await navigator.clipboard.writeText('shanesarosh@gmail.com');this.textContent='Copied';setTimeout(()=>this.textContent='Copy email',1600)}catch{prompt('Email address','shanesarosh@gmail.com')}}
 
-// Leave a short, evenly spaced trail without replacing the native cursor.
+// A single soft shadow follows within a few pixels of the pointer.
 {
-  const allowed = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const dots = [];
-  const spacing = 9;
-  let lastPoint, next = 0;
-
-  function clearTrail() {
-    lastPoint = null;
-    for (const dot of dots) dot.getAnimations().forEach(animation => animation.cancel());
+  const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const shadow = document.createElement('span');
+  shadow.className = 'cursor-shadow';
+  shadow.setAttribute('aria-hidden', 'true');
+  document.body.append(shadow);
+  const fade = shadow.animate([{opacity: .65}, {opacity: 0}], 115);
+  let previous;
+  function resetShadow() {
+    fade.cancel();
+    previous = null;
   }
+  resetShadow();
 
-  function trail(event) {
-    if (event.pointerType !== 'mouse' || event.buttons || !allowed.matches) {
-      clearTrail();
+  window.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons ||
+        event.target.closest('a,button,summary,p,h1,h2')) {
+      resetShadow();
       return;
     }
     const {clientX: x, clientY: y, timeStamp: time} = event;
-    if (!lastPoint || time - lastPoint.time > 100) {
-      lastPoint = {x, y, time};
-      return;
+    if (previous && time - previous.time < 100) {
+      const dx = x - previous.x, dy = y - previous.y;
+      const offset = Math.min(1, 8 / Math.hypot(dx, dy));
+      shadow.style.transform = `translate(${x - dx * offset}px,${y - dy * offset}px)`;
+      fade.currentTime = 0;
+      fade.play();
     }
-    const dx = x - lastPoint.x, dy = y - lastPoint.y;
-    const distance = Math.hypot(dx, dy);
-    if (distance < spacing) return;
-    const count = Math.floor(distance / spacing);
-    for (let i = Math.max(0, count - 16); i < count; i++) {
-      let dot = dots[next];
-      if (!dot) {
-        dot = dots[next] = document.createElement('span');
-        dot.className = 'cursor-dot';
-        dot.setAttribute('aria-hidden', 'true');
-        document.body.append(dot);
-      }
-      next = (next + 1) % 16;
-      const ratio = i * spacing / distance;
-      dot.style.left = (lastPoint.x + dx * ratio) + 'px';
-      dot.style.top = (lastPoint.y + dy * ratio) + 'px';
-      dot.getAnimations().forEach(animation => animation.cancel());
-      dot.animate([
-        {opacity: .8, transform: 'scale(1)'},
-        {opacity: 0, transform: 'scale(.15)'}
-      ], 240);
-    }
-    const ratio = count * spacing / distance;
-    lastPoint = {x: lastPoint.x + dx * ratio, y: lastPoint.y + dy * ratio, time};
-  }
-
-  window.addEventListener('pointermove', trail, {passive: true});
-  document.documentElement.addEventListener('pointerleave', clearTrail);
-  window.addEventListener('blur', clearTrail);
-  allowed.addEventListener('change', clearTrail);
+    previous = {x, y, time};
+  }, {passive: true});
+  document.documentElement.addEventListener('pointerleave', resetShadow);
+  window.addEventListener('blur', resetShadow);
+  enabled.addEventListener('change', resetShadow);
 }
 </script></html>
 <!-- Inter: Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
