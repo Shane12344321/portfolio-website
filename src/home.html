@@ -47,18 +47,20 @@ details[open] h3{color:#b13615}
   p,h1,h2{cursor:text}
   a,button,summary,summary p{cursor:pointer}
 }
-.cursor-tile{
+/* The checkers stay aligned to the viewport. Only the soft mask moves. */
+@media (prefers-reduced-motion:reduce){.cursor-grid{display:none}}
+.cursor-grid{
   position:fixed;
-  top:0;
-  left:0;
-  z-index:10;
+  inset:0;
+  z-index:-1;
   pointer-events:none;
-  width:10px;
-  height:10px;
-  margin:1px;
-  border-radius:2px;
-  background:#237044;
-  opacity:0;
+  -webkit-mask:radial-gradient(circle 62px at var(--x) var(--y),black,transparent);
+  mask:radial-gradient(circle 62px at var(--x) var(--y),black,transparent);
+  opacity:.22;
+}
+@media (prefers-reduced-motion:reduce){.cursor-grid{display:none}}
+.cursor-grid{
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg fill='%23dc421e'%3E%3Crect x='1' y='1' width='12' height='12' rx='2'/%3E%3Crect x='15' y='15' width='12' height='12' rx='2'/%3E%3Cg opacity='.24'%3E%3Crect x='1' y='15' width='12' height='12' rx='2'/%3E%3Crect x='15' y='1' width='12' height='12' rx='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
 }
 #work{margin-top:64px}
 #halo summary{align-items:start}
@@ -67,20 +69,19 @@ details[open] h3{color:#b13615}
 #halo h3{font-size:26px;line-height:1.3}
 #halo .placement{color:#ad3616;font-weight:600;margin:5px 0 12px}
 #halo p strong,#muse-spark strong{font-weight:600;color:#262623}
-#halo .scale{margin-top:12px}
 #halo .partners{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;
   margin-top:18px;font-size:14px;font-weight:550;color:#383834
 }
 #halo .partners small{width:100%;font-size:13px}
 #halo .partners span{display:inline-flex;align-items:center;gap:6px}
-#halo .partners :is(svg,img){width:21px;height:21px}
+#halo .partners :is(svg,img){width:21px;height:21px;filter:grayscale(1)}
 #halo .partners span:last-child svg{width:26px;height:26px}
 @media(max-width:780px){
   #work{margin-top:44px}
   #halo h3{font-size:21px}
   #halo .meta span{display:none}
-  #halo .placement,#halo .scale{margin:0}
+  #halo .placement{margin:0}
   #halo .partners{grid-column:1/-1;gap:8px 11px;margin-top:6px;font-size:13px}
   #halo .partners span{gap:4px}
   #halo .plus{align-self:center}
@@ -101,9 +102,7 @@ details[open] h3{color:#b13615}
 <div class="heading"><h2>Awards &amp; achievements</h2></div>
 <details id="halo"><summary><div class=logo><img src="data:image/png;base64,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" alt=""></div><div><div class=meta><span>Global LLM post-training competition ·</span> Dec 2026</div>
 <h3>White Circle Halo</h3>
-<p class="placement">2nd place in Meta’s Best Muse Optimization track · $3,000 prize</p>
-<p>I increased training throughput <strong>3.47×</strong> and cut peak memory <strong>28%</strong> while fine-tuning Muse Glimmer 30B on one NVIDIA B200.</p>
-<p class="scale">Across Halo’s 24 LLM post-training tracks, <strong>694 teams</strong> submitted <strong>1,540 entries</strong>. Halo offered $250,000 in cash prizes and $7 million in compute and API credits.</p>
+<p class="placement">I placed second in Meta’s Best Muse Optimization track and won $3,000.</p>
 <div class="partners"><small>Among Halo’s 17 competition partners</small>
 <span><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" fill="#0081FB"></path></svg>Meta</span>
 <span><svg aria-hidden="true" viewBox="183 183 350 350" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M508.749 317.399C516.777 287.314 508.991 253.884 485.389 230.282C461.788 206.681 428.36 198.895 398.273 206.923C376.231 184.928 343.39 174.956 311.148 183.596C278.906 192.234 255.45 217.292 247.36 247.361C217.291 255.451 192.233 278.91 183.595 311.149C174.957 343.391 184.927 376.232 206.924 398.274C198.896 428.359 206.683 461.789 230.284 485.391C253.885 508.992 287.313 516.779 317.401 508.75C339.442 530.745 372.286 540.717 404.525 532.079C436.767 523.441 460.223 498.384 468.313 468.315C498.383 460.224 523.44 436.766 532.078 404.526C540.716 372.285 530.747 339.443 508.749 317.402V317.399ZM470.899 244.776C486.892 260.77 493.488 282.601 490.687 303.412L415.577 260.046C412.411 258.218 408.509 258.218 405.345 260.046L317.401 310.82V277.526C317.401 275.191 318.652 273.005 320.676 271.837L387.644 233.174C414.178 218.353 448.346 222.223 470.901 244.776H470.899ZM357.837 311.144L398.275 334.491V381.185L357.837 404.532L317.398 381.185V334.491L357.837 311.144ZM264.776 269.693C265.207 239.305 285.644 211.649 316.453 203.393C338.3 197.54 360.505 202.744 377.127 215.573L302.014 258.937C298.848 260.764 296.898 264.144 296.898 267.798V369.346L268.065 352.699C266.043 351.531 264.776 349.353 264.776 347.017V269.691V269.693ZM203.391 316.454C209.244 294.608 224.854 277.978 244.276 269.999V356.73C244.276 360.384 246.226 363.763 249.392 365.591L337.337 416.365L308.503 433.013C306.481 434.181 303.961 434.188 301.939 433.02L234.971 394.357C208.868 378.789 195.138 347.261 203.391 316.454ZM244.775 470.9C228.781 454.906 222.186 433.075 224.986 412.264L300.096 455.63C303.263 457.457 307.164 457.457 310.328 455.63L398.273 404.856V438.149C398.273 440.485 397.022 442.671 394.997 443.839L328.029 482.502C301.495 497.322 267.327 493.452 244.772 470.9H244.775ZM450.897 445.982C450.466 476.371 430.029 504.027 399.22 512.283C377.373 518.136 355.168 512.932 338.547 500.102L413.659 456.738C416.826 454.911 418.775 451.532 418.775 447.877V346.329L447.609 362.977C449.631 364.145 450.897 366.323 450.897 368.659V445.985V445.982ZM512.282 399.221C506.429 421.068 490.819 437.697 471.397 445.676V358.946C471.397 355.292 469.448 351.912 466.281 350.085L378.336 299.311L407.17 282.663C409.192 281.495 411.712 281.487 413.734 282.655L480.702 321.318C506.805 336.887 520.536 368.415 512.282 399.221Z" fill="currentColor"></path></svg>OpenAI</span>
@@ -114,7 +113,7 @@ details[open] h3{color:#b13615}
 <span><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.763 11.212c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 01-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 01-.287-.375 6.18 6.18 0 01-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.39-.384-.59-.894-.59-1.533 0-.678.24-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.4 2.4 0 01-.28.104.488.488 0 01-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 01.224-.167 4.577 4.577 0 011.005-.36 4.84 4.84 0 011.246-.151c.95 0 1.644.216 2.091.647.44.43.662 1.085.662 1.963v2.586h.016zm-3.24 1.214c.263 0 .534-.048.822-.144a1.78 1.78 0 00.758-.51 1.27 1.27 0 00.272-.512c.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 00-.735-.136 6.02 6.02 0 00-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 6.726a1.398 1.398 0 01-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 01.32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 01.311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 01-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 01-.303.08h-.687c-.15 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32L12.32 7.747l-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08l-.686.001zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 01-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.32.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 00.415-.758.777.777 0 00-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 01-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .36.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 01.24.2.43.43 0 01.071.263v.375c0 .168-.064.256-.184.256a.83.83 0 01-.303-.096 3.652 3.652 0 00-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.16.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926a2.157 2.157 0 01-.583.703c-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167z" fill="currentColor"></path><path d="M.378 15.475c3.384 1.963 7.56 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.44-.2.814.287.383.607-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351zm23.531-.2c.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151l.175-.439c.343-.88.802-2.198.52-2.555-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399z" fill="#FF9900"></path></svg>AWS</span></div>
 </div><span class="plus" aria-hidden="true">+</span></summary>
 
-<div class=more><p>I fused Triton kernels, captured all 52 layers with CUDA Graphs and used mixed precision for matrix operations. Throughput improved at all 12 benchmark points. Peak memory fell 28%, from 165.9 to 118.6 GiB, at maximum batch sizes for 1K, 2K and 4K sequences.</p><div class=bars><small>Halo 1.3.0 · 3,791 tokens/s</small><div style="width:28.78%"></div><small>Optimized · 13,174 tokens/s</small><div></div></div><p>These are geometric means for Muse Glimmer 30B LoRA training. The run passed all seven validation checks over 25 steps. Long-term convergence remains untested.</p><a href="https://github.com/Shane12344321/halo/blob/opt-meta/competition/SUBMISSION.md">Benchmarks and code</a><a href="https://whitecircle.com/halo/competition/">Competition</a><a href="https://whitecircle.com/halo/competition/submissions">Official results</a></div></details>
+<div class=more><p>I increased LoRA training throughput 3.47× for Muse Glimmer 30B on a single NVIDIA B200. I fused Triton kernels, captured all 52 layers with CUDA Graphs and used mixed precision for matrix operations. Throughput improved at all 12 benchmark points. Peak memory fell 28%, from 165.9 to 118.6 GiB, at maximum batch sizes for 1K, 2K and 4K sequences.</p><div class=bars><small>Halo 1.3.0 · 3,791 tokens/s</small><div style="width:28.78%"></div><small>Optimized · 13,174 tokens/s</small><div></div></div><p>These are geometric means for Muse Glimmer 30B LoRA training. The run passed all seven validation checks over 25 steps. Long-term convergence remains untested.</p><a href="https://github.com/Shane12344321/halo/blob/opt-meta/competition/SUBMISSION.md">Benchmarks and code</a><a href="https://whitecircle.com/halo/competition/">Competition</a><a href="https://whitecircle.com/halo/competition/submissions">Official results</a></div></details>
 
 <details id="muse-spark"><summary><div class=logo style="color:#0766ff"><svg aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Meta</title><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></div><div><div class=meta>Meta · Nov 2026</div><h3>Muse Spark Open Kernel Challenge</h3><p>Ranked <strong>68th of 1,345 teams</strong> on the provisional attention leaderboard.</p></div><span class="metric">2.74×<small>vs. SGLang</small></span><span class="plus" aria-hidden="true">+</span></summary>
 <div class=more><p>I optimized a split-KV CUDA kernel for gated grouped-query attention over a paged FP8 cache. With CUDA Graph replay on an NVIDIA H200, the kernel ran 2.74× faster than SGLang.</p><a href="https://openkernelchallenge.dev/leaderboard?problem=muse_attention_decode">Attention leaderboard</a></div></details>
@@ -160,66 +159,28 @@ btn.onclick=()=>{running=!running;sync()};draw(0);sync();
 new IntersectionObserver(([entry])=>{if(entry.isIntersecting)sync()}).observe(c);
 document.querySelector('#copy').onclick=async function(){try{await navigator.clipboard.writeText('shanesarosh@gmail.com');this.textContent='Copied';setTimeout(()=>this.textContent='Copy email',1600)}catch{prompt('Email address','shanesarosh@gmail.com')}}
 
-// Illuminate only the grid cells the mouse just crossed.
+// Reveal a fixed pattern under the mouse without retaining a movement history.
 {
   const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const pitch = 13, limit = 7, lifetime = 330;
-  const cells = [];
-  let previous, frameId;
-
-  function clearTrail() {
-    cancelAnimationFrame(frameId);
-    frameId = null;
-    previous = null;
-    for (const cell of cells) cell.tile.remove();
-    cells.length = 0;
-  }
-
-  function fade(now) {
-    frameId = null;
-    while (cells.length && now - cells[0].start >= lifetime) cells.shift().tile.remove();
-    cells.forEach(({tile, start}, i) => {
-      const age = Math.max(0, now - start) / lifetime;
-      const distance = cells.length - 1 - i;
-      tile.style.opacity = .29 * (1 - age) * (1 - distance / limit);
-    });
-    if (cells.length) frameId = requestAnimationFrame(fade);
-  }
-
-  function light(x, y, start) {
-    const index = cells.findIndex(cell => cell.x === x && cell.y === y);
-    const recycled = index >= 0 ? cells.splice(index, 1)[0] :
-      cells.length === limit ? cells.shift() : null;
-    const tile = recycled?.tile || document.createElement('span');
-    if (!recycled) {
-      tile.className = 'cursor-tile';
-      tile.setAttribute('aria-hidden', 'true');
-      document.body.append(tile);
-    }
-    tile.style.transform = `translate(${x * pitch}px,${y * pitch}px)`;
-    cells.push({tile, x, y, start});
-  }
+  const grid = document.createElement('div');
+  grid.className = 'cursor-grid';
+  grid.setAttribute('aria-hidden', 'true');
+  grid.hidden = true;
+  document.body.append(grid);
+  function hideGrid() { grid.hidden = true; }
 
   window.addEventListener('pointermove', event => {
     if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons) {
-      clearTrail();
+      hideGrid();
       return;
     }
-    const x = Math.floor(event.clientX / pitch), y = Math.floor(event.clientY / pitch);
-    const time = performance.now();
-    if (previous && time - previous.time < 110) {
-      const dx = x - previous.x, dy = y - previous.y;
-      const steps = Math.max(Math.abs(dx), Math.abs(dy));
-      for (let i = Math.max(0, steps - limit); i < steps; i++) {
-        light(previous.x + Math.round(dx * i / steps), previous.y + Math.round(dy * i / steps), time);
-      }
-      if (steps && frameId == null) frameId = requestAnimationFrame(fade);
-    }
-    previous = {x, y, time};
+    grid.style.setProperty('--x', event.clientX + 'px');
+    grid.style.setProperty('--y', event.clientY + 'px');
+    grid.hidden = false;
   }, {passive: true});
-  document.documentElement.addEventListener('pointerleave', clearTrail);
-  window.addEventListener('blur', clearTrail);
-  enabled.addEventListener('change', clearTrail);
+  document.documentElement.addEventListener('pointerleave', hideGrid);
+  window.addEventListener('blur', hideGrid);
+  enabled.addEventListener('change', hideGrid);
 }
 </script></html>
 <!-- Inter: Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
