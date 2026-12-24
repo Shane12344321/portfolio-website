@@ -40,6 +40,17 @@ details[open] h3{color:#b13615}
   h2{font-size:min(7.2vw,29px)}
   .flex{gap:16px;flex-wrap:wrap}
 }
+.cursor-dot{
+  position:fixed;
+  z-index:10;
+  pointer-events:none;
+  width:6px;
+  height:6px;
+  margin:-3px;
+  border-radius:50%;
+  background:#ee491c;
+  opacity:0;
+}
 </style>
 <header><a href="#" id=brand aria-label="Shane Sarosh home"><svg viewBox="0 0 40 32"><path d="M0 30 12 2h8L8 30zm10 0L22 2h8L18 30zm10 0L32 2h8L28 30z"/></svg><span>Shane Sarosh</span></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a class=resume download="Shane-Sarosh.pdf" href="/resume.pdf">Résumé ↓</a></nav></header>
 <main><section class=hero><div><a class="award" href="#halo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-4 1h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>2nd place · Meta Muse at Halo <span>↓</span></a>
@@ -91,6 +102,60 @@ const btn=document.querySelector('#pause');function sync(){cancelAnimationFrame(
 btn.onclick=()=>{running=!running;sync()};draw(0);sync();
 new IntersectionObserver(([entry])=>{if(entry.isIntersecting)sync()}).observe(c);
 document.querySelector('#copy').onclick=async function(){try{await navigator.clipboard.writeText('shanesarosh@gmail.com');this.textContent='Copied';setTimeout(()=>this.textContent='Copy email',1600)}catch{prompt('Email address','shanesarosh@gmail.com')}}
+
+// Leave a short, evenly spaced trail without replacing the native cursor.
+{
+  const allowed = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const dots = [];
+  const spacing = 9;
+  let lastPoint, next = 0;
+
+  function clearTrail() {
+    lastPoint = null;
+    for (const dot of dots) dot.getAnimations().forEach(animation => animation.cancel());
+  }
+
+  function trail(event) {
+    if (event.pointerType !== 'mouse' || event.buttons || !allowed.matches) {
+      clearTrail();
+      return;
+    }
+    const {clientX: x, clientY: y, timeStamp: time} = event;
+    if (!lastPoint || time - lastPoint.time > 100) {
+      lastPoint = {x, y, time};
+      return;
+    }
+    const dx = x - lastPoint.x, dy = y - lastPoint.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < spacing) return;
+    const count = Math.floor(distance / spacing);
+    for (let i = Math.max(0, count - 16); i < count; i++) {
+      let dot = dots[next];
+      if (!dot) {
+        dot = dots[next] = document.createElement('span');
+        dot.className = 'cursor-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        document.body.append(dot);
+      }
+      next = (next + 1) % 16;
+      const ratio = i * spacing / distance;
+      dot.style.left = (lastPoint.x + dx * ratio) + 'px';
+      dot.style.top = (lastPoint.y + dy * ratio) + 'px';
+      dot.getAnimations().forEach(animation => animation.cancel());
+      dot.animate([
+        {opacity: .8, transform: 'scale(1)'},
+        {opacity: 0, transform: 'scale(.15)'}
+      ], 240);
+    }
+    const ratio = count * spacing / distance;
+    lastPoint = {x: lastPoint.x + dx * ratio, y: lastPoint.y + dy * ratio, time};
+  }
+
+  window.addEventListener('pointermove', trail, {passive: true});
+  document.documentElement.addEventListener('pointerleave', clearTrail);
+  window.addEventListener('blur', clearTrail);
+  allowed.addEventListener('change', clearTrail);
+}
 </script></html>
 <!-- Inter: Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
