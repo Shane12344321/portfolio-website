@@ -67,6 +67,13 @@ details[open] h3{color:#b13615}
 #halo summary{align-items:start}
 #halo .plus{margin-left:auto}
 #halo summary>div:nth-child(2){max-width:810px}
+.halo-title{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;grid-column:2}
+.halo-post{font:500 14px/1.5 Inter,sans-serif;white-space:nowrap;padding:6px 0;color:#62625e}
+.halo-post:hover,.halo-post:focus-visible{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){
+  .halo-title{gap:0 8px}
+  .halo-post span{display:none}
+}
 #halo h3{font-size:26px;line-height:1.3}
 #halo .placement{color:#ad3616;font-weight:600;margin:5px 0 12px}
 #halo p strong,#muse-spark strong{font-weight:600;color:#262623}
@@ -80,7 +87,8 @@ details[open] h3{color:#b13615}
 #halo .partners span:last-child svg{width:26px;height:26px}
 @media(max-width:780px){
   #work{margin-top:44px}
-  #halo h3{font-size:21px}
+  .halo-title{margin-top:-6px}
+  #halo h3{margin:0;font-size:clamp(18px,5.4vw,21px)}
   #halo .meta span{display:none}
   #halo .placement{margin:0}
   #halo .partners{grid-column:1/-1;gap:8px 11px;margin-top:6px;font-size:13px}
@@ -102,7 +110,10 @@ details[open] h3{color:#b13615}
 <section id="awards">
 <div class="heading"><h2>Awards &amp; achievements</h2></div>
 <details id="halo"><summary><div class=logo><img src="data:image/png;base64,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" alt=""></div><div><div class=meta><span>Global LLM post-training competition ·</span> Dec 2026</div>
+<div class="halo-title">
 <h3>White Circle Halo</h3>
+<a class="halo-post" href="https://x.com/shanesarosh/status/2135813790885396624" target="_blank" rel="noopener noreferrer" aria-label="Read Shane’s White Circle Halo post on X (opens in a new tab)"><span>Post on</span> X ↗</a>
+</div>
 <p class="placement">I placed second in Meta’s Best Muse Optimization track and won $3,000.</p>
 <p>I increased training throughput <strong>3.47×</strong> and cut peak memory <strong>28%</strong> while fine-tuning Muse Glimmer 30B on one NVIDIA B200.</p>
 <div class="partners"><small>Among Halo’s 17 competition partners</small>
