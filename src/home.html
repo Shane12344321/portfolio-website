@@ -47,17 +47,17 @@ details[open] h3{color:#b13615}
   p,h1,h2{cursor:text}
   a,button,summary,summary p{cursor:pointer}
 }
-.cursor-shadow{
+.cursor-tile{
   position:fixed;
   top:0;
   left:0;
   z-index:10;
   pointer-events:none;
-  width:12px;
-  height:12px;
-  margin:-6px;
-  border-radius:50%;
-  background:radial-gradient(#30261f55,transparent 72%);
+  width:10px;
+  height:10px;
+  margin:1px;
+  border-radius:2px;
+  background:#237044;
   opacity:0;
 }
 #work{margin-top:64px}
@@ -144,40 +144,66 @@ btn.onclick=()=>{running=!running;sync()};draw(0);sync();
 new IntersectionObserver(([entry])=>{if(entry.isIntersecting)sync()}).observe(c);
 document.querySelector('#copy').onclick=async function(){try{await navigator.clipboard.writeText('shanesarosh@gmail.com');this.textContent='Copied';setTimeout(()=>this.textContent='Copy email',1600)}catch{prompt('Email address','shanesarosh@gmail.com')}}
 
-// A single soft shadow follows within a few pixels of the pointer.
+// Illuminate only the grid cells the mouse just crossed.
 {
   const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const shadow = document.createElement('span');
-  shadow.className = 'cursor-shadow';
-  shadow.setAttribute('aria-hidden', 'true');
-  document.body.append(shadow);
-  const fade = shadow.animate([{opacity: .65}, {opacity: 0}], 115);
-  let previous;
-  function resetShadow() {
-    fade.cancel();
+  const pitch = 13, limit = 7, lifetime = 330;
+  const cells = [];
+  let previous, frameId;
+
+  function clearTrail() {
+    cancelAnimationFrame(frameId);
+    frameId = null;
     previous = null;
+    for (const cell of cells) cell.tile.remove();
+    cells.length = 0;
   }
-  resetShadow();
+
+  function fade(now) {
+    frameId = null;
+    while (cells.length && now - cells[0].start >= lifetime) cells.shift().tile.remove();
+    cells.forEach(({tile, start}, i) => {
+      const age = Math.max(0, now - start) / lifetime;
+      const distance = cells.length - 1 - i;
+      tile.style.opacity = .29 * (1 - age) * (1 - distance / limit);
+    });
+    if (cells.length) frameId = requestAnimationFrame(fade);
+  }
+
+  function light(x, y, start) {
+    const index = cells.findIndex(cell => cell.x === x && cell.y === y);
+    const recycled = index >= 0 ? cells.splice(index, 1)[0] :
+      cells.length === limit ? cells.shift() : null;
+    const tile = recycled?.tile || document.createElement('span');
+    if (!recycled) {
+      tile.className = 'cursor-tile';
+      tile.setAttribute('aria-hidden', 'true');
+      document.body.append(tile);
+    }
+    tile.style.transform = `translate(${x * pitch}px,${y * pitch}px)`;
+    cells.push({tile, x, y, start});
+  }
 
   window.addEventListener('pointermove', event => {
-    if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons ||
-        event.target.closest('a,button,summary,p,h1,h2')) {
-      resetShadow();
+    if (!enabled.matches || event.pointerType !== 'mouse' || event.buttons) {
+      clearTrail();
       return;
     }
-    const {clientX: x, clientY: y, timeStamp: time} = event;
-    if (previous && time - previous.time < 100) {
+    const x = Math.floor(event.clientX / pitch), y = Math.floor(event.clientY / pitch);
+    const time = performance.now();
+    if (previous && time - previous.time < 110) {
       const dx = x - previous.x, dy = y - previous.y;
-      const offset = Math.min(1, 8 / Math.hypot(dx, dy));
-      shadow.style.transform = `translate(${x - dx * offset}px,${y - dy * offset}px)`;
-      fade.currentTime = 0;
-      fade.play();
+      const steps = Math.max(Math.abs(dx), Math.abs(dy));
+      for (let i = Math.max(0, steps - limit); i < steps; i++) {
+        light(previous.x + Math.round(dx * i / steps), previous.y + Math.round(dy * i / steps), time);
+      }
+      if (steps && frameId == null) frameId = requestAnimationFrame(fade);
     }
     previous = {x, y, time};
   }, {passive: true});
-  document.documentElement.addEventListener('pointerleave', resetShadow);
-  window.addEventListener('blur', resetShadow);
-  enabled.addEventListener('change', resetShadow);
+  document.documentElement.addEventListener('pointerleave', clearTrail);
+  window.addEventListener('blur', clearTrail);
+  enabled.addEventListener('change', clearTrail);
 }
 </script></html>
 <!-- Inter: Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
