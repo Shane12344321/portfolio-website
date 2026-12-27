@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T18:52:48Z",
-  "updated_epoch": 1798397568,
+  "updated_at": "2026-12-27T18:55:15Z",
+  "updated_epoch": 1798397716,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -14,7 +14,18 @@
     ],
     "public_frontier_lambda_eff": 46.86
   },
-  "active_runs": [],
+  "active_runs": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A (Table)",
+      "status": "running"
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A (Table)",
+      "status": "running"
+    }
+  ],
   "steering": {
     "phase": "Stage 3: 738.6M verified official score! Overnight swarm running from 8-bit champion",
     "headline": "Major breakthrough: Astra 6.3 cracked 8-bit precision and paired with Sonnet 5.6's circuit compiler for a 738.6M verified official score (4.54x better than Google's baseline, only 3.03x from the 243.7M frontier). The 4-agent swarm is now running overnight to push it even lower.",
@@ -48,13 +59,13 @@
     "agent_hours": 14.78
   },
   "modal": {
-    "spent_usd": 8.97,
+    "spent_usd": 9.03,
     "cap_usd": 58.0,
-    "jobs": 69,
-    "gpu_minutes": 256.4
+    "jobs": 70,
+    "gpu_minutes": 257.9
   },
   "system": {
-    "internal_ssd_free_gb": 5.02,
+    "internal_ssd_free_gb": 5.03,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -435,6 +446,22 @@
       "cost_usd": 1.706,
       "best_score": 55077377594.70691,
       "last_time": 1798379179.576
+    },
+    {
+      "name": "table_p2_overnight",
+      "loop": "Loop A (Table)",
+      "active": true,
+      "proposals": 0,
+      "budget": 48,
+      "round": 0,
+      "rounds_total": 6,
+      "accepted": 0,
+      "scored": 0,
+      "invalid": 0,
+      "empty": 0,
+      "cost_usd": 0.0,
+      "best_score": null,
+      "last_time": 1798397709.782
     }
   ],
   "models": [
