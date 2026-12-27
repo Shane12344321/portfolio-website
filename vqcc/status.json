@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T16:20:15Z",
-  "updated_epoch": 1798388415,
+  "updated_at": "2026-12-27T16:22:18Z",
+  "updated_epoch": 1798388538,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -54,7 +54,7 @@
     "gpu_minutes": 223.0
   },
   "system": {
-    "internal_ssd_free_gb": 5.97,
+    "internal_ssd_free_gb": 5.96,
     "external_ssd_free_gb": 149.1
   },
   "best_table": {
