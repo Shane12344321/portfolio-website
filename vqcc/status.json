@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T13:06:14Z",
-  "updated_epoch": 1798376775,
+  "updated_at": "2026-12-27T13:08:17Z",
+  "updated_epoch": 1798376897,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -44,20 +44,20 @@
     }
   },
   "totals": {
-    "proposals": 124,
-    "accepted": 13,
-    "scored": 49,
+    "proposals": 125,
+    "accepted": 14,
+    "scored": 50,
     "empty": 56,
-    "llm_cost_usd": 14.07,
-    "tokens_in_m": 133.91,
-    "tokens_out_m": 6.03,
-    "agent_hours": 13.5
+    "llm_cost_usd": 14.18,
+    "tokens_in_m": 134.96,
+    "tokens_out_m": 6.11,
+    "agent_hours": 13.65
   },
   "modal": {
-    "spent_usd": 5.89,
+    "spent_usd": 6.11,
     "cap_usd": 58.0,
-    "jobs": 53,
-    "gpu_minutes": 168.3
+    "jobs": 54,
+    "gpu_minutes": 174.6
   },
   "system": {
     "internal_ssd_free_gb": 4.33,
@@ -65,20 +65,20 @@
   },
   "best_table": {
     "run": "table_p1_b4",
-    "commit": "f103883",
+    "commit": "d9e21bd",
     "round": 2,
-    "model": "mistral-5-0-flash",
-    "score": 1199525075662.2595,
-    "cost_usd": 0.0431,
-    "time": 1798376485.776,
+    "model": "deepseek-v4-1-flash-1017",
+    "score": 1175877325873.5007,
+    "cost_usd": 0.1096,
+    "time": 1798376888.86,
     "metrics": {
-      "error_1": 7.9e-05,
-      "error_2": 0.021994,
-      "E_gap": 573.054943,
-      "Lambda": 1408.36,
-      "lambda_eff": 1133.9065,
+      "error_1": 8e-05,
+      "error_2": 0.021758,
+      "E_gap": 395.922161,
+      "Lambda": 1258.103,
+      "lambda_eff": 916.2243,
       "T_prep": 8939.0,
-      "proj_score": 50100000000.0,
+      "proj_score": 40500000000.0,
       "shape": [
         11,
         140,
@@ -346,6 +346,31 @@
         ],
         "feasible": false
       }
+    },
+    {
+      "run": "table_p1_b4",
+      "commit": "d9e21bd",
+      "round": 2,
+      "model": "deepseek-v4-1-flash-1017",
+      "score": 1175877325873.5007,
+      "cost_usd": 0.1096,
+      "time": 1798376888.86,
+      "metrics": {
+        "error_1": 8e-05,
+        "error_2": 0.021758,
+        "E_gap": 395.922161,
+        "Lambda": 1258.103,
+        "lambda_eff": 916.2243,
+        "T_prep": 8939.0,
+        "proj_score": 40500000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          15
+        ],
+        "feasible": false
+      }
     }
   ],
   "runs": [
@@ -465,30 +490,30 @@
       "name": "table_p1_b4",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 11,
+      "proposals": 12,
       "budget": 32,
       "round": 2,
       "rounds_total": 4,
-      "accepted": 2,
-      "scored": 7,
+      "accepted": 3,
+      "scored": 8,
       "invalid": 0,
       "empty": 4,
-      "cost_usd": 0.891,
-      "best_score": 1199525075662.2595,
-      "last_time": 1798376485.776
+      "cost_usd": 1.0,
+      "best_score": 1175877325873.5007,
+      "last_time": 1798376888.86
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 54,
-      "accepted": 5,
+      "proposals": 55,
+      "accepted": 6,
       "rejected": 20,
       "invalid": 8,
       "empty": 21,
-      "cost_usd": 5.786,
-      "usd_per_prop": 0.1071,
-      "tokens_m": 82.68
+      "cost_usd": 5.895,
+      "usd_per_prop": 0.1072,
+      "tokens_m": 83.81
     },
     {
       "model": "muse-ember-1.1",
@@ -536,6 +561,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 12,
+      "round": 2,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "accepted",
+      "score": 1175877325873.5007,
+      "cost_usd": 0.1096,
+      "time": 1798376888.86,
+      "summary": "I have numpy/jax available in the local venv, which lets me test mechanics with synthetic data. Let me set up a test harness first to probe ",
+      "metrics": {
+        "error_1": 8e-05,
+        "error_2": 0.021758,
+        "E_gap": 395.922161,
+        "Lambda": 1258.103,
+        "lambda_eff": 916.2243,
+        "T_prep": 8939.0,
+        "proj_score": 40500000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          15
+        ],
+        "feasible": false
+      }
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -908,35 +962,6 @@
       "time": 1798368384.237,
       "summary": "Now let me write the new fit.py with the Stage-2 one-body optimizer (the guaranteed win).",
       "metrics": {
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b3b",
-      "loop": "Loop A",
-      "n": 14,
-      "round": 2,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "accepted",
-      "score": 3019414249644.1904,
-      "cost_usd": 0.0115,
-      "time": 1798368360.542,
-      "summary": "Recovered crashed candidate 986dfdc, fixed the dict-pytree Adam bug (`0.9*m` on dicts) plus stage-2/3 crash hardening and W-refit starvation",
-      "metrics": {
-        "error_1": 0.037393,
-        "error_2": 0.022799,
-        "E_gap": 2052.878697,
-        "Lambda": 2167.14,
-        "lambda_eff": 2164.1261,
-        "T_prep": 8639.0,
-        "proj_score": 94400000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          14
-        ],
         "feasible": false
       }
     }
