@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T22:08:31Z",
-  "updated_epoch": 1798409312,
+  "updated_at": "2026-12-27T22:14:34Z",
+  "updated_epoch": 1798409674,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -59,10 +59,10 @@
     "agent_hours": 22.21
   },
   "modal": {
-    "spent_usd": 9.43,
+    "spent_usd": 9.58,
     "cap_usd": 58.0,
-    "jobs": 74,
-    "gpu_minutes": 269.5
+    "jobs": 75,
+    "gpu_minutes": 273.8
   },
   "system": {
     "internal_ssd_free_gb": 4.16,
