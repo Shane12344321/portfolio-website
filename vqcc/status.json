@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T19:25:51Z",
-  "updated_epoch": 1798399551,
+  "updated_at": "2026-12-27T19:28:43Z",
+  "updated_epoch": 1798399724,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 134,
+    "proposals": 135,
     "accepted": 17,
     "scored": 53,
-    "empty": 61,
-    "llm_cost_usd": 14.89,
-    "tokens_in_m": 149.6,
-    "tokens_out_m": 6.53,
-    "agent_hours": 14.78
+    "empty": 62,
+    "llm_cost_usd": 14.9,
+    "tokens_in_m": 149.74,
+    "tokens_out_m": 6.54,
+    "agent_hours": 15.33
   },
   "modal": {
     "spent_usd": 9.03,
@@ -65,7 +65,7 @@
     "gpu_minutes": 257.9
   },
   "system": {
-    "internal_ssd_free_gb": 5.07,
+    "internal_ssd_free_gb": 5.06,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -451,30 +451,30 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 0,
+      "proposals": 1,
       "budget": 48,
-      "round": 0,
+      "round": 1,
       "rounds_total": 6,
       "accepted": 0,
       "scored": 0,
       "invalid": 0,
-      "empty": 0,
-      "cost_usd": 0.0,
+      "empty": 1,
+      "cost_usd": 0.011,
       "best_score": null,
-      "last_time": 1798397709.782
+      "last_time": 1798399715.39
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 59,
+      "proposals": 60,
       "accepted": 7,
       "rejected": 20,
       "invalid": 9,
-      "empty": 23,
-      "cost_usd": 6.355,
-      "usd_per_prop": 0.1077,
-      "tokens_m": 92.09
+      "empty": 24,
+      "cost_usd": 6.365,
+      "usd_per_prop": 0.1061,
+      "tokens_m": 92.23
     },
     {
       "model": "muse-ember-1.1",
@@ -522,6 +522,20 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 1,
+      "round": 1,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0108,
+      "time": 1798399715.39,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -906,35 +920,6 @@
           140,
           52,
           7
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 4,
-      "round": 1,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "rejected",
-      "score": 3244343554568.5117,
-      "cost_usd": 0.0266,
-      "time": 1798373353.664,
-      "summary": "Codec confirmed: err\u2081 \u2248 7.1\u00b7spread\u00b72^(\u2212brot) for random eigenvectors, so the seed's spread \u2248 86 needs ~2\u20138\u00d7 flattening (or alignment gains) ",
-      "metrics": {
-        "error_1": 0.036608,
-        "error_2": 0.025834,
-        "E_gap": 2226.514039,
-        "Lambda": 2811.017,
-        "lambda_eff": 2749.5769,
-        "T_prep": 9835.0,
-        "proj_score": 148000000000.0,
-        "shape": [
-          13,
-          150,
-          60,
-          14
         ],
         "feasible": false
       }
