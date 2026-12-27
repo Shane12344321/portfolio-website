@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T13:30:27Z",
-  "updated_epoch": 1798378227,
+  "updated_at": "2026-12-27T13:32:29Z",
+  "updated_epoch": 1798378349,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -44,20 +44,20 @@
     }
   },
   "totals": {
-    "proposals": 127,
-    "accepted": 16,
-    "scored": 52,
+    "proposals": 128,
+    "accepted": 17,
+    "scored": 53,
     "empty": 56,
-    "llm_cost_usd": 14.31,
-    "tokens_in_m": 139.69,
-    "tokens_out_m": 6.16,
-    "agent_hours": 13.94
+    "llm_cost_usd": 14.43,
+    "tokens_in_m": 142.01,
+    "tokens_out_m": 6.22,
+    "agent_hours": 14.09
   },
   "modal": {
-    "spent_usd": 6.64,
+    "spent_usd": 6.89,
     "cap_usd": 58.0,
-    "jobs": 56,
-    "gpu_minutes": 189.8
+    "jobs": 57,
+    "gpu_minutes": 196.8
   },
   "system": {
     "internal_ssd_free_gb": 4.32,
@@ -421,6 +421,31 @@
         ],
         "feasible": true
       }
+    },
+    {
+      "run": "table_p1_b4",
+      "commit": "4897a79",
+      "round": 2,
+      "model": "mistral-5-0-flash",
+      "score": 1163831106767.5898,
+      "cost_usd": 0.1189,
+      "time": 1798378293.896,
+      "metrics": {
+        "error_1": 2e-06,
+        "error_2": 0.021637,
+        "E_gap": 466.370994,
+        "Lambda": 1315.982,
+        "lambda_eff": 1004.9725,
+        "T_prep": 9903.0,
+        "proj_score": 82200000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          20
+        ],
+        "feasible": false
+      }
     }
   ],
   "runs": [
@@ -540,17 +565,17 @@
       "name": "table_p1_b4",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 14,
+      "proposals": 15,
       "budget": 32,
       "round": 2,
       "rounds_total": 4,
-      "accepted": 5,
-      "scored": 10,
+      "accepted": 6,
+      "scored": 11,
       "invalid": 0,
       "empty": 4,
-      "cost_usd": 1.128,
+      "cost_usd": 1.246,
       "best_score": 55077377594.70691,
-      "last_time": 1798377852.07
+      "last_time": 1798378293.896
     }
   ],
   "models": [
@@ -578,14 +603,14 @@
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 24,
-      "accepted": 6,
+      "proposals": 25,
+      "accepted": 7,
       "rejected": 6,
       "invalid": 3,
       "empty": 9,
-      "cost_usd": 1.617,
-      "usd_per_prop": 0.0674,
-      "tokens_m": 24.66
+      "cost_usd": 1.736,
+      "usd_per_prop": 0.0694,
+      "tokens_m": 27.03
     },
     {
       "model": "muse-wonder-1.0",
@@ -611,6 +636,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 15,
+      "round": 2,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "accepted",
+      "score": 1163831106767.5898,
+      "cost_usd": 0.1189,
+      "time": 1798378293.896,
+      "summary": "diag3 exited without writing the log \u2014 checking its output for errors",
+      "metrics": {
+        "error_1": 2e-06,
+        "error_2": 0.021637,
+        "E_gap": 466.370994,
+        "Lambda": 1315.982,
+        "lambda_eff": 1004.9725,
+        "T_prep": 9903.0,
+        "proj_score": 82200000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          20
+        ],
+        "feasible": false
+      }
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -1024,20 +1078,6 @@
       "score": null,
       "cost_usd": 0.1545,
       "time": 1798368992.456,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p1_b3b",
-      "loop": "Loop A",
-      "n": 17,
-      "round": 3,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0177,
-      "time": 1798368779.545,
       "summary": "",
       "metrics": {}
     }
