@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T13:32:29Z",
-  "updated_epoch": 1798378349,
+  "updated_at": "2026-12-27T13:36:32Z",
+  "updated_epoch": 1798378592,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -22,17 +22,17 @@
     }
   ],
   "steering": {
-    "phase": "Stage 1: Getting our first valid solution",
-    "headline": "The circuit compiler just beat the baseline on its first try (-5.6%). The chemistry optimizer has passed both accuracy checks separately and is now combining them into one valid submission.",
+    "phase": "Stage 2: Valid solution unlocked! Now compressing to beat the leaderboard",
+    "headline": "Milestone reached: the chemistry optimizer just passed every single accuracy and safety check from scratch (55.1B score). Rounds 3 and 4 are now compressing it toward the public frontier.",
     "next_steps": [
-      "Pass both chemistry accuracy checks in the same run (active right now in Batch 4).",
-      "Shrink the valid chemistry solution so it uses fewer quantum operations and matches the public leaderboard frontier.",
-      "Run the swarm on our improved circuit compiler to push circuit cost even lower.",
-      "Package and test our first official Kaggle submission ahead of the Jan 13 team-merger deadline."
+      "Let Batch 4 (Rounds 3 and 4) compress the valid 55.1B chemistry solution \u2014 cutting quantum cost by 15x-50x.",
+      "Shrink the table size and rotation precision down to and past the public frontier.",
+      "Pair our compressed chemistry table with Sonnet 5.6's improved circuit compiler (-5.6% already) and push QROM even further.",
+      "Package and verify our first official Kaggle submission ahead of the Jan 13 team-merger deadline."
     ],
     "blockers": [
-      "Your Mac's internal drive only has ~4 GB free, so we run one swarm loop at a time instead of two in parallel.",
-      "The chemistry optimizer has beaten each accuracy check on its own, but hasn't passed both in the exact same run yet."
+      "Your Mac's internal drive stays around ~4.3 GB free, so we run one 4-agent swarm loop at a time.",
+      "Now that we have a valid solution, the next challenge is compressing it by ~50x to catch and beat the public frontier."
     ],
     "qrom_champion": {
       "TQ": 64232714.0,
@@ -60,7 +60,7 @@
     "gpu_minutes": 196.8
   },
   "system": {
-    "internal_ssd_free_gb": 4.32,
+    "internal_ssd_free_gb": 4.31,
     "external_ssd_free_gb": 149.2
   },
   "best_table": {
