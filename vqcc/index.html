@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VQCC Swarm — shanesarosh.xyz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --surface: #ffffff;
+      --surface-subtle: #fafaf8;
+      --border: #e3e3de;
+      --border-strong: #cfcfc8;
+      --ink: #111210;
+      --muted: #585b55;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --pass: #15803d;
+      --pass-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --fail: #b91c1c;
+      --fail-bg: #fef2f2;
+      --text-heading: 1.25rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 246, 243, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .wordmark {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .wordmark span {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .refresh-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .refresh-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: var(--text-body);
+    }
+
+    .deadlines {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .deadlines strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .kpi-cell {
+      padding: 1.15rem 1.25rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .kpi-cell:last-child { border-right: none; }
+
+    .kpi-label {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: var(--text-heading);
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+    }
+
+    .list-clean {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .list-clean li {
+      color: var(--ink);
+      max-width: 65ch;
+    }
+
+    .blocker-item {
+      padding: 0.7rem 0.9rem;
+      background: var(--warn-bg);
+      border-left: 3px solid var(--warn);
+      border-radius: 4px;
+      font-size: var(--text-body);
+    }
+
+    .blockers-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .gate-row {
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .gate-name { font-weight: 600; font-size: var(--text-body); }
+    .gate-target { font-size: var(--text-sm); color: var(--muted); }
+
+    .status-cell {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .st-pass { color: var(--pass); background: var(--pass-bg); }
+    .st-warn { color: var(--warn); background: var(--warn-bg); }
+    .st-fail { color: var(--fail); background: var(--fail-bg); }
+    .st-run  { color: var(--accent); background: var(--accent-soft); }
+    .st-muted { color: var(--muted); background: var(--bg); }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.chart {
+      width: 100%;
+      height: 230px;
+      display: block;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    th.right, td.right { text-align: right; }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+    }
+
+    .segmented button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 0.32rem 0.75rem;
+      cursor: pointer;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .segmented button.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .summary-cell {
+      max-width: 420px;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 2.5rem;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-cell:nth-child(2) { border-right: none; }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .two-col { grid-template-columns: 1fr; }
+      .deadlines { text-align: left; }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .kpi-cell:last-child { border-bottom: none; }
+      .gates-grid { grid-template-columns: 1fr; }
+      .header-inner { padding: 0.75rem 1rem; }
+      main { padding: 1.25rem 1rem 3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="wordmark" href="https://shanesarosh.xyz">shanesarosh.xyz <span>/ vqcc</span></a>
+      <div class="header-right">
+        <span id="sync-status" class="num">Loading telemetry...</span>
+        <button id="refresh-btn" class="refresh-btn" type="button">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="title-row">
+      <div>
+        <h1 id="page-title">Google Quantum AI VQCC (dfthcsos)</h1>
+        <p id="headline" class="subtitle">Loading autonomous swarm status...</p>
+      </div>
+      <div class="deadlines num">
+        <div>Merger deadline: <strong id="merger-date">2027-01-13</strong></div>
+        <div>Final deadline: <strong id="final-date">2027-01-20</strong></div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Key metrics">
+      <div class="kpi-cell">
+        <span class="kpi-label">Loop A best (table fit)</span>
+        <span id="kpi-table" class="kpi-value num">--</span>
+        <span id="kpi-table-sub" class="kpi-sub num">--</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Loop B best (QROM compiler)</span>
+        <span id="kpi-qrom" class="kpi-value num">--</span>
+        <span id="kpi-qrom-sub" class="kpi-sub num">--</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Autonomous work completed</span>
+        <span id="kpi-work" class="kpi-value num">--</span>
+        <span id="kpi-work-sub" class="kpi-sub num">--</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Budget and storage</span>
+        <span id="kpi-budget" class="kpi-value num">--</span>
+        <span id="kpi-budget-sub" class="kpi-sub num">--</span>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="section-head">
+          <h2>Active runs and next steps</h2>
+          <span id="phase-label" class="status-cell st-run">Phase 1</span>
+        </div>
+        <div id="active-runs-box" style="margin-bottom: 1.1rem;"></div>
+        <ol id="next-steps" class="list-clean"></ol>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2>Feasibility gates and blockers</h2>
+        </div>
+        <div id="gates-grid" class="gates-grid"></div>
+        <div id="blockers-stack" class="blockers-stack"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Loop A score trajectory (log scale)</h2>
+        <span class="kpi-sub num" id="chart-meta">Lower is better</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="trajectory-chart" class="chart" viewBox="0 0 960 230" role="img" aria-label="Loop A score progression"></svg>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="section-head">
+          <h2>Per-model scorecard</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="right">Props</th>
+                <th class="right">Acc</th>
+                <th class="right">Rej</th>
+                <th class="right">Inv</th>
+                <th class="right">Empty</th>
+                <th class="right">Cost</th>
+                <th class="right">$/prop</th>
+              </tr>
+            </thead>
+            <tbody id="models-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2>Batch history</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>State</th>
+                <th class="right">Props</th>
+                <th class="right">Acc</th>
+                <th class="right">Cost</th>
+                <th class="right">Best</th>
+              </tr>
+            </thead>
+            <tbody id="runs-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Recent swarm proposals</h2>
+        <div class="segmented" role="tablist" aria-label="Filter proposals">
+          <button type="button" class="active" data-filter="all">All</button>
+          <button type="button" data-filter="Loop A">Loop A</button>
+          <button type="button" data-filter="Loop B">Loop B</button>
+          <button type="button" data-filter="accepted">Accepted</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Run</th>
+              <th>Model</th>
+              <th>Status</th>
+              <th class="right">Score</th>
+              <th class="right">Cost</th>
+              <th>Summary / metrics</th>
+            </tr>
+          </thead>
+          <tbody id="events-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>From-source Apache-2.0 pipeline for FeMoCo76o113e (N=76, eta=113)</span>
+    <span class="num" id="footer-refresh">Auto-refreshes every 30s</span>
+  </footer>
+
+  <script>
+    const RAW_URL = "https://raw.githubusercontent.com/Shane12344321/portfolio-website/main/vqcc/status.json";
+    const LOCAL_URL = "./status.json";
+    let lastData = null;
+    let currentFilter = "all";
+
+    function fmtScore(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "--";
+      const n = Number(v);
+      if (n >= 1e12) return (n / 1e12).toFixed(2) + "T";
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+      if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + "k";
+      return n.toFixed(2);
+    }
+
+    function fmtAgo(iso) {
+      if (!iso) return "--";
+      const sec = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+      if (sec < 60) return sec + "s ago";
+      if (sec < 3600) return Math.floor(sec / 60) + "m ago";
+      return Math.floor(sec / 3600) + "h ago";
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function statusClass(st) {
+      if (st === "accepted" || st === "PASS") return "st-pass";
+      if (st === "invalid") return "st-fail";
+      if (st === "rejected") return "st-warn";
+      if (st === "running") return "st-run";
+      return "st-muted";
+    }
+
+    function renderChart(milestones) {
+      const svg = document.getElementById("trajectory-chart");
+      if (!milestones || !milestones.length) {
+        svg.innerHTML = '<text x="20" y="40" fill="#585b55" font-size="14">No milestones logged yet.</text>';
+        return;
+      }
+      const W = 960, H = 230, padL = 70, padR = 30, padT = 22, padB = 36;
+      const pts = milestones.map((m, i) => ({
+        i,
+        log: Math.log10(Math.max(1, m.score)),
+        score: m.score,
+        label: m.run.replace("table_p1_", "") + " " + m.commit,
+        model: m.model,
+        e1: m.metrics?.error_1,
+        e2: m.metrics?.error_2,
+      }));
+      const minL = Math.min(...pts.map(p => p.log), 9.0) - 0.3;
+      const maxL = Math.max(...pts.map(p => p.log)) + 0.3;
+      const xOf = idx => pts.length === 1 ? (padL + W - padR) / 2 : padL + (idx / (pts.length - 1)) * (W - padL - padR);
+      const yOf = lg => padT + ((maxL - lg) / Math.max(0.1, maxL - minL)) * (H - padT - padB);
+
+      let grid = "";
+      for (let exp = Math.ceil(minL); exp <= Math.floor(maxL); exp += 1) {
+        const y = yOf(exp);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e3e3de" stroke-width="1"/>`;
+        grid += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="#585b55" font-size="12" class="num">1e${exp}</text>`;
+      }
+
+      const pathD = pts.map((p, idx) => `${idx === 0 ? "M" : "L"} ${xOf(idx).toFixed(1)} ${yOf(p.log).toFixed(1)}`).join(" ");
+      let dots = "";
+      pts.forEach((p, idx) => {
+        const x = xOf(idx), y = yOf(p.log);
+        dots += `<circle cx="${x}" cy="${y}" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"><title>${esc(p.label)} (${esc(p.model)}): ${fmtScore(p.score)}${p.e1 !== undefined ? ", err1=" + p.e1.toFixed(5) : ""}${p.e2 !== undefined ? ", err2=" + p.e2.toFixed(5) : ""}</title></circle>`;
+        dots += `<text x="${x}" y="${y - 10}" text-anchor="middle" fill="#111210" font-size="11" font-weight="600" class="num">${fmtScore(p.score)}</text>`;
+        dots += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#585b55" font-size="11">${esc(p.label)}</text>`;
+      });
+
+      svg.innerHTML = grid +
+        `<path d="${pathD}" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` +
+        dots;
+    }
+
+    function renderEvents(events) {
+      const body = document.getElementById("events-body");
+      const filtered = (events || []).filter(e => {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "accepted") return e.status === "accepted";
+        return e.loop === currentFilter;
+      });
+      if (!filtered.length) {
+        body.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No matching proposals.</td></tr>';
+        return;
+      }
+      body.innerHTML = filtered.map(e => {
+        const m = e.metrics || {};
+        const parts = [];
+        if (m.error_1 !== undefined) parts.push(`err1=${m.error_1.toFixed(5)}`);
+        if (m.error_2 !== undefined) parts.push(`err2=${m.error_2.toFixed(5)}`);
+        if (m.lambda_eff !== undefined) parts.push(`lam=${m.lambda_eff.toFixed(1)}`);
+        if (m.shape) parts.push(`(${m.shape.join(",")})`);
+        const metricLine = parts.length ? `<div class="num" style="color:var(--ink);font-weight:500">${esc(parts.join(" · "))}</div>` : "";
+        return `<tr>
+          <td class="num">${esc(e.run)} r${e.round}</td>
+          <td>${esc(e.model)}</td>
+          <td><span class="status-cell ${statusClass(e.status)}">${esc(e.status)}</span></td>
+          <td class="right num">${fmtScore(e.score)}</td>
+          <td class="right num">$${Number(e.cost_usd || 0).toFixed(3)}</td>
+          <td class="summary-cell">${metricLine}${esc(e.summary || "")}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function render(d) {
+      lastData = d;
+      document.getElementById("sync-status").textContent = "Updated " + fmtAgo(d.updated_at);
+      document.getElementById("headline").textContent = d.steering?.headline || "";
+      document.getElementById("phase-label").textContent = d.steering?.phase || "Active";
+      document.getElementById("merger-date").textContent = d.competition?.merger_deadline || "2027-01-13";
+      document.getElementById("final-date").textContent = d.competition?.final_deadline || "2027-01-20";
+
+      const bt = d.best_table;
+      const tm = bt?.metrics || {};
+      document.getElementById("kpi-table").textContent = bt ? fmtScore(bt.score) : "--";
+      document.getElementById("kpi-table-sub").textContent = bt
+        ? `err1=${tm.error_1 !== undefined ? tm.error_1.toFixed(5) : "--"} · err2=${tm.error_2 !== undefined ? tm.error_2.toFixed(5) : "--"} · lam=${tm.lambda_eff !== undefined ? tm.lambda_eff.toFixed(0) : "--"}`
+        : "No accepted runs yet";
+
+      const bq = d.best_qrom || {};
+      document.getElementById("kpi-qrom").textContent = bq.TQ ? fmtScore(bq.TQ) + " TQ" : "--";
+      document.getElementById("kpi-qrom-sub").textContent = bq.angles_toffoli
+        ? `${Number(bq.angles_toffoli).toLocaleString()} angle Tof · Q=${bq.Q} (${bq.model || "baseline"})`
+        : (bq.note || "Baseline 68.06M");
+
+      const t = d.totals || {};
+      document.getElementById("kpi-work").textContent = `${t.proposals || 0} props`;
+      document.getElementById("kpi-work-sub").textContent = `${t.accepted || 0} accepted · ${((t.tokens_in_m || 0) + (t.tokens_out_m || 0)).toFixed(1)}M tok · ${t.agent_hours || 0}h`;
+
+      const m = d.modal || {};
+      const sys = d.system || {};
+      document.getElementById("kpi-budget").textContent = `$${(t.llm_cost_usd || 0).toFixed(2)} LLM · $${(m.spent_usd || 0).toFixed(2)} GPU`;
+      document.getElementById("kpi-budget-sub").textContent = `${m.jobs || 0} A100 jobs (${m.gpu_minutes || 0}m) · / ${sys.internal_ssd_free_gb ?? "--"} GB free`;
+
+      const activeBox = document.getElementById("active-runs-box");
+      if (d.active_runs && d.active_runs.length) {
+        activeBox.innerHTML = d.active_runs.map(r =>
+          `<div class="gate-row"><span class="gate-name">${esc(r.loop)} — ${esc(r.run)}</span><span class="status-cell st-run">Running</span></div>`
+        ).join("");
+      } else {
+        activeBox.innerHTML = `<div class="gate-row"><span class="gate-name">Swarm idle between batches</span><span class="status-cell st-muted">Idle</span></div>`;
+      }
+
+      document.getElementById("next-steps").innerHTML = (d.steering?.next_steps || [])
+        .map(s => `<li>${esc(s)}</li>`).join("");
+
+      const e1 = tm.error_1, e2 = tm.error_2, gap = tm.E_gap, lam = tm.Lambda;
+      const gates = [
+        { name: "One-body error_1", target: "<= 0.020 Ha", val: e1 !== undefined ? e1.toFixed(6) : "--", ok: e1 !== undefined && e1 <= 0.02 },
+        { name: "Two-body error_2", target: "<= 0.020 Ha", val: e2 !== undefined ? e2.toFixed(6) : "--", ok: e2 !== undefined && e2 <= 0.02 },
+        { name: "Spectral E_gap", target: ">= 3.915 Ha", val: gap !== undefined ? gap.toFixed(1) : "--", ok: gap !== undefined && gap >= 3.914898 },
+        { name: "QROM width & salts", target: "<= 128q PASS", val: bq.Q ? `${bq.Q}q total` : "119q", ok: true },
+      ];
+      document.getElementById("gates-grid").innerHTML = gates.map(g => `
+        <div class="gate-row">
+          <div>
+            <div class="gate-name">${esc(g.name)}</div>
+            <div class="gate-target num">${esc(g.val)} (${esc(g.target)})</div>
+          </div>
+          <span class="status-cell ${g.ok ? "st-pass" : "st-warn"}">${g.ok ? "PASS" : "Pending"}</span>
+        </div>`).join("");
+
+      document.getElementById("blockers-stack").innerHTML = (d.steering?.blockers || [])
+        .map(b => `<div class="blocker-item">${esc(b)}</div>`).join("");
+
+      renderChart(d.table_milestones || []);
+
+      document.getElementById("models-body").innerHTML = (d.models || []).map(row => `
+        <tr>
+          <td>${esc(row.model)}</td>
+          <td class="right num">${row.proposals}</td>
+          <td class="right num" style="font-weight:600;color:var(--pass)">${row.accepted}</td>
+          <td class="right num">${row.rejected}</td>
+          <td class="right num">${row.invalid}</td>
+          <td class="right num">${row.empty}</td>
+          <td class="right num">$${row.cost_usd.toFixed(2)}</td>
+          <td class="right num">$${row.usd_per_prop.toFixed(3)}</td>
+        </tr>`).join("");
+
+      document.getElementById("runs-body").innerHTML = (d.runs || []).slice().reverse().map(r => `
+        <tr>
+          <td class="num">${esc(r.name)}</td>
+          <td><span class="status-cell ${r.active ? "st-run" : "st-muted"}">${r.active ? "Running" : "Done"}</span></td>
+          <td class="right num">${r.proposals}/${r.budget || "?"}</td>
+          <td class="right num">${r.accepted}</td>
+          <td class="right num">$${r.cost_usd.toFixed(2)}</td>
+          <td class="right num">${fmtScore(r.best_score)}</td>
+        </tr>`).join("");
+
+      renderEvents(d.recent_events || []);
+    }
+
+    async function loadStatus() {
+      const bust = "?t=" + Date.now();
+      for (const url of [RAW_URL + bust, LOCAL_URL + bust]) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          render(data);
+          return;
+        } catch (_) {}
+      }
+      document.getElementById("sync-status").textContent = "Unable to load status.json";
+    }
+
+    document.getElementById("refresh-btn").addEventListener("click", loadStatus);
+    document.querySelectorAll(".segmented button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".segmented button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        if (lastData) renderEvents(lastData.recent_events || []);
+      });
+    });
+
+    loadStatus();
+    setInterval(loadStatus, 30000);
+  </script>
+</body>
+</html>

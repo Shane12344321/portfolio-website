@@ -1,0 +1,921 @@
+{
+  "updated_at": "2026-12-27T12:45:41Z",
+  "updated_epoch": 1798375541,
+  "competition": {
+    "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
+    "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
+    "merger_deadline": "2027-01-13",
+    "final_deadline": "2027-01-20",
+    "public_frontier_shape": [
+      9,
+      127,
+      45,
+      7
+    ],
+    "public_frontier_lambda_eff": 46.86
+  },
+  "active_runs": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A (Table)",
+      "status": "running"
+    }
+  ],
+  "steering": {
+    "phase": "Phase 1 \u2014 Crossing Full Feasibility & Scaling QROAM",
+    "headline": "Sonnet 5.6 broke Loop B on shot 1 (68.06M -> 64.23M, PASS all salts); Loop A hit error_1=0.000078 Ha and error_2=0.0196 Ha",
+    "next_steps": [
+      "Cross error_1 <= 0.020 and error_2 <= 0.020 together in Loop A Batch 4 (Round 2 active)",
+      "Compress lambda_eff (954 -> < 46.86) and shrink (R, B, C, brot) past public frontier (9, 127, 45, 7)",
+      "Push Loop B further with Select-Swap QROAM (especially huge gains once targeting Loop A's brot=7 table)",
+      "Pack and validate first prize-eligible from-source Kaggle submission ahead of Jan 13 merger deadline"
+    ],
+    "blockers": [
+      "Internal Mac SSD (/) headroom (~3.6-4.4 GB free) limits us to 1 active 4-agent loop at a time",
+      "Loop A has passed error_1 (0.000078) and error_2 (0.0196) in separate commits; combining both in one feasible run is active in Batch 4"
+    ],
+    "qrom_champion": {
+      "TQ": 64232714.0,
+      "official_score": 3166760750.88,
+      "angles_toffoli": 72810.0,
+      "Q": 742,
+      "model": "claude-sonnet-5.6",
+      "note": "First-shot zero-tool consult PASS across all randomized salts (-5.6% TQ vs baseline, 1.29s build)"
+    }
+  },
+  "totals": {
+    "proposals": 122,
+    "accepted": 12,
+    "scored": 47,
+    "empty": 56,
+    "llm_cost_usd": 13.88,
+    "tokens_in_m": 131.85,
+    "tokens_out_m": 5.89,
+    "agent_hours": 13.2
+  },
+  "modal": {
+    "spent_usd": 5.46,
+    "cap_usd": 58.0,
+    "jobs": 51,
+    "gpu_minutes": 156.0
+  },
+  "system": {
+    "internal_ssd_free_gb": 4.32,
+    "external_ssd_free_gb": 149.2
+  },
+  "best_table": {
+    "run": "table_p1_b4",
+    "commit": "782570e",
+    "round": 1,
+    "model": "deepseek-v4-1-flash-1017",
+    "score": 1291921062987.8445,
+    "cost_usd": 0.1125,
+    "time": 1798375139.701,
+    "metrics": {
+      "error_1": 7.8e-05,
+      "error_2": 0.022918,
+      "E_gap": 413.095415,
+      "Lambda": 1308.608,
+      "lambda_eff": 954.2074,
+      "T_prep": 8939.0,
+      "proj_score": 42100000000.0,
+      "shape": [
+        11,
+        140,
+        52,
+        15
+      ],
+      "feasible": false
+    }
+  },
+  "best_qrom": {
+    "TQ": 64232714.0,
+    "official_score": 3166760750.88,
+    "angles_toffoli": 72810.0,
+    "Q": 742,
+    "model": "claude-sonnet-5.6",
+    "note": "First-shot zero-tool consult PASS across all randomized salts (-5.6% TQ vs baseline, 1.29s build)"
+  },
+  "table_milestones": [
+    {
+      "run": "table_p1_b1",
+      "commit": "56f13fc",
+      "round": 1,
+      "model": "deepseek-v4-1-flash-1017",
+      "score": 1035600959832403.1,
+      "cost_usd": 0.0668,
+      "time": 1798355773.161,
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b2",
+      "commit": "186ac73",
+      "round": 1,
+      "model": "muse-ember-1.1",
+      "score": 995900678799054.9,
+      "cost_usd": 0.0126,
+      "time": 1798357852.72,
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b2",
+      "commit": "a527351",
+      "round": 1,
+      "model": "deepseek-v4-1-flash-1017",
+      "score": 15523116974763.951,
+      "cost_usd": 0.0971,
+      "time": 1798358845.651,
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b2",
+      "commit": "bbec062",
+      "round": 1,
+      "model": "mistral-5-0-flash",
+      "score": 995388821439159.0,
+      "cost_usd": 0.1594,
+      "time": 1798358894.093,
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b2",
+      "commit": "3bc4a5c",
+      "round": 2,
+      "model": "mistral-5-0-flash",
+      "score": 15313628277188.957,
+      "cost_usd": 0.0603,
+      "time": 1798360018.295,
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b3",
+      "commit": "80572b1",
+      "round": 1,
+      "model": "deepseek-v4-1-flash-1017",
+      "score": 15427977145770.28,
+      "cost_usd": 0.0995,
+      "time": 1798364046.511,
+      "metrics": {
+        "error_1": 0.031609,
+        "error_2": 0.152669,
+        "E_gap": 174.892028,
+        "Lambda": 550.75,
+        "lambda_eff": 402.5621,
+        "T_prep": 7190.0,
+        "proj_score": 12800000000.0,
+        "shape": [
+          9,
+          127,
+          45,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "commit": "1a0880e",
+      "round": 1,
+      "model": "mistral-5-0-flash",
+      "score": 15572464703261.207,
+      "cost_usd": 0.0845,
+      "time": 1798366584.198,
+      "metrics": {
+        "error_1": 0.032281,
+        "error_2": 0.153442,
+        "E_gap": 174.843663,
+        "Lambda": 539.275,
+        "lambda_eff": 397.5012,
+        "T_prep": 7190.0,
+        "proj_score": 12600000000.0,
+        "shape": [
+          9,
+          127,
+          45,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "commit": "84ad137",
+      "round": 2,
+      "model": "mistral-5-0-flash",
+      "score": 15381303466409.252,
+      "cost_usd": 0.0585,
+      "time": 1798367268.714,
+      "metrics": {
+        "error_1": 0.031581,
+        "error_2": 0.15223,
+        "E_gap": 174.722698,
+        "Lambda": 528.758,
+        "lambda_eff": 392.7391,
+        "T_prep": 7190.0,
+        "proj_score": 12500000000.0,
+        "shape": [
+          9,
+          127,
+          45,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "commit": "a61b554",
+      "round": 2,
+      "model": "muse-ember-1.1",
+      "score": 3019414249644.1904,
+      "cost_usd": 0.0115,
+      "time": 1798368360.542,
+      "metrics": {
+        "error_1": 0.037393,
+        "error_2": 0.022799,
+        "E_gap": 2052.878697,
+        "Lambda": 2167.14,
+        "lambda_eff": 2164.1261,
+        "T_prep": 8639.0,
+        "proj_score": 94400000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "commit": "2a6aecf",
+      "round": 3,
+      "model": "deepseek-v4-1-flash-1017",
+      "score": 2677033100470.804,
+      "cost_usd": 0.0794,
+      "time": 1798369255.361,
+      "metrics": {
+        "error_1": 0.036769,
+        "error_2": 0.019622,
+        "E_gap": 2336.412741,
+        "Lambda": 2383.612,
+        "lambda_eff": 2383.1446,
+        "T_prep": 8639.0,
+        "proj_score": 104000000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "commit": "566a0dd",
+      "round": 3,
+      "model": "mistral-5-0-flash",
+      "score": 2933635713879.062,
+      "cost_usd": 0.0542,
+      "time": 1798369769.231,
+      "metrics": {
+        "error_1": 0.037395,
+        "error_2": 0.021939,
+        "E_gap": 2216.319348,
+        "Lambda": 2343.397,
+        "lambda_eff": 2339.9487,
+        "T_prep": 8639.0,
+        "proj_score": 102000000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b4",
+      "commit": "782570e",
+      "round": 1,
+      "model": "deepseek-v4-1-flash-1017",
+      "score": 1291921062987.8445,
+      "cost_usd": 0.1125,
+      "time": 1798375139.701,
+      "metrics": {
+        "error_1": 7.8e-05,
+        "error_2": 0.022918,
+        "E_gap": 413.095415,
+        "Lambda": 1308.608,
+        "lambda_eff": 954.2074,
+        "T_prep": 8939.0,
+        "proj_score": 42100000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          15
+        ],
+        "feasible": false
+      }
+    }
+  ],
+  "runs": [
+    {
+      "name": "qrom_p1_b1",
+      "loop": "Loop B (QROM)",
+      "active": false,
+      "proposals": 15,
+      "budget": 16,
+      "round": 2,
+      "rounds_total": 2,
+      "accepted": 0,
+      "scored": 5,
+      "invalid": 2,
+      "empty": 8,
+      "cost_usd": 4.008,
+      "best_score": 68063010.0,
+      "last_time": 1798357188.927
+    },
+    {
+      "name": "qrom_p1_b2",
+      "loop": "Loop B (QROM)",
+      "active": false,
+      "proposals": 24,
+      "budget": 24,
+      "round": 3,
+      "rounds_total": 3,
+      "accepted": 0,
+      "scored": 4,
+      "invalid": 1,
+      "empty": 19,
+      "cost_usd": 1.742,
+      "best_score": 68063010.0,
+      "last_time": 1798359964.25
+    },
+    {
+      "name": "qrom_p1_b3",
+      "loop": "Loop B (QROM)",
+      "active": false,
+      "proposals": 9,
+      "budget": 32,
+      "round": 2,
+      "rounds_total": 4,
+      "accepted": 0,
+      "scored": 2,
+      "invalid": 1,
+      "empty": 6,
+      "cost_usd": 0.665,
+      "best_score": 68063010.0,
+      "last_time": 1798364596.849
+    },
+    {
+      "name": "table_p1_b1",
+      "loop": "Loop A (Table)",
+      "active": false,
+      "proposals": 16,
+      "budget": 16,
+      "round": 2,
+      "rounds_total": 2,
+      "accepted": 1,
+      "scored": 6,
+      "invalid": 5,
+      "empty": 5,
+      "cost_usd": 3.078,
+      "best_score": 1035600959832403.1,
+      "last_time": 1798357194.047
+    },
+    {
+      "name": "table_p1_b2",
+      "loop": "Loop A (Table)",
+      "active": false,
+      "proposals": 24,
+      "budget": 24,
+      "round": 3,
+      "rounds_total": 3,
+      "accepted": 4,
+      "scored": 15,
+      "invalid": 6,
+      "empty": 3,
+      "cost_usd": 1.741,
+      "best_score": 15313628277188.957,
+      "last_time": 1798362358.871
+    },
+    {
+      "name": "table_p1_b3",
+      "loop": "Loop A (Table)",
+      "active": false,
+      "proposals": 5,
+      "budget": 32,
+      "round": 4,
+      "rounds_total": 4,
+      "accepted": 1,
+      "scored": 2,
+      "invalid": 0,
+      "empty": 3,
+      "cost_usd": 0.344,
+      "best_score": 15427977145770.28,
+      "last_time": 1798364263.647
+    },
+    {
+      "name": "table_p1_b3b",
+      "loop": "Loop A (Table)",
+      "active": false,
+      "proposals": 20,
+      "budget": 32,
+      "round": 4,
+      "rounds_total": 4,
+      "accepted": 5,
+      "scored": 8,
+      "invalid": 4,
+      "empty": 8,
+      "cost_usd": 1.601,
+      "best_score": 2677033100470.804,
+      "last_time": 1798369769.232
+    },
+    {
+      "name": "table_p1_b4",
+      "loop": "Loop A (Table)",
+      "active": true,
+      "proposals": 9,
+      "budget": 32,
+      "round": 2,
+      "rounds_total": 4,
+      "accepted": 1,
+      "scored": 5,
+      "invalid": 0,
+      "empty": 4,
+      "cost_usd": 0.699,
+      "best_score": 1291921062987.8445,
+      "last_time": 1798375405.921
+    }
+  ],
+  "models": [
+    {
+      "model": "deepseek-v4-1-flash-1017",
+      "proposals": 53,
+      "accepted": 5,
+      "rejected": 19,
+      "invalid": 8,
+      "empty": 21,
+      "cost_usd": 5.637,
+      "usd_per_prop": 0.1064,
+      "tokens_m": 80.95
+    },
+    {
+      "model": "muse-ember-1.1",
+      "proposals": 30,
+      "accepted": 2,
+      "rejected": 6,
+      "invalid": 5,
+      "empty": 17,
+      "cost_usd": 0.859,
+      "usd_per_prop": 0.0286,
+      "tokens_m": 24.78
+    },
+    {
+      "model": "mistral-5-0-flash",
+      "proposals": 23,
+      "accepted": 5,
+      "rejected": 6,
+      "invalid": 3,
+      "empty": 9,
+      "cost_usd": 1.574,
+      "usd_per_prop": 0.0684,
+      "tokens_m": 24.19
+    },
+    {
+      "model": "muse-wonder-1.0",
+      "proposals": 8,
+      "accepted": 0,
+      "rejected": 2,
+      "invalid": 1,
+      "empty": 5,
+      "cost_usd": 5.425,
+      "usd_per_prop": 0.6781,
+      "tokens_m": 1.3
+    },
+    {
+      "model": "zai-glm-5-3-flash",
+      "proposals": 8,
+      "accepted": 0,
+      "rejected": 2,
+      "invalid": 2,
+      "empty": 4,
+      "cost_usd": 0.384,
+      "usd_per_prop": 0.048,
+      "tokens_m": 6.52
+    }
+  ],
+  "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 9,
+      "round": 2,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.018,
+      "time": 1798375405.921,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 8,
+      "round": 1,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "accepted",
+      "score": 1291921062987.8445,
+      "cost_usd": 0.1125,
+      "time": 1798375139.701,
+      "summary": "Changed `fit.py` to fit the full one-body operator `A` (not just its deviatoric part) along a closed-form ridge path, with exact `error_1`/`",
+      "metrics": {
+        "error_1": 7.8e-05,
+        "error_2": 0.022918,
+        "E_gap": 413.095415,
+        "Lambda": 1308.608,
+        "lambda_eff": 954.2074,
+        "T_prep": 8939.0,
+        "proj_score": 42100000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          15
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 7,
+      "round": 1,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "rejected",
+      "score": 2885536704854.858,
+      "cost_usd": 0.0108,
+      "time": 1798374722.751,
+      "summary": "Previous synthetic test hit the local Metal backend; rerunning the direct err\u2081 optimizer on CPU and testing an alternating-projection varian",
+      "metrics": {
+        "error_1": 0.036908,
+        "error_2": 0.021945,
+        "E_gap": 2324.67693,
+        "Lambda": 2406.884,
+        "lambda_eff": 2405.4801,
+        "T_prep": 8639.0,
+        "proj_score": 105000000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 6,
+      "round": 1,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "rejected",
+      "score": 4346165254383.5728,
+      "cost_usd": 0.1059,
+      "time": 1798374194.548,
+      "summary": "I have a validated picture now. Let me write the new `fit.py`: keep the proven stage-1 error_2 fit, add (a) exact min-L1 re-representation o",
+      "metrics": {
+        "error_1": 0.047121,
+        "error_2": 0.026339,
+        "E_gap": 174.649632,
+        "Lambda": 839.744,
+        "lambda_eff": 512.6592,
+        "T_prep": 8039.0,
+        "proj_score": 21800000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          12
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 5,
+      "round": 1,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "rejected",
+      "score": 96284545245683.62,
+      "cost_usd": 0.1689,
+      "time": 1798373769.318,
+      "summary": "Two issues surfaced: `error_2` in my synthetic test is unexpectedly large, and the Pareto solver stalls. Let me debug both.",
+      "metrics": {
+        "error_1": 0.743772,
+        "error_2": 0.249071,
+        "E_gap": 72.982227,
+        "Lambda": 738.233,
+        "lambda_eff": 320.0458,
+        "T_prep": 8523.0,
+        "proj_score": 7770000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          7
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 4,
+      "round": 1,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "rejected",
+      "score": 3244343554568.5117,
+      "cost_usd": 0.0266,
+      "time": 1798373353.664,
+      "summary": "Codec confirmed: err\u2081 \u2248 7.1\u00b7spread\u00b72^(\u2212brot) for random eigenvectors, so the seed's spread \u2248 86 needs ~2\u20138\u00d7 flattening (or alignment gains) ",
+      "metrics": {
+        "error_1": 0.036608,
+        "error_2": 0.025834,
+        "E_gap": 2226.514039,
+        "Lambda": 2811.017,
+        "lambda_eff": 2749.5769,
+        "T_prep": 9835.0,
+        "proj_score": 148000000000.0,
+        "shape": [
+          13,
+          150,
+          60,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 3,
+      "round": 1,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.051,
+      "time": 1798373318.337,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 2,
+      "round": 1,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.1354,
+      "time": 1798373066.224,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 1,
+      "round": 1,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0695,
+      "time": 1798372777.147,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 20,
+      "round": 3,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "accepted",
+      "score": 2933635713879.062,
+      "cost_usd": 0.0542,
+      "time": 1798369769.231,
+      "summary": "JAX on Metal doesn't support float64. Let me force CPU",
+      "metrics": {
+        "error_1": 0.037395,
+        "error_2": 0.021939,
+        "E_gap": 2216.319348,
+        "Lambda": 2343.397,
+        "lambda_eff": 2339.9487,
+        "T_prep": 8639.0,
+        "proj_score": 102000000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 19,
+      "round": 3,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "accepted",
+      "score": 2677033100470.804,
+      "cost_usd": 0.0794,
+      "time": 1798369255.361,
+      "summary": "Greedy deflation already beats direct quantisation (0.0247 vs 0.0377 at brot=14). The Gauss-Seidel sweep had a sign bug \u2014 fixing it in the P",
+      "metrics": {
+        "error_1": 0.036769,
+        "error_2": 0.019622,
+        "E_gap": 2336.412741,
+        "Lambda": 2383.612,
+        "lambda_eff": 2383.1446,
+        "T_prep": 8639.0,
+        "proj_score": 104000000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 18,
+      "round": 3,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.1545,
+      "time": 1798368992.456,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 17,
+      "round": 3,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0177,
+      "time": 1798368779.545,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 16,
+      "round": 2,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "invalid",
+      "score": null,
+      "cost_usd": 0.1054,
+      "time": 1798368451.328,
+      "summary": "Now I have the key structural insights. Let me write the new `fit.py` with a GPU-resident optimizer, exact core solves, one-body flattening,",
+      "metrics": {
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 15,
+      "round": 2,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "invalid",
+      "score": null,
+      "cost_usd": 0.1233,
+      "time": 1798368384.237,
+      "summary": "Now let me write the new fit.py with the Stage-2 one-body optimizer (the guaranteed win).",
+      "metrics": {
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 14,
+      "round": 2,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "accepted",
+      "score": 3019414249644.1904,
+      "cost_usd": 0.0115,
+      "time": 1798368360.542,
+      "summary": "Recovered crashed candidate 986dfdc, fixed the dict-pytree Adam bug (`0.9*m` on dicts) plus stage-2/3 crash hardening and W-refit starvation",
+      "metrics": {
+        "error_1": 0.037393,
+        "error_2": 0.022799,
+        "E_gap": 2052.878697,
+        "Lambda": 2167.14,
+        "lambda_eff": 2164.1261,
+        "T_prep": 8639.0,
+        "proj_score": 94400000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 13,
+      "round": 2,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "rejected",
+      "score": 35113920968624.086,
+      "cost_usd": 0.1076,
+      "time": 1798367844.464,
+      "summary": "Let me take a more pragmatic approach. The original fit.py's ALS+CG core is known to work (e2=0.152). Let me integrate that with GPU-residen",
+      "metrics": {
+        "error_1": 0.269167,
+        "error_2": 0.11197,
+        "E_gap": 335.608466,
+        "Lambda": 1351.966,
+        "lambda_eff": 891.5322,
+        "T_prep": 5990.0,
+        "proj_score": 26800000000.0,
+        "shape": [
+          9,
+          127,
+          45,
+          10
+        ],
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p1_b3b",
+      "loop": "Loop A",
+      "n": 12,
+      "round": 2,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "rejected",
+      "score": 15926309986511.164,
+      "cost_usd": 0.1084,
+      "time": 1798367751.474,
+      "summary": "Let me test a key structural hypothesis: whether rank-one atoms can live inside T's leading eigenspace (which determines the achievable fit)",
+      "metrics": {
+        "error_1": 0.032668,
+        "error_2": 0.156593,
+        "E_gap": 174.997463,
+        "Lambda": 549.563,
+        "lambda_eff": 402.1445,
+        "T_prep": 7190.0,
+        "proj_score": 12800000000.0,
+        "shape": [
+          9,
+          127,
+          45,
+          14
+        ],
+        "feasible": false
+      }
+    }
+  ]
+}
