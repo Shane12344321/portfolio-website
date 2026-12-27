@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T13:39:50Z",
-  "updated_epoch": 1798378790,
+  "updated_at": "2026-12-27T13:43:53Z",
+  "updated_epoch": 1798379033,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -44,14 +44,14 @@
     }
   },
   "totals": {
-    "proposals": 130,
+    "proposals": 131,
     "accepted": 17,
     "scored": 53,
-    "empty": 57,
-    "llm_cost_usd": 14.53,
-    "tokens_in_m": 144.44,
-    "tokens_out_m": 6.28,
-    "agent_hours": 14.28
+    "empty": 58,
+    "llm_cost_usd": 14.55,
+    "tokens_in_m": 145.81,
+    "tokens_out_m": 6.29,
+    "agent_hours": 14.35
   },
   "modal": {
     "spent_usd": 7.08,
@@ -60,7 +60,7 @@
     "gpu_minutes": 202.4
   },
   "system": {
-    "internal_ssd_free_gb": 4.31,
+    "internal_ssd_free_gb": 4.18,
     "external_ssd_free_gb": 149.2
   },
   "best_table": {
@@ -430,17 +430,17 @@
       "name": "table_p1_b4",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 17,
+      "proposals": 18,
       "budget": 32,
       "round": 3,
       "rounds_total": 4,
       "accepted": 6,
       "scored": 11,
       "invalid": 1,
-      "empty": 5,
-      "cost_usd": 1.355,
+      "empty": 6,
+      "cost_usd": 1.369,
       "best_score": 55077377594.70691,
-      "last_time": 1798378789.097
+      "last_time": 1798379014.611
     }
   ],
   "models": [
@@ -457,14 +457,14 @@
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 32,
+      "proposals": 33,
       "accepted": 3,
       "rejected": 6,
       "invalid": 5,
-      "empty": 18,
-      "cost_usd": 0.885,
-      "usd_per_prop": 0.0277,
-      "tokens_m": 26.79
+      "empty": 19,
+      "cost_usd": 0.899,
+      "usd_per_prop": 0.0272,
+      "tokens_m": 28.18
     },
     {
       "model": "mistral-5-0-flash",
@@ -501,6 +501,20 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 18,
+      "round": 3,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0137,
+      "time": 1798379014.611,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -903,35 +917,6 @@
       "time": 1798372777.147,
       "summary": "",
       "metrics": {}
-    },
-    {
-      "run": "table_p1_b3b",
-      "loop": "Loop A",
-      "n": 20,
-      "round": 3,
-      "agent": "agent1",
-      "model": "mistral-5-0-flash",
-      "status": "accepted",
-      "score": 2933635713879.062,
-      "cost_usd": 0.0542,
-      "time": 1798369769.231,
-      "summary": "JAX on Metal doesn't support float64. Let me force CPU",
-      "metrics": {
-        "error_1": 0.037395,
-        "error_2": 0.021939,
-        "E_gap": 2216.319348,
-        "Lambda": 2343.397,
-        "lambda_eff": 2339.9487,
-        "T_prep": 8639.0,
-        "proj_score": 102000000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          14
-        ],
-        "feasible": false
-      }
     }
   ]
 }
