@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:18:18Z",
-  "updated_epoch": 1798406298,
+  "updated_at": "2026-12-27T21:20:21Z",
+  "updated_epoch": 1798406421,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 146,
+    "proposals": 147,
     "accepted": 17,
     "scored": 53,
-    "empty": 72,
+    "empty": 73,
     "llm_cost_usd": 15.05,
-    "tokens_in_m": 151.17,
+    "tokens_in_m": 151.33,
     "tokens_out_m": 6.66,
-    "agent_hours": 19.75
+    "agent_hours": 19.9
   },
   "modal": {
     "spent_usd": 9.03,
@@ -65,7 +65,7 @@
     "gpu_minutes": 257.9
   },
   "system": {
-    "internal_ssd_free_gb": 4.42,
+    "internal_ssd_free_gb": 4.28,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -451,17 +451,17 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 12,
+      "proposals": 13,
       "budget": 48,
       "round": 2,
       "rounds_total": 6,
       "accepted": 0,
       "scored": 0,
       "invalid": 1,
-      "empty": 11,
-      "cost_usd": 0.165,
+      "empty": 12,
+      "cost_usd": 0.167,
       "best_score": null,
-      "last_time": 1798405936.733
+      "last_time": 1798406320.819
     }
   ],
   "models": [
@@ -478,14 +478,14 @@
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 36,
+      "proposals": 37,
       "accepted": 3,
       "rejected": 6,
       "invalid": 5,
-      "empty": 22,
-      "cost_usd": 0.921,
-      "usd_per_prop": 0.0256,
-      "tokens_m": 28.44
+      "empty": 23,
+      "cost_usd": 0.923,
+      "usd_per_prop": 0.0249,
+      "tokens_m": 28.6
     },
     {
       "model": "mistral-5-0-flash",
@@ -522,6 +522,20 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 13,
+      "round": 2,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0023,
+      "time": 1798406320.819,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -761,22 +775,6 @@
       "time": 1798378789.097,
       "summary": "",
       "metrics": {}
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 16,
-      "round": 2,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "invalid",
-      "score": null,
-      "cost_usd": 0.0978,
-      "time": 1798378638.307,
-      "summary": "Judge-side recomputation from the file matches the internal log exactly. Now fixing the stage-2 deadline guarantee and step caps",
-      "metrics": {
-        "feasible": false
-      }
     }
   ]
 }
