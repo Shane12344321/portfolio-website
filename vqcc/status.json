@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T12:56:08Z",
-  "updated_epoch": 1798376168,
+  "updated_at": "2026-12-27T13:02:12Z",
+  "updated_epoch": 1798376532,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -44,20 +44,20 @@
     }
   },
   "totals": {
-    "proposals": 123,
-    "accepted": 12,
-    "scored": 48,
+    "proposals": 124,
+    "accepted": 13,
+    "scored": 49,
     "empty": 56,
-    "llm_cost_usd": 14.03,
-    "tokens_in_m": 133.47,
-    "tokens_out_m": 5.99,
-    "agent_hours": 13.35
+    "llm_cost_usd": 14.07,
+    "tokens_in_m": 133.91,
+    "tokens_out_m": 6.03,
+    "agent_hours": 13.5
   },
   "modal": {
-    "spent_usd": 5.67,
+    "spent_usd": 5.89,
     "cap_usd": 58.0,
-    "jobs": 52,
-    "gpu_minutes": 162.1
+    "jobs": 53,
+    "gpu_minutes": 168.3
   },
   "system": {
     "internal_ssd_free_gb": 4.32,
@@ -65,20 +65,20 @@
   },
   "best_table": {
     "run": "table_p1_b4",
-    "commit": "782570e",
-    "round": 1,
-    "model": "deepseek-v4-1-flash-1017",
-    "score": 1291921062987.8445,
-    "cost_usd": 0.1125,
-    "time": 1798375139.701,
+    "commit": "f103883",
+    "round": 2,
+    "model": "mistral-5-0-flash",
+    "score": 1199525075662.2595,
+    "cost_usd": 0.0431,
+    "time": 1798376485.776,
     "metrics": {
-      "error_1": 7.8e-05,
-      "error_2": 0.022918,
-      "E_gap": 413.095415,
-      "Lambda": 1308.608,
-      "lambda_eff": 954.2074,
+      "error_1": 7.9e-05,
+      "error_2": 0.021994,
+      "E_gap": 573.054943,
+      "Lambda": 1408.36,
+      "lambda_eff": 1133.9065,
       "T_prep": 8939.0,
-      "proj_score": 42100000000.0,
+      "proj_score": 50100000000.0,
       "shape": [
         11,
         140,
@@ -321,6 +321,31 @@
         ],
         "feasible": false
       }
+    },
+    {
+      "run": "table_p1_b4",
+      "commit": "f103883",
+      "round": 2,
+      "model": "mistral-5-0-flash",
+      "score": 1199525075662.2595,
+      "cost_usd": 0.0431,
+      "time": 1798376485.776,
+      "metrics": {
+        "error_1": 7.9e-05,
+        "error_2": 0.021994,
+        "E_gap": 573.054943,
+        "Lambda": 1408.36,
+        "lambda_eff": 1133.9065,
+        "T_prep": 8939.0,
+        "proj_score": 50100000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          15
+        ],
+        "feasible": false
+      }
     }
   ],
   "runs": [
@@ -440,17 +465,17 @@
       "name": "table_p1_b4",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 10,
+      "proposals": 11,
       "budget": 32,
       "round": 2,
       "rounds_total": 4,
-      "accepted": 1,
-      "scored": 6,
+      "accepted": 2,
+      "scored": 7,
       "invalid": 0,
       "empty": 4,
-      "cost_usd": 0.847,
-      "best_score": 1291921062987.8445,
-      "last_time": 1798376074.4
+      "cost_usd": 0.891,
+      "best_score": 1199525075662.2595,
+      "last_time": 1798376485.776
     }
   ],
   "models": [
@@ -478,14 +503,14 @@
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 23,
-      "accepted": 5,
+      "proposals": 24,
+      "accepted": 6,
       "rejected": 6,
       "invalid": 3,
       "empty": 9,
-      "cost_usd": 1.574,
-      "usd_per_prop": 0.0684,
-      "tokens_m": 24.19
+      "cost_usd": 1.617,
+      "usd_per_prop": 0.0674,
+      "tokens_m": 24.66
     },
     {
       "model": "muse-wonder-1.0",
@@ -511,6 +536,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 11,
+      "round": 2,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "accepted",
+      "score": 1199525075662.2595,
+      "cost_usd": 0.0431,
+      "time": 1798376485.776,
+      "summary": "Let me benchmark JAX CPU step time, then run a local stage-1 to get a realistic (U,w) for damage measurement.",
+      "metrics": {
+        "error_1": 7.9e-05,
+        "error_2": 0.021994,
+        "E_gap": 573.054943,
+        "Lambda": 1408.36,
+        "lambda_eff": 1133.9065,
+        "T_prep": 8939.0,
+        "proj_score": 50100000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          15
+        ],
+        "feasible": false
+      }
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -882,35 +936,6 @@
           140,
           52,
           14
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b3b",
-      "loop": "Loop A",
-      "n": 13,
-      "round": 2,
-      "agent": "agent1",
-      "model": "mistral-5-0-flash",
-      "status": "rejected",
-      "score": 35113920968624.086,
-      "cost_usd": 0.1076,
-      "time": 1798367844.464,
-      "summary": "Let me take a more pragmatic approach. The original fit.py's ALS+CG core is known to work (e2=0.152). Let me integrate that with GPU-residen",
-      "metrics": {
-        "error_1": 0.269167,
-        "error_2": 0.11197,
-        "E_gap": 335.608466,
-        "Lambda": 1351.966,
-        "lambda_eff": 891.5322,
-        "T_prep": 5990.0,
-        "proj_score": 26800000000.0,
-        "shape": [
-          9,
-          127,
-          45,
-          10
         ],
         "feasible": false
       }
