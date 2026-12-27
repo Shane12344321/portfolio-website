@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T13:14:20Z",
-  "updated_epoch": 1798377260,
+  "updated_at": "2026-12-27T13:18:22Z",
+  "updated_epoch": 1798377502,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -44,20 +44,20 @@
     }
   },
   "totals": {
-    "proposals": 125,
-    "accepted": 14,
-    "scored": 50,
+    "proposals": 126,
+    "accepted": 15,
+    "scored": 51,
     "empty": 56,
-    "llm_cost_usd": 14.18,
-    "tokens_in_m": 134.96,
-    "tokens_out_m": 6.11,
-    "agent_hours": 13.65
+    "llm_cost_usd": 14.2,
+    "tokens_in_m": 136.25,
+    "tokens_out_m": 6.13,
+    "agent_hours": 13.81
   },
   "modal": {
-    "spent_usd": 6.11,
+    "spent_usd": 6.42,
     "cap_usd": 58.0,
-    "jobs": 54,
-    "gpu_minutes": 174.6
+    "jobs": 55,
+    "gpu_minutes": 183.5
   },
   "system": {
     "internal_ssd_free_gb": 4.32,
@@ -65,25 +65,25 @@
   },
   "best_table": {
     "run": "table_p1_b4",
-    "commit": "d9e21bd",
+    "commit": "df894c1",
     "round": 2,
-    "model": "deepseek-v4-1-flash-1017",
-    "score": 1175877325873.5007,
-    "cost_usd": 0.1096,
-    "time": 1798376888.86,
+    "model": "muse-ember-1.1",
+    "score": 1105609611091.3457,
+    "cost_usd": 0.0156,
+    "time": 1798377457.68,
     "metrics": {
-      "error_1": 8e-05,
-      "error_2": 0.021758,
-      "E_gap": 395.922161,
-      "Lambda": 1258.103,
-      "lambda_eff": 916.2243,
-      "T_prep": 8939.0,
-      "proj_score": 40500000000.0,
+      "error_1": 0.000134,
+      "error_2": 0.021055,
+      "E_gap": 383.535442,
+      "Lambda": 1174.637,
+      "lambda_eff": 868.2916,
+      "T_prep": 8639.0,
+      "proj_score": 37900000000.0,
       "shape": [
         11,
         140,
         52,
-        15
+        14
       ],
       "feasible": false
     }
@@ -371,6 +371,31 @@
         ],
         "feasible": false
       }
+    },
+    {
+      "run": "table_p1_b4",
+      "commit": "df894c1",
+      "round": 2,
+      "model": "muse-ember-1.1",
+      "score": 1105609611091.3457,
+      "cost_usd": 0.0156,
+      "time": 1798377457.68,
+      "metrics": {
+        "error_1": 0.000134,
+        "error_2": 0.021055,
+        "E_gap": 383.535442,
+        "Lambda": 1174.637,
+        "lambda_eff": 868.2916,
+        "T_prep": 8639.0,
+        "proj_score": 37900000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
     }
   ],
   "runs": [
@@ -490,17 +515,17 @@
       "name": "table_p1_b4",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 12,
+      "proposals": 13,
       "budget": 32,
       "round": 2,
       "rounds_total": 4,
-      "accepted": 3,
-      "scored": 8,
+      "accepted": 4,
+      "scored": 9,
       "invalid": 0,
       "empty": 4,
-      "cost_usd": 1.0,
-      "best_score": 1175877325873.5007,
-      "last_time": 1798376888.86
+      "cost_usd": 1.016,
+      "best_score": 1105609611091.3457,
+      "last_time": 1798377457.68
     }
   ],
   "models": [
@@ -517,14 +542,14 @@
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 30,
-      "accepted": 2,
+      "proposals": 31,
+      "accepted": 3,
       "rejected": 6,
       "invalid": 5,
       "empty": 17,
-      "cost_usd": 0.859,
-      "usd_per_prop": 0.0286,
-      "tokens_m": 24.78
+      "cost_usd": 0.874,
+      "usd_per_prop": 0.0282,
+      "tokens_m": 26.09
     },
     {
       "model": "mistral-5-0-flash",
@@ -561,6 +586,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 13,
+      "round": 2,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "accepted",
+      "score": 1105609611091.3457,
+      "cost_usd": 0.0156,
+      "time": 1798377457.68,
+      "summary": "All judged quantities recompute identically from emitted arrays (e2 and err\u2081 exact, \u039b exact, U_dec exact). Running a short-budget full pipel",
+      "metrics": {
+        "error_1": 0.000134,
+        "error_2": 0.021055,
+        "E_gap": 383.535442,
+        "Lambda": 1174.637,
+        "lambda_eff": 868.2916,
+        "T_prep": 8639.0,
+        "proj_score": 37900000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -945,22 +999,6 @@
       "cost_usd": 0.1054,
       "time": 1798368451.328,
       "summary": "Now I have the key structural insights. Let me write the new `fit.py` with a GPU-resident optimizer, exact core solves, one-body flattening,",
-      "metrics": {
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b3b",
-      "loop": "Loop A",
-      "n": 15,
-      "round": 2,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "invalid",
-      "score": null,
-      "cost_usd": 0.1233,
-      "time": 1798368384.237,
-      "summary": "Now let me write the new fit.py with the Stage-2 one-body optimizer (the guaranteed win).",
       "metrics": {
         "feasible": false
       }
