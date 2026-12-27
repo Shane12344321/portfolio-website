@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T22:41:46Z",
-  "updated_epoch": 1798411307,
+  "updated_at": "2026-12-27T22:48:47Z",
+  "updated_epoch": 1798411727,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -14,18 +14,7 @@
     ],
     "public_frontier_lambda_eff": 46.86
   },
-  "active_runs": [
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A (Table)",
-      "status": "running"
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A (Table)",
-      "status": "running"
-    }
-  ],
+  "active_runs": [],
   "steering": {
     "phase": "Stage 3: 738.6M verified official score! Overnight swarm running from 8-bit champion",
     "headline": "Major breakthrough: Astra 6.3 cracked 8-bit precision and paired with Sonnet 5.6's circuit compiler for a 738.6M verified official score (4.54x better than Google's baseline, only 3.03x from the 243.7M frontier). The 4-agent swarm is now running overnight to push it even lower.",
@@ -49,14 +38,14 @@
     }
   },
   "totals": {
-    "proposals": 178,
+    "proposals": 182,
     "accepted": 21,
     "scored": 58,
-    "empty": 97,
+    "empty": 101,
     "llm_cost_usd": 16.16,
     "tokens_in_m": 168.39,
     "tokens_out_m": 7.42,
-    "agent_hours": 23.86
+    "agent_hours": 24.23
   },
   "modal": {
     "spent_usd": 9.58,
@@ -65,7 +54,7 @@
     "gpu_minutes": 273.8
   },
   "system": {
-    "internal_ssd_free_gb": 4.22,
+    "internal_ssd_free_gb": 4.23,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -500,52 +489,52 @@
     {
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
-      "active": true,
-      "proposals": 44,
+      "active": false,
+      "proposals": 48,
       "budget": 48,
       "round": 6,
       "rounds_total": 6,
       "accepted": 4,
       "scored": 5,
       "invalid": 3,
-      "empty": 36,
+      "empty": 40,
       "cost_usd": 1.27,
       "best_score": 962190364.4398329,
-      "last_time": 1798411265.464
+      "last_time": 1798411594.218
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 81,
+      "proposals": 83,
       "accepted": 10,
       "rejected": 20,
       "invalid": 11,
-      "empty": 40,
+      "empty": 42,
       "cost_usd": 7.148,
-      "usd_per_prop": 0.0883,
+      "usd_per_prop": 0.0861,
       "tokens_m": 103.21
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 44,
+      "proposals": 45,
       "accepted": 4,
       "rejected": 7,
       "invalid": 5,
-      "empty": 28,
+      "empty": 29,
       "cost_usd": 1.012,
-      "usd_per_prop": 0.023,
+      "usd_per_prop": 0.0225,
       "tokens_m": 30.84
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 37,
+      "proposals": 38,
       "accepted": 7,
       "rejected": 6,
       "invalid": 4,
-      "empty": 20,
+      "empty": 21,
       "cost_usd": 2.185,
-      "usd_per_prop": 0.0591,
+      "usd_per_prop": 0.0575,
       "tokens_m": 33.93
     },
     {
@@ -572,6 +561,62 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 48,
+      "round": 6,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798411594.218,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 47,
+      "round": 6,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798411591.016,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 46,
+      "round": 6,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798411575.469,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 45,
+      "round": 6,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798411545.663,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -784,92 +829,6 @@
         ],
         "feasible": true
       }
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 30,
-      "round": 4,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "accepted",
-      "score": 962190364.4398329,
-      "cost_usd": 0.1195,
-      "time": 1798409297.958,
-      "summary": "Now let me add the new stages (free gauge polish, prune/settle, and the row squeeze loop)",
-      "metrics": {
-        "error_1": 0.005351,
-        "error_2": 0.019948,
-        "E_gap": 3.91515,
-        "Lambda": 412.065,
-        "lambda_eff": 56.668,
-        "T_prep": 16742.0,
-        "proj_score": 962000000.0,
-        "shape": [
-          1,
-          591,
-          344,
-          8
-        ],
-        "feasible": true
-      }
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 29,
-      "round": 4,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "rejected",
-      "score": 975349652.368812,
-      "cost_usd": 0.0082,
-      "time": 1798409009.46,
-      "summary": "Extended the prune loop in `tighten()` (graduated peel steps until the deadline, plus a deep 160-iteration polish) and added a Lambda-target",
-      "metrics": {
-        "error_1": 0.005159,
-        "error_2": 0.019943,
-        "E_gap": 3.91515,
-        "Lambda": 408.992,
-        "lambda_eff": 56.4553,
-        "T_prep": 16905.0,
-        "proj_score": 975000000.0,
-        "shape": [
-          1,
-          607,
-          339,
-          8
-        ],
-        "feasible": true
-      }
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 28,
-      "round": 4,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0789,
-      "time": 1798408536.686,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 27,
-      "round": 4,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.009,
-      "time": 1798408536.647,
-      "summary": "",
-      "metrics": {}
     }
   ]
 }
