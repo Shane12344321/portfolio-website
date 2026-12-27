@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T17:33:19Z",
-  "updated_epoch": 1798392799,
+  "updated_at": "2026-12-27T17:35:21Z",
+  "updated_epoch": 1798392921,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,17 +16,17 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Stage 3: XHigh frontier optimizer pushing past 1B toward 243.7M",
-    "headline": "Handoff complete: our first subagent uncovered a major qubit cliff at 8-bit precision (cutting qubits nearly in half) and solved 1-body accuracy at 8 bits. A high-effort (XHigh) optimizer is now exploiting that cliff on Modal A100.",
+    "phase": "Stage 3: Root-cause cracked (83.3% rounding error isolated) \u2014 ready for Astra 6.3",
+    "headline": "XHigh completed Run #5 ($0.29 GPU): landed our first passing multi-group solutions (Lambda down to 365.6) and uncovered why 7/8-bit rounding stalled \u2014 83.3% of all rounding error comes from one diagonal-cross term. Handing this exact diagnosis to Astra 6.3 now.",
     "next_steps": [
-      "XHigh subagent targets the 8-bit qubit cliff and multi-group geometry to break under 500M (toward the 243.7M public frontier).",
-      "Verify every major table breakthrough end-to-end with Sonnet 5.6's circuit compiler.",
-      "Pause at the next phase gate once we break under 500M / approach 243.7M.",
+      "Astra 6.3 designs the next leap eliminating the 83.3% diagonal-cross rounding amplification at 7/8-bit precision.",
+      "Verify Astra 6.3's new fit.py on Modal A100 and end-to-end with Sonnet 5.6's circuit compiler (targeting < 400M -> < 243.7M).",
+      "Push past the 243.7M public frontier into prize territory (< 200M).",
       "Package and submit our first official Kaggle benchmark ahead of the Jan 13 merger deadline."
     ],
     "blockers": [
-      "Single-group (R=1) tables suffer high condition numbers at 8-bit precision; XHigh is exploring multi-group shapes where 8-bit rounding error is ~100x smaller.",
-      "Mac internal SSD stays around ~4.3 GB free, so all work stays strictly on the external drive."
+      "83.3% of 7/8-bit rounding error came from mixing the huge Coulomb diagonal block across all groups; isolating it algebraically is the active breakthrough target.",
+      "Mac internal SSD stays healthy (~5.9 GB free); all work stays strictly on the external drive."
     ],
     "qrom_champion": {
       "TQ": 20655390.0,
@@ -54,7 +54,7 @@
     "gpu_minutes": 251.1
   },
   "system": {
-    "internal_ssd_free_gb": 5.85,
+    "internal_ssd_free_gb": 5.86,
     "external_ssd_free_gb": 149.1
   },
   "best_table": {
