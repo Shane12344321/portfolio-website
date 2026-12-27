@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T13:37:22Z",
-  "updated_epoch": 1798378642,
+  "updated_at": "2026-12-27T13:39:50Z",
+  "updated_epoch": 1798378790,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -44,14 +44,14 @@
     }
   },
   "totals": {
-    "proposals": 129,
+    "proposals": 130,
     "accepted": 17,
     "scored": 53,
-    "empty": 56,
-    "llm_cost_usd": 14.52,
-    "tokens_in_m": 143.75,
-    "tokens_out_m": 6.26,
-    "agent_hours": 14.24
+    "empty": 57,
+    "llm_cost_usd": 14.53,
+    "tokens_in_m": 144.44,
+    "tokens_out_m": 6.28,
+    "agent_hours": 14.28
   },
   "modal": {
     "spent_usd": 7.08,
@@ -430,17 +430,17 @@
       "name": "table_p1_b4",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 16,
+      "proposals": 17,
       "budget": 32,
       "round": 3,
       "rounds_total": 4,
       "accepted": 6,
       "scored": 11,
       "invalid": 1,
-      "empty": 4,
-      "cost_usd": 1.344,
+      "empty": 5,
+      "cost_usd": 1.355,
       "best_score": 55077377594.70691,
-      "last_time": 1798378638.308
+      "last_time": 1798378789.097
     }
   ],
   "models": [
@@ -457,14 +457,14 @@
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 31,
+      "proposals": 32,
       "accepted": 3,
       "rejected": 6,
       "invalid": 5,
-      "empty": 17,
-      "cost_usd": 0.874,
-      "usd_per_prop": 0.0282,
-      "tokens_m": 26.09
+      "empty": 18,
+      "cost_usd": 0.885,
+      "usd_per_prop": 0.0277,
+      "tokens_m": 26.79
     },
     {
       "model": "mistral-5-0-flash",
@@ -501,6 +501,20 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 17,
+      "round": 3,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0106,
+      "time": 1798378789.097,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -910,35 +924,6 @@
         "lambda_eff": 2339.9487,
         "T_prep": 8639.0,
         "proj_score": 102000000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          14
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b3b",
-      "loop": "Loop A",
-      "n": 19,
-      "round": 3,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "accepted",
-      "score": 2677033100470.804,
-      "cost_usd": 0.0794,
-      "time": 1798369255.361,
-      "summary": "Greedy deflation already beats direct quantisation (0.0247 vs 0.0377 at brot=14). The Gauss-Seidel sweep had a sign bug \u2014 fixing it in the P",
-      "metrics": {
-        "error_1": 0.036769,
-        "error_2": 0.019622,
-        "E_gap": 2336.412741,
-        "Lambda": 2383.612,
-        "lambda_eff": 2383.1446,
-        "T_prep": 8639.0,
-        "proj_score": 104000000000.0,
         "shape": [
           11,
           140,
