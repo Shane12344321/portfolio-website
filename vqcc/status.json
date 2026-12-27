@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T22:02:06Z",
-  "updated_epoch": 1798408926,
+  "updated_at": "2026-12-27T22:04:08Z",
+  "updated_epoch": 1798409048,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,20 +49,20 @@
     }
   },
   "totals": {
-    "proposals": 162,
+    "proposals": 163,
     "accepted": 19,
-    "scored": 55,
+    "scored": 56,
     "empty": 85,
-    "llm_cost_usd": 15.76,
-    "tokens_in_m": 160.78,
-    "tokens_out_m": 7.19,
-    "agent_hours": 21.98
+    "llm_cost_usd": 15.77,
+    "tokens_in_m": 161.22,
+    "tokens_out_m": 7.21,
+    "agent_hours": 22.06
   },
   "modal": {
-    "spent_usd": 9.23,
+    "spent_usd": 9.32,
     "cap_usd": 58.0,
-    "jobs": 72,
-    "gpu_minutes": 263.7
+    "jobs": 73,
+    "gpu_minutes": 266.4
   },
   "system": {
     "internal_ssd_free_gb": 4.14,
@@ -476,17 +476,17 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 28,
+      "proposals": 29,
       "budget": 48,
       "round": 4,
       "rounds_total": 6,
       "accepted": 2,
-      "scored": 2,
+      "scored": 3,
       "invalid": 2,
       "empty": 24,
-      "cost_usd": 0.876,
+      "cost_usd": 0.885,
       "best_score": 974709507.4756696,
-      "last_time": 1798408536.686
+      "last_time": 1798409009.46
     }
   ],
   "models": [
@@ -503,14 +503,14 @@
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 40,
+      "proposals": 41,
       "accepted": 4,
-      "rejected": 6,
+      "rejected": 7,
       "invalid": 5,
       "empty": 25,
-      "cost_usd": 0.987,
-      "usd_per_prop": 0.0247,
-      "tokens_m": 29.95
+      "cost_usd": 0.996,
+      "usd_per_prop": 0.0243,
+      "tokens_m": 30.41
     },
     {
       "model": "mistral-5-0-flash",
@@ -547,6 +547,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 29,
+      "round": 4,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "rejected",
+      "score": 975349652.368812,
+      "cost_usd": 0.0082,
+      "time": 1798409009.46,
+      "summary": "Extended the prune loop in `tighten()` (graduated peel steps until the deadline, plus a deep 160-iteration polish) and added a Lambda-target",
+      "metrics": {
+        "error_1": 0.005159,
+        "error_2": 0.019943,
+        "E_gap": 3.91515,
+        "Lambda": 408.992,
+        "lambda_eff": 56.4553,
+        "T_prep": 16905.0,
+        "proj_score": 975000000.0,
+        "shape": [
+          1,
+          607,
+          339,
+          8
+        ],
+        "feasible": true
+      }
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -814,20 +843,6 @@
       "score": null,
       "cost_usd": 0.0051,
       "time": 1798405936.733,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 11,
-      "round": 2,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0034,
-      "time": 1798405936.71,
       "summary": "",
       "metrics": {}
     }
