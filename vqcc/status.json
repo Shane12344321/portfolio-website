@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T17:59:38Z",
-  "updated_epoch": 1798394378,
+  "updated_at": "2026-12-27T18:01:40Z",
+  "updated_epoch": 1798394500,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,17 +16,17 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Stage 3: Root-cause cracked (83.3% rounding error isolated) \u2014 ready for Astra 6.3",
-    "headline": "XHigh completed Run #5 ($0.29 GPU): landed our first passing multi-group solutions (Lambda down to 365.6) and uncovered why 7/8-bit rounding stalled \u2014 83.3% of all rounding error comes from one diagonal-cross term. Handing this exact diagnosis to Astra 6.3 now.",
+    "phase": "Stage 3: Ready for Astra 6.3 \u2014 8-bit error down to 0.0248 (4.8 mHa from PASS)",
+    "headline": "XHigh finished Run #6 ($0.18 GPU): pinning the 76 canonical basis vectors slashed diagonal-cross rounding error by 12x, bringing 8-bit accuracy down to 0.0248 (just 4.8 mHa from passing!). Handing the full 6-run dataset to Astra 6.3 now.",
     "next_steps": [
-      "Astra 6.3 designs the next leap eliminating the 83.3% diagonal-cross rounding amplification at 7/8-bit precision.",
-      "Verify Astra 6.3's new fit.py on Modal A100 and end-to-end with Sonnet 5.6's circuit compiler (targeting < 400M -> < 243.7M).",
-      "Push past the 243.7M public frontier into prize territory (< 200M).",
+      "Astra 6.3 designs the next breakthrough to cross 0.020 at 8-bit / 7-bit precision (targeting < 500M -> < 243.7M).",
+      "Verify Astra 6.3's new fit.py on Modal A100 and end-to-end with Sonnet 5.6's circuit compiler.",
+      "Launch the overnight autonomous VibeAgent swarm on top of Astra 6.3's new clean architecture.",
       "Package and submit our first official Kaggle benchmark ahead of the Jan 13 merger deadline."
     ],
     "blockers": [
-      "83.3% of 7/8-bit rounding error came from mixing the huge Coulomb diagonal block across all groups; isolating it algebraically is the active breakthrough target.",
-      "Mac internal SSD stays healthy (~5.9 GB free); all work stays strictly on the external drive."
+      "8-bit accuracy is now at 0.0248 (down from 0.207, just 0.0048 away from the 0.020 target); breaking past that final gap unlocks a ~2x qubit cliff.",
+      "All work stays strictly on the external drive (Mac internal SSD steady at ~5.9 GB free)."
     ],
     "qrom_champion": {
       "TQ": 20655390.0,
@@ -54,7 +54,7 @@
     "gpu_minutes": 256.4
   },
   "system": {
-    "internal_ssd_free_gb": 5.83,
+    "internal_ssd_free_gb": 5.82,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
