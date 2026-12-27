@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T19:42:53Z",
-  "updated_epoch": 1798400574,
+  "updated_at": "2026-12-27T21:14:11Z",
+  "updated_epoch": 1798406051,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 138,
+    "proposals": 146,
     "accepted": 17,
     "scored": 53,
-    "empty": 65,
-    "llm_cost_usd": 14.92,
-    "tokens_in_m": 150.04,
-    "tokens_out_m": 6.54,
-    "agent_hours": 17.03
+    "empty": 72,
+    "llm_cost_usd": 15.05,
+    "tokens_in_m": 151.17,
+    "tokens_out_m": 6.66,
+    "agent_hours": 19.75
   },
   "modal": {
     "spent_usd": 9.03,
@@ -65,7 +65,7 @@
     "gpu_minutes": 257.9
   },
   "system": {
-    "internal_ssd_free_gb": 4.42,
+    "internal_ssd_free_gb": 4.43,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -451,52 +451,52 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 4,
+      "proposals": 12,
       "budget": 48,
-      "round": 1,
+      "round": 2,
       "rounds_total": 6,
       "accepted": 0,
       "scored": 0,
-      "invalid": 0,
-      "empty": 4,
-      "cost_usd": 0.03,
+      "invalid": 1,
+      "empty": 11,
+      "cost_usd": 0.165,
       "best_score": null,
-      "last_time": 1798399809.77
+      "last_time": 1798405936.733
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 61,
+      "proposals": 65,
       "accepted": 7,
       "rejected": 20,
-      "invalid": 9,
-      "empty": 25,
-      "cost_usd": 6.378,
-      "usd_per_prop": 0.1046,
-      "tokens_m": 92.36
+      "invalid": 10,
+      "empty": 28,
+      "cost_usd": 6.464,
+      "usd_per_prop": 0.0995,
+      "tokens_m": 93.06
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 34,
+      "proposals": 36,
       "accepted": 3,
       "rejected": 6,
       "invalid": 5,
-      "empty": 20,
-      "cost_usd": 0.902,
-      "usd_per_prop": 0.0265,
-      "tokens_m": 28.32
+      "empty": 22,
+      "cost_usd": 0.921,
+      "usd_per_prop": 0.0256,
+      "tokens_m": 28.44
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 27,
+      "proposals": 29,
       "accepted": 7,
       "rejected": 6,
       "invalid": 3,
-      "empty": 11,
-      "cost_usd": 1.827,
-      "usd_per_prop": 0.0677,
-      "tokens_m": 28.09
+      "empty": 13,
+      "cost_usd": 1.856,
+      "usd_per_prop": 0.064,
+      "tokens_m": 28.51
     },
     {
       "model": "muse-wonder-1.0",
@@ -522,6 +522,120 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 12,
+      "round": 2,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0051,
+      "time": 1798405936.733,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 11,
+      "round": 2,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0034,
+      "time": 1798405936.71,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 10,
+      "round": 2,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.004,
+      "time": 1798405897.834,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 9,
+      "round": 2,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798405780.012,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 8,
+      "round": 1,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "invalid",
+      "score": null,
+      "cost_usd": 0.0448,
+      "time": 1798404537.806,
+      "summary": "Now let me build a temporary mock harness to end-to-end test the code paths (no real data used, all synthetic inside my worktree).",
+      "metrics": {
+        "feasible": false
+      }
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 7,
+      "round": 1,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0183,
+      "time": 1798401607.82,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 6,
+      "round": 1,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0346,
+      "time": 1798400581.782,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 5,
+      "round": 1,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0238,
+      "time": 1798400581.729,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -661,221 +775,6 @@
       "time": 1798378638.307,
       "summary": "Judge-side recomputation from the file matches the internal log exactly. Now fixing the stage-2 deadline guarantee and step caps",
       "metrics": {
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 15,
-      "round": 2,
-      "agent": "agent1",
-      "model": "mistral-5-0-flash",
-      "status": "accepted",
-      "score": 1163831106767.5898,
-      "cost_usd": 0.1189,
-      "time": 1798378293.896,
-      "summary": "diag3 exited without writing the log \u2014 checking its output for errors",
-      "metrics": {
-        "error_1": 2e-06,
-        "error_2": 0.021637,
-        "E_gap": 466.370994,
-        "Lambda": 1315.982,
-        "lambda_eff": 1004.9725,
-        "T_prep": 9903.0,
-        "proj_score": 82200000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          20
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 14,
-      "round": 2,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "accepted",
-      "score": 55077377594.70691,
-      "cost_usd": 0.1118,
-      "time": 1798377852.07,
-      "summary": "The audit reproduces all judged metrics exactly (independent einsum formulation), and the npz contract holds. One real issue surfaced: the b",
-      "metrics": {
-        "error_1": 8e-06,
-        "error_2": 0.019048,
-        "E_gap": 372.462314,
-        "Lambda": 816.578,
-        "lambda_eff": 685.2453,
-        "T_prep": 9303.0,
-        "proj_score": 55100000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          18
-        ],
-        "feasible": true
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 13,
-      "round": 2,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "accepted",
-      "score": 1105609611091.3457,
-      "cost_usd": 0.0156,
-      "time": 1798377457.68,
-      "summary": "All judged quantities recompute identically from emitted arrays (e2 and err\u2081 exact, \u039b exact, U_dec exact). Running a short-budget full pipel",
-      "metrics": {
-        "error_1": 0.000134,
-        "error_2": 0.021055,
-        "E_gap": 383.535442,
-        "Lambda": 1174.637,
-        "lambda_eff": 868.2916,
-        "T_prep": 8639.0,
-        "proj_score": 37900000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          14
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 12,
-      "round": 2,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "accepted",
-      "score": 1175877325873.5007,
-      "cost_usd": 0.1096,
-      "time": 1798376888.86,
-      "summary": "I have numpy/jax available in the local venv, which lets me test mechanics with synthetic data. Let me set up a test harness first to probe ",
-      "metrics": {
-        "error_1": 8e-05,
-        "error_2": 0.021758,
-        "E_gap": 395.922161,
-        "Lambda": 1258.103,
-        "lambda_eff": 916.2243,
-        "T_prep": 8939.0,
-        "proj_score": 40500000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          15
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 11,
-      "round": 2,
-      "agent": "agent1",
-      "model": "mistral-5-0-flash",
-      "status": "accepted",
-      "score": 1199525075662.2595,
-      "cost_usd": 0.0431,
-      "time": 1798376485.776,
-      "summary": "Let me benchmark JAX CPU step time, then run a local stage-1 to get a realistic (U,w) for damage measurement.",
-      "metrics": {
-        "error_1": 7.9e-05,
-        "error_2": 0.021994,
-        "E_gap": 573.054943,
-        "Lambda": 1408.36,
-        "lambda_eff": 1133.9065,
-        "T_prep": 8939.0,
-        "proj_score": 50100000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          15
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 10,
-      "round": 2,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "rejected",
-      "score": 1.1493570513958692e+25,
-      "cost_usd": 0.149,
-      "time": 1798376074.4,
-      "summary": "Now let me build a synthetic test harness in `/tmp` (outside the worktree) to validate the algebra and the pipeline end to end.",
-      "metrics": {
-        "error_1": 0.402027,
-        "error_2": 114935705082.91026,
-        "E_gap": -559.131303,
-        "Lambda": 22528102324677.81,
-        "T_prep": 8639.0,
-        "shape": [
-          11,
-          140,
-          52,
-          14
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 9,
-      "round": 2,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.018,
-      "time": 1798375405.921,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 8,
-      "round": 1,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "accepted",
-      "score": 1291921062987.8445,
-      "cost_usd": 0.1125,
-      "time": 1798375139.701,
-      "summary": "Changed `fit.py` to fit the full one-body operator `A` (not just its deviatoric part) along a closed-form ridge path, with exact `error_1`/`",
-      "metrics": {
-        "error_1": 7.8e-05,
-        "error_2": 0.022918,
-        "E_gap": 413.095415,
-        "Lambda": 1308.608,
-        "lambda_eff": 954.2074,
-        "T_prep": 8939.0,
-        "proj_score": 42100000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          15
-        ],
         "feasible": false
       }
     }
