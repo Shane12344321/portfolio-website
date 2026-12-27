@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T12:48:02Z",
-  "updated_epoch": 1798375682,
+  "updated_at": "2026-12-27T12:49:52Z",
+  "updated_epoch": 1798375793,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -22,17 +22,17 @@
     }
   ],
   "steering": {
-    "phase": "Phase 1 \u2014 Crossing Full Feasibility & Scaling QROAM",
-    "headline": "Sonnet 5.6 broke Loop B on shot 1 (68.06M -> 64.23M, PASS all salts); Loop A hit error_1=0.000078 Ha and error_2=0.0196 Ha",
+    "phase": "Stage 1: Getting our first valid solution",
+    "headline": "The circuit compiler just beat the baseline on its first try (-5.6%). The chemistry optimizer has passed both accuracy checks separately and is now combining them into one valid submission.",
     "next_steps": [
-      "Cross error_1 <= 0.020 and error_2 <= 0.020 together in Loop A Batch 4 (Round 2 active)",
-      "Compress lambda_eff (954 -> < 46.86) and shrink (R, B, C, brot) past public frontier (9, 127, 45, 7)",
-      "Push Loop B further with Select-Swap QROAM (especially huge gains once targeting Loop A's brot=7 table)",
-      "Pack and validate first prize-eligible from-source Kaggle submission ahead of Jan 13 merger deadline"
+      "Pass both chemistry accuracy checks in the same run (active right now in Batch 4).",
+      "Shrink the valid chemistry solution so it uses fewer quantum operations and matches the public leaderboard frontier.",
+      "Run the swarm on our improved circuit compiler to push circuit cost even lower.",
+      "Package and test our first official Kaggle submission ahead of the Jan 13 team-merger deadline."
     ],
     "blockers": [
-      "Internal Mac SSD (/) headroom (~3.6-4.4 GB free) limits us to 1 active 4-agent loop at a time",
-      "Loop A has passed error_1 (0.000078) and error_2 (0.0196) in separate commits; combining both in one feasible run is active in Batch 4"
+      "Your Mac's internal drive only has ~4 GB free, so we run one swarm loop at a time instead of two in parallel.",
+      "The chemistry optimizer has beaten each accuracy check on its own, but hasn't passed both in the exact same run yet."
     ],
     "qrom_champion": {
       "TQ": 64232714.0,
@@ -40,7 +40,7 @@
       "angles_toffoli": 72810.0,
       "Q": 742,
       "model": "claude-sonnet-5.6",
-      "note": "First-shot zero-tool consult PASS across all randomized salts (-5.6% TQ vs baseline, 1.29s build)"
+      "note": "Beat the 68.06M baseline by 5.6% on the first try and passed all correctness tests"
     }
   },
   "totals": {
@@ -94,7 +94,7 @@
     "angles_toffoli": 72810.0,
     "Q": 742,
     "model": "claude-sonnet-5.6",
-    "note": "First-shot zero-tool consult PASS across all randomized salts (-5.6% TQ vs baseline, 1.29s build)"
+    "note": "Beat the 68.06M baseline by 5.6% on the first try and passed all correctness tests"
   },
   "table_milestones": [
     {
