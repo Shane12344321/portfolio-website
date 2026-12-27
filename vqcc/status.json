@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T13:18:22Z",
-  "updated_epoch": 1798377502,
+  "updated_at": "2026-12-27T13:24:25Z",
+  "updated_epoch": 1798377865,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -44,48 +44,48 @@
     }
   },
   "totals": {
-    "proposals": 126,
-    "accepted": 15,
-    "scored": 51,
+    "proposals": 127,
+    "accepted": 16,
+    "scored": 52,
     "empty": 56,
-    "llm_cost_usd": 14.2,
-    "tokens_in_m": 136.25,
-    "tokens_out_m": 6.13,
-    "agent_hours": 13.81
+    "llm_cost_usd": 14.31,
+    "tokens_in_m": 139.69,
+    "tokens_out_m": 6.16,
+    "agent_hours": 13.94
   },
   "modal": {
-    "spent_usd": 6.42,
+    "spent_usd": 6.64,
     "cap_usd": 58.0,
-    "jobs": 55,
-    "gpu_minutes": 183.5
+    "jobs": 56,
+    "gpu_minutes": 189.8
   },
   "system": {
-    "internal_ssd_free_gb": 4.32,
+    "internal_ssd_free_gb": 4.33,
     "external_ssd_free_gb": 149.2
   },
   "best_table": {
     "run": "table_p1_b4",
-    "commit": "df894c1",
+    "commit": "64ecd3a",
     "round": 2,
-    "model": "muse-ember-1.1",
-    "score": 1105609611091.3457,
-    "cost_usd": 0.0156,
-    "time": 1798377457.68,
+    "model": "deepseek-v4-1-flash-1017",
+    "score": 55077377594.70691,
+    "cost_usd": 0.1118,
+    "time": 1798377852.07,
     "metrics": {
-      "error_1": 0.000134,
-      "error_2": 0.021055,
-      "E_gap": 383.535442,
-      "Lambda": 1174.637,
-      "lambda_eff": 868.2916,
-      "T_prep": 8639.0,
-      "proj_score": 37900000000.0,
+      "error_1": 8e-06,
+      "error_2": 0.019048,
+      "E_gap": 372.462314,
+      "Lambda": 816.578,
+      "lambda_eff": 685.2453,
+      "T_prep": 9303.0,
+      "proj_score": 55100000000.0,
       "shape": [
         11,
         140,
         52,
-        14
+        18
       ],
-      "feasible": false
+      "feasible": true
     }
   },
   "best_qrom": {
@@ -396,6 +396,31 @@
         ],
         "feasible": false
       }
+    },
+    {
+      "run": "table_p1_b4",
+      "commit": "64ecd3a",
+      "round": 2,
+      "model": "deepseek-v4-1-flash-1017",
+      "score": 55077377594.70691,
+      "cost_usd": 0.1118,
+      "time": 1798377852.07,
+      "metrics": {
+        "error_1": 8e-06,
+        "error_2": 0.019048,
+        "E_gap": 372.462314,
+        "Lambda": 816.578,
+        "lambda_eff": 685.2453,
+        "T_prep": 9303.0,
+        "proj_score": 55100000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          18
+        ],
+        "feasible": true
+      }
     }
   ],
   "runs": [
@@ -515,30 +540,30 @@
       "name": "table_p1_b4",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 13,
+      "proposals": 14,
       "budget": 32,
       "round": 2,
       "rounds_total": 4,
-      "accepted": 4,
-      "scored": 9,
+      "accepted": 5,
+      "scored": 10,
       "invalid": 0,
       "empty": 4,
-      "cost_usd": 1.016,
-      "best_score": 1105609611091.3457,
-      "last_time": 1798377457.68
+      "cost_usd": 1.128,
+      "best_score": 55077377594.70691,
+      "last_time": 1798377852.07
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 55,
-      "accepted": 6,
+      "proposals": 56,
+      "accepted": 7,
       "rejected": 20,
       "invalid": 8,
       "empty": 21,
-      "cost_usd": 5.895,
-      "usd_per_prop": 0.1072,
-      "tokens_m": 83.81
+      "cost_usd": 6.007,
+      "usd_per_prop": 0.1073,
+      "tokens_m": 87.29
     },
     {
       "model": "muse-ember-1.1",
@@ -586,6 +611,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 14,
+      "round": 2,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "accepted",
+      "score": 55077377594.70691,
+      "cost_usd": 0.1118,
+      "time": 1798377852.07,
+      "summary": "The audit reproduces all judged metrics exactly (independent einsum formulation), and the npz contract holds. One real issue surfaced: the b",
+      "metrics": {
+        "error_1": 8e-06,
+        "error_2": 0.019048,
+        "E_gap": 372.462314,
+        "Lambda": 816.578,
+        "lambda_eff": 685.2453,
+        "T_prep": 9303.0,
+        "proj_score": 55100000000.0,
+        "shape": [
+          11,
+          140,
+          52,
+          18
+        ],
+        "feasible": true
+      }
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -986,22 +1040,6 @@
       "time": 1798368779.545,
       "summary": "",
       "metrics": {}
-    },
-    {
-      "run": "table_p1_b3b",
-      "loop": "Loop A",
-      "n": 16,
-      "round": 2,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "invalid",
-      "score": null,
-      "cost_usd": 0.1054,
-      "time": 1798368451.328,
-      "summary": "Now I have the key structural insights. Let me write the new `fit.py` with a GPU-resident optimizer, exact core solves, one-body flattening,",
-      "metrics": {
-        "feasible": false
-      }
     }
   ]
 }
