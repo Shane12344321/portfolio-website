@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:39:49Z",
-  "updated_epoch": 1798407589,
+  "updated_at": "2026-12-27T21:42:52Z",
+  "updated_epoch": 1798407773,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 156,
+    "proposals": 157,
     "accepted": 18,
     "scored": 54,
     "empty": 81,
-    "llm_cost_usd": 15.49,
-    "tokens_in_m": 158.63,
-    "tokens_out_m": 6.96,
-    "agent_hours": 21.08
+    "llm_cost_usd": 15.54,
+    "tokens_in_m": 159.23,
+    "tokens_out_m": 6.98,
+    "agent_hours": 21.22
   },
   "modal": {
     "spent_usd": 9.1,
@@ -476,30 +476,30 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 22,
+      "proposals": 23,
       "budget": 48,
       "round": 3,
       "rounds_total": 6,
       "accepted": 1,
       "scored": 1,
-      "invalid": 1,
+      "invalid": 2,
       "empty": 20,
-      "cost_usd": 0.6,
+      "cost_usd": 0.652,
       "best_score": 974709507.4756696,
-      "last_time": 1798407557.707
+      "last_time": 1798407603.781
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 70,
+      "proposals": 71,
       "accepted": 8,
       "rejected": 20,
-      "invalid": 10,
+      "invalid": 11,
       "empty": 32,
-      "cost_usd": 6.707,
-      "usd_per_prop": 0.0958,
-      "tokens_m": 97.61
+      "cost_usd": 6.758,
+      "usd_per_prop": 0.0952,
+      "tokens_m": 98.23
     },
     {
       "model": "muse-ember-1.1",
@@ -547,6 +547,22 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 23,
+      "round": 3,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "invalid",
+      "score": null,
+      "cost_usd": 0.0518,
+      "time": 1798407603.781,
+      "summary": "",
+      "metrics": {
+        "feasible": false
+      }
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -799,20 +815,6 @@
       "score": null,
       "cost_usd": 0.0346,
       "time": 1798400581.782,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 5,
-      "round": 1,
-      "agent": "agent1",
-      "model": "mistral-5-0-flash",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0238,
-      "time": 1798400581.729,
       "summary": "",
       "metrics": {}
     }
