@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:35:27Z",
-  "updated_epoch": 1798407327,
+  "updated_at": "2026-12-27T21:39:49Z",
+  "updated_epoch": 1798407589,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 155,
+    "proposals": 156,
     "accepted": 18,
     "scored": 54,
-    "empty": 80,
-    "llm_cost_usd": 15.44,
-    "tokens_in_m": 158.0,
-    "tokens_out_m": 6.95,
-    "agent_hours": 20.93
+    "empty": 81,
+    "llm_cost_usd": 15.49,
+    "tokens_in_m": 158.63,
+    "tokens_out_m": 6.96,
+    "agent_hours": 21.08
   },
   "modal": {
     "spent_usd": 9.1,
@@ -476,17 +476,17 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 21,
+      "proposals": 22,
       "budget": 48,
       "round": 3,
       "rounds_total": 6,
       "accepted": 1,
       "scored": 1,
       "invalid": 1,
-      "empty": 19,
-      "cost_usd": 0.56,
+      "empty": 20,
+      "cost_usd": 0.6,
       "best_score": 974709507.4756696,
-      "last_time": 1798407116.901
+      "last_time": 1798407557.707
     }
   ],
   "models": [
@@ -514,14 +514,14 @@
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 31,
+      "proposals": 32,
       "accepted": 7,
       "rejected": 6,
       "invalid": 3,
-      "empty": 15,
-      "cost_usd": 1.971,
-      "usd_per_prop": 0.0636,
-      "tokens_m": 30.47
+      "empty": 16,
+      "cost_usd": 2.012,
+      "usd_per_prop": 0.0629,
+      "tokens_m": 31.11
     },
     {
       "model": "muse-wonder-1.0",
@@ -547,6 +547,20 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 22,
+      "round": 3,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0402,
+      "time": 1798407557.707,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -799,20 +813,6 @@
       "score": null,
       "cost_usd": 0.0238,
       "time": 1798400581.729,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 4,
-      "round": 1,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0035,
-      "time": 1798399809.77,
       "summary": "",
       "metrics": {}
     }
