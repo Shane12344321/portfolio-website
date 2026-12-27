@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T12:52:06Z",
-  "updated_epoch": 1798375926,
+  "updated_at": "2026-12-27T12:56:08Z",
+  "updated_epoch": 1798376168,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -44,23 +44,23 @@
     }
   },
   "totals": {
-    "proposals": 122,
+    "proposals": 123,
     "accepted": 12,
-    "scored": 47,
+    "scored": 48,
     "empty": 56,
-    "llm_cost_usd": 13.88,
-    "tokens_in_m": 131.85,
-    "tokens_out_m": 5.89,
-    "agent_hours": 13.2
+    "llm_cost_usd": 14.03,
+    "tokens_in_m": 133.47,
+    "tokens_out_m": 5.99,
+    "agent_hours": 13.35
   },
   "modal": {
-    "spent_usd": 5.46,
+    "spent_usd": 5.67,
     "cap_usd": 58.0,
-    "jobs": 51,
-    "gpu_minutes": 156.0
+    "jobs": 52,
+    "gpu_minutes": 162.1
   },
   "system": {
-    "internal_ssd_free_gb": 4.33,
+    "internal_ssd_free_gb": 4.32,
     "external_ssd_free_gb": 149.2
   },
   "best_table": {
@@ -440,30 +440,30 @@
       "name": "table_p1_b4",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 9,
+      "proposals": 10,
       "budget": 32,
       "round": 2,
       "rounds_total": 4,
       "accepted": 1,
-      "scored": 5,
+      "scored": 6,
       "invalid": 0,
       "empty": 4,
-      "cost_usd": 0.699,
+      "cost_usd": 0.847,
       "best_score": 1291921062987.8445,
-      "last_time": 1798375405.921
+      "last_time": 1798376074.4
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 53,
+      "proposals": 54,
       "accepted": 5,
-      "rejected": 19,
+      "rejected": 20,
       "invalid": 8,
       "empty": 21,
-      "cost_usd": 5.637,
-      "usd_per_prop": 0.1064,
-      "tokens_m": 80.95
+      "cost_usd": 5.786,
+      "usd_per_prop": 0.1071,
+      "tokens_m": 82.68
     },
     {
       "model": "muse-ember-1.1",
@@ -511,6 +511,33 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p1_b4",
+      "loop": "Loop A",
+      "n": 10,
+      "round": 2,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "rejected",
+      "score": 1.1493570513958692e+25,
+      "cost_usd": 0.149,
+      "time": 1798376074.4,
+      "summary": "Now let me build a synthetic test harness in `/tmp` (outside the worktree) to validate the algebra and the pipeline end to end.",
+      "metrics": {
+        "error_1": 0.402027,
+        "error_2": 114935705082.91026,
+        "E_gap": -559.131303,
+        "Lambda": 22528102324677.81,
+        "T_prep": 8639.0,
+        "shape": [
+          11,
+          140,
+          52,
+          14
+        ],
+        "feasible": false
+      }
+    },
     {
       "run": "table_p1_b4",
       "loop": "Loop A",
@@ -884,35 +911,6 @@
           127,
           45,
           10
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b3b",
-      "loop": "Loop A",
-      "n": 12,
-      "round": 2,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "rejected",
-      "score": 15926309986511.164,
-      "cost_usd": 0.1084,
-      "time": 1798367751.474,
-      "summary": "Let me test a key structural hypothesis: whether rank-one atoms can live inside T's leading eigenspace (which determines the achievable fit)",
-      "metrics": {
-        "error_1": 0.032668,
-        "error_2": 0.156593,
-        "E_gap": 174.997463,
-        "Lambda": 549.563,
-        "lambda_eff": 402.1445,
-        "T_prep": 7190.0,
-        "proj_score": 12800000000.0,
-        "shape": [
-          9,
-          127,
-          45,
-          14
         ],
         "feasible": false
       }
