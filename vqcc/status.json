@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:31:21Z",
-  "updated_epoch": 1798407082,
+  "updated_at": "2026-12-27T21:33:24Z",
+  "updated_epoch": 1798407205,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,46 +49,46 @@
     }
   },
   "totals": {
-    "proposals": 154,
-    "accepted": 17,
-    "scored": 53,
+    "proposals": 155,
+    "accepted": 18,
+    "scored": 54,
     "empty": 80,
-    "llm_cost_usd": 15.38,
-    "tokens_in_m": 156.36,
-    "tokens_out_m": 6.92,
-    "agent_hours": 20.86
+    "llm_cost_usd": 15.44,
+    "tokens_in_m": 158.0,
+    "tokens_out_m": 6.95,
+    "agent_hours": 20.93
   },
   "modal": {
-    "spent_usd": 9.03,
+    "spent_usd": 9.1,
     "cap_usd": 58.0,
-    "jobs": 70,
-    "gpu_minutes": 257.9
+    "jobs": 71,
+    "gpu_minutes": 260.1
   },
   "system": {
     "internal_ssd_free_gb": 4.13,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
-    "run": "table_p1_b4",
-    "commit": "64ecd3a",
-    "round": 2,
+    "run": "table_p2_overnight",
+    "commit": "59c8cb0",
+    "round": 3,
     "model": "deepseek-v4-1-flash-1017",
-    "score": 55077377594.70691,
-    "cost_usd": 0.1118,
-    "time": 1798377852.07,
+    "score": 974709507.4756696,
+    "cost_usd": 0.0608,
+    "time": 1798407116.901,
     "metrics": {
-      "error_1": 8e-06,
-      "error_2": 0.019048,
-      "E_gap": 372.462314,
-      "Lambda": 816.578,
-      "lambda_eff": 685.2453,
-      "T_prep": 9303.0,
-      "proj_score": 55100000000.0,
+      "error_1": 0.005193,
+      "error_2": 0.019948,
+      "E_gap": 3.91515,
+      "Lambda": 409.307,
+      "lambda_eff": 56.4772,
+      "T_prep": 16866.0,
+      "proj_score": 975000000.0,
       "shape": [
-        11,
-        140,
-        52,
-        18
+        1,
+        607,
+        338,
+        8
       ],
       "feasible": true
     }
@@ -316,6 +316,31 @@
         ],
         "feasible": true
       }
+    },
+    {
+      "run": "table_p2_overnight",
+      "commit": "59c8cb0",
+      "round": 3,
+      "model": "deepseek-v4-1-flash-1017",
+      "score": 974709507.4756696,
+      "cost_usd": 0.0608,
+      "time": 1798407116.901,
+      "metrics": {
+        "error_1": 0.005193,
+        "error_2": 0.019948,
+        "E_gap": 3.91515,
+        "Lambda": 409.307,
+        "lambda_eff": 56.4772,
+        "T_prep": 16866.0,
+        "proj_score": 975000000.0,
+        "shape": [
+          1,
+          607,
+          338,
+          8
+        ],
+        "feasible": true
+      }
     }
   ],
   "runs": [
@@ -451,30 +476,30 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 20,
+      "proposals": 21,
       "budget": 48,
       "round": 3,
       "rounds_total": 6,
-      "accepted": 0,
-      "scored": 0,
+      "accepted": 1,
+      "scored": 1,
       "invalid": 1,
       "empty": 19,
-      "cost_usd": 0.499,
-      "best_score": null,
-      "last_time": 1798407020.853
+      "cost_usd": 0.56,
+      "best_score": 974709507.4756696,
+      "last_time": 1798407116.901
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 69,
-      "accepted": 7,
+      "proposals": 70,
+      "accepted": 8,
       "rejected": 20,
       "invalid": 10,
       "empty": 32,
-      "cost_usd": 6.646,
-      "usd_per_prop": 0.0963,
-      "tokens_m": 95.94
+      "cost_usd": 6.707,
+      "usd_per_prop": 0.0958,
+      "tokens_m": 97.61
     },
     {
       "model": "muse-ember-1.1",
@@ -522,6 +547,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 21,
+      "round": 3,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "accepted",
+      "score": 974709507.4756696,
+      "cost_usd": 0.0608,
+      "time": 1798407116.901,
+      "summary": "One thing worth flagging: the judge has returned `exited with code -10` with **empty** stderr and no score for all 12 attempts across all fo",
+      "metrics": {
+        "error_1": 0.005193,
+        "error_2": 0.019948,
+        "E_gap": 3.91515,
+        "Lambda": 409.307,
+        "lambda_eff": 56.4772,
+        "T_prep": 16866.0,
+        "proj_score": 975000000.0,
+        "shape": [
+          1,
+          607,
+          338,
+          8
+        ],
+        "feasible": true
+      }
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -759,20 +813,6 @@
       "score": null,
       "cost_usd": 0.0035,
       "time": 1798399809.77,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 3,
-      "round": 1,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0122,
-      "time": 1798399725.632,
       "summary": "",
       "metrics": {}
     }
