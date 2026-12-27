@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T22:14:34Z",
-  "updated_epoch": 1798409674,
+  "updated_at": "2026-12-27T22:16:37Z",
+  "updated_epoch": 1798409797,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 164,
-    "accepted": 20,
-    "scored": 57,
+    "proposals": 165,
+    "accepted": 21,
+    "scored": 58,
     "empty": 85,
-    "llm_cost_usd": 15.89,
-    "tokens_in_m": 163.99,
-    "tokens_out_m": 7.27,
-    "agent_hours": 22.21
+    "llm_cost_usd": 15.93,
+    "tokens_in_m": 165.01,
+    "tokens_out_m": 7.28,
+    "agent_hours": 22.36
   },
   "modal": {
     "spent_usd": 9.58,
@@ -501,30 +501,30 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 30,
+      "proposals": 31,
       "budget": 48,
       "round": 4,
       "rounds_total": 6,
-      "accepted": 3,
-      "scored": 4,
+      "accepted": 4,
+      "scored": 5,
       "invalid": 2,
       "empty": 24,
-      "cost_usd": 1.004,
+      "cost_usd": 1.045,
       "best_score": 962190364.4398329,
-      "last_time": 1798409297.958
+      "last_time": 1798409684.952
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 74,
-      "accepted": 9,
+      "proposals": 75,
+      "accepted": 10,
       "rejected": 20,
       "invalid": 11,
       "empty": 34,
-      "cost_usd": 7.039,
-      "usd_per_prop": 0.0951,
-      "tokens_m": 101.61
+      "cost_usd": 7.08,
+      "usd_per_prop": 0.0944,
+      "tokens_m": 102.63
     },
     {
       "model": "muse-ember-1.1",
@@ -572,6 +572,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 31,
+      "round": 4,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "accepted",
+      "score": 964145287.2328117,
+      "cost_usd": 0.0411,
+      "time": 1798409684.952,
+      "summary": "Smoke path is intact. Now a synthetic harness (kept in `/tmp`, outside the worktree) to exercise the new code paths at realistic sizes",
+      "metrics": {
+        "error_1": 0.005213,
+        "error_2": 0.01995,
+        "E_gap": 3.91515,
+        "Lambda": 400.525,
+        "lambda_eff": 55.865,
+        "T_prep": 16866.0,
+        "proj_score": 964000000.0,
+        "shape": [
+          1,
+          607,
+          338,
+          8
+        ],
+        "feasible": true
+      }
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -869,20 +898,6 @@
       "score": null,
       "cost_usd": 0.0476,
       "time": 1798406441.2,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 13,
-      "round": 2,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0023,
-      "time": 1798406320.819,
       "summary": "",
       "metrics": {}
     }
