@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:42:52Z",
-  "updated_epoch": 1798407773,
+  "updated_at": "2026-12-27T21:46:55Z",
+  "updated_epoch": 1798408015,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,20 +49,20 @@
     }
   },
   "totals": {
-    "proposals": 157,
-    "accepted": 18,
-    "scored": 54,
+    "proposals": 158,
+    "accepted": 19,
+    "scored": 55,
     "empty": 81,
-    "llm_cost_usd": 15.54,
-    "tokens_in_m": 159.23,
-    "tokens_out_m": 6.98,
-    "agent_hours": 21.22
+    "llm_cost_usd": 15.56,
+    "tokens_in_m": 159.63,
+    "tokens_out_m": 7.02,
+    "agent_hours": 21.37
   },
   "modal": {
-    "spent_usd": 9.1,
+    "spent_usd": 9.23,
     "cap_usd": 58.0,
-    "jobs": 71,
-    "gpu_minutes": 260.1
+    "jobs": 72,
+    "gpu_minutes": 263.7
   },
   "system": {
     "internal_ssd_free_gb": 4.14,
@@ -476,17 +476,17 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 23,
+      "proposals": 24,
       "budget": 48,
-      "round": 3,
+      "round": 4,
       "rounds_total": 6,
-      "accepted": 1,
-      "scored": 1,
+      "accepted": 2,
+      "scored": 2,
       "invalid": 2,
       "empty": 20,
-      "cost_usd": 0.652,
+      "cost_usd": 0.672,
       "best_score": 974709507.4756696,
-      "last_time": 1798407603.781
+      "last_time": 1798407989.846
     }
   ],
   "models": [
@@ -503,14 +503,14 @@
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 38,
-      "accepted": 3,
+      "proposals": 39,
+      "accepted": 4,
       "rejected": 6,
       "invalid": 5,
       "empty": 24,
-      "cost_usd": 0.958,
-      "usd_per_prop": 0.0252,
-      "tokens_m": 29.05
+      "cost_usd": 0.978,
+      "usd_per_prop": 0.0251,
+      "tokens_m": 29.5
     },
     {
       "model": "mistral-5-0-flash",
@@ -547,6 +547,35 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 24,
+      "round": 3,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "accepted",
+      "score": 1053873024.5954379,
+      "cost_usd": 0.0203,
+      "time": 1798407989.844,
+      "summary": "Continuing with the rewrite: hardened deadlines, early spectral fallback, generalized multi-group offers, atom pruning, and a brot-7/R=2/R=3",
+      "metrics": {
+        "error_1": 0.005363,
+        "error_2": 0.019967,
+        "E_gap": 3.91515,
+        "Lambda": 429.275,
+        "lambda_eff": 57.8448,
+        "T_prep": 17955.0,
+        "proj_score": 1050000000.0,
+        "shape": [
+          1,
+          640,
+          339,
+          8
+        ],
+        "feasible": true
+      }
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -801,20 +830,6 @@
       "score": null,
       "cost_usd": 0.0183,
       "time": 1798401607.82,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 6,
-      "round": 1,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0346,
-      "time": 1798400581.782,
       "summary": "",
       "metrics": {}
     }
