@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T22:30:24Z",
-  "updated_epoch": 1798410625,
+  "updated_at": "2026-12-27T22:34:45Z",
+  "updated_epoch": 1798410886,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 170,
+    "proposals": 173,
     "accepted": 21,
     "scored": 58,
-    "empty": 89,
-    "llm_cost_usd": 16.04,
-    "tokens_in_m": 166.9,
-    "tokens_out_m": 7.33,
-    "agent_hours": 22.91
+    "empty": 92,
+    "llm_cost_usd": 16.13,
+    "tokens_in_m": 167.96,
+    "tokens_out_m": 7.38,
+    "agent_hours": 23.36
   },
   "modal": {
     "spent_usd": 9.58,
@@ -501,30 +501,30 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 36,
+      "proposals": 39,
       "budget": 48,
       "round": 5,
       "rounds_total": 6,
       "accepted": 4,
       "scored": 5,
       "invalid": 3,
-      "empty": 28,
-      "cost_usd": 1.153,
+      "empty": 31,
+      "cost_usd": 1.246,
       "best_score": 962190364.4398329,
-      "last_time": 1798410384.274
+      "last_time": 1798410874.09
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 77,
+      "proposals": 79,
       "accepted": 10,
       "rejected": 20,
       "invalid": 11,
-      "empty": 36,
-      "cost_usd": 7.08,
-      "usd_per_prop": 0.0919,
-      "tokens_m": 102.63
+      "empty": 38,
+      "cost_usd": 7.143,
+      "usd_per_prop": 0.0904,
+      "tokens_m": 103.19
     },
     {
       "model": "muse-ember-1.1",
@@ -539,14 +539,14 @@
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 35,
+      "proposals": 36,
       "accepted": 7,
       "rejected": 6,
       "invalid": 4,
-      "empty": 18,
-      "cost_usd": 2.154,
-      "usd_per_prop": 0.0615,
-      "tokens_m": 33.37
+      "empty": 19,
+      "cost_usd": 2.183,
+      "usd_per_prop": 0.0606,
+      "tokens_m": 33.92
     },
     {
       "model": "muse-wonder-1.0",
@@ -572,6 +572,48 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 39,
+      "round": 5,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0275,
+      "time": 1798410874.09,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 38,
+      "round": 5,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0356,
+      "time": 1798410871.444,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 37,
+      "round": 5,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0295,
+      "time": 1798410858.072,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -843,63 +885,6 @@
       "score": null,
       "cost_usd": 0.0402,
       "time": 1798407557.707,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 21,
-      "round": 3,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "accepted",
-      "score": 974709507.4756696,
-      "cost_usd": 0.0608,
-      "time": 1798407116.901,
-      "summary": "One thing worth flagging: the judge has returned `exited with code -10` with **empty** stderr and no score for all 12 attempts across all fo",
-      "metrics": {
-        "error_1": 0.005193,
-        "error_2": 0.019948,
-        "E_gap": 3.91515,
-        "Lambda": 409.307,
-        "lambda_eff": 56.4772,
-        "T_prep": 16866.0,
-        "proj_score": 975000000.0,
-        "shape": [
-          1,
-          607,
-          338,
-          8
-        ],
-        "feasible": true
-      }
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 20,
-      "round": 3,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0352,
-      "time": 1798407020.853,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 19,
-      "round": 3,
-      "agent": "agent1",
-      "model": "mistral-5-0-flash",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0765,
-      "time": 1798407020.314,
       "summary": "",
       "metrics": {}
     }
