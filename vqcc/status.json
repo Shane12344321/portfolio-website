@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T18:40:30Z",
-  "updated_epoch": 1798396830,
+  "updated_at": "2026-12-27T18:52:33Z",
+  "updated_epoch": 1798397554,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,25 +16,25 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Stage 3: Ready for Astra 6.3 \u2014 8-bit error down to 0.0248 (4.8 mHa from PASS)",
-    "headline": "XHigh finished Run #6 ($0.18 GPU): pinning the 76 canonical basis vectors slashed diagonal-cross rounding error by 12x, bringing 8-bit accuracy down to 0.0248 (just 4.8 mHa from passing!). Handing the full 6-run dataset to Astra 6.3 now.",
+    "phase": "Stage 3: 738.6M verified official score! Overnight swarm running from 8-bit champion",
+    "headline": "Major breakthrough: Astra 6.3 cracked 8-bit precision and paired with Sonnet 5.6's circuit compiler for a 738.6M verified official score (4.54x better than Google's baseline, only 3.03x from the 243.7M frontier). The 4-agent swarm is now running overnight to push it even lower.",
     "next_steps": [
-      "Astra 6.3 designs the next breakthrough to cross 0.020 at 8-bit / 7-bit precision (targeting < 500M -> < 243.7M).",
-      "Verify Astra 6.3's new fit.py on Modal A100 and end-to-end with Sonnet 5.6's circuit compiler.",
-      "Launch the overnight autonomous VibeAgent swarm on top of Astra 6.3's new clean architecture.",
-      "Package and submit our first official Kaggle benchmark ahead of the Jan 13 merger deadline."
+      "Overnight 4-agent swarm (48 proposals, 6 rounds) refines Astra 6.3's clean 8-bit champion \u2014 targeting lower energy scale, smaller tables, and 7-bit / multi-group shapes.",
+      "Review morning breakthroughs and verify the new best end-to-end with the circuit compiler.",
+      "Run a dedicated circuit-compiler (Loop B) pass on the new 8-bit/7-bit table to stack another 20%-40% reduction.",
+      "Package and test our first official Kaggle submission well ahead of the Jan 13 merger deadline."
     ],
     "blockers": [
-      "8-bit accuracy is now at 0.0248 (down from 0.207, just 0.0048 away from the 0.020 target); breaking past that final gap unlocks a ~2x qubit cliff.",
-      "All work stays strictly on the external drive (Mac internal SSD steady at ~5.9 GB free)."
+      "Closing the remaining 3.03x gap to the 243.7M public frontier requires breaking below the single-group preparation floor (~401M) via multi-group shapes, lower Lambda, and/or 7-bit angles.",
+      "Mac internal SSD is healthy (5.0 GB free) with an automatic 2.5 GB safety stop active overnight."
     ],
     "qrom_champion": {
-      "TQ": 20655390.0,
-      "official_score": 1136561174.77,
-      "angles_toffoli": 12340.0,
-      "Q": 861,
-      "model": "astra-6.3 + claude-sonnet-5.6",
-      "note": "End-to-end verified 1.137B official score (2.95x better than Google's 3.356B baseline, 0.30s build, all salts passed)"
+      "TQ": 13003772.0,
+      "official_score": 738648877.29,
+      "angles_toffoli": 7980.0,
+      "Q": 526,
+      "model": "astra-6.3-v2 + claude-sonnet-5.6",
+      "note": "8-bit end-to-end verified 738.65M official score (4.54x better than Google's 3.356B baseline, 0.24s build, all salts passed)"
     }
   },
   "totals": {
@@ -54,7 +54,7 @@
     "gpu_minutes": 256.4
   },
   "system": {
-    "internal_ssd_free_gb": 5.02,
+    "internal_ssd_free_gb": 5.01,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -83,12 +83,12 @@
     }
   },
   "best_qrom": {
-    "TQ": 20655390.0,
-    "official_score": 1136561174.77,
-    "angles_toffoli": 12340.0,
-    "Q": 861,
-    "model": "astra-6.3 + claude-sonnet-5.6",
-    "note": "End-to-end verified 1.137B official score (2.95x better than Google's 3.356B baseline, 0.30s build, all salts passed)"
+    "TQ": 13003772.0,
+    "official_score": 738648877.29,
+    "angles_toffoli": 7980.0,
+    "Q": 526,
+    "model": "astra-6.3-v2 + claude-sonnet-5.6",
+    "note": "8-bit end-to-end verified 738.65M official score (4.54x better than Google's 3.356B baseline, 0.24s build, all salts passed)"
   },
   "table_milestones": [
     {
