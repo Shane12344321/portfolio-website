@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T15:23:29Z",
-  "updated_epoch": 1798385009,
+  "updated_at": "2026-12-27T15:29:34Z",
+  "updated_epoch": 1798385374,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,16 +16,16 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Stage 3: 1.137B verified end-to-end! Pushing past the 243.7M public frontier",
-    "headline": "Breakthrough: Astra 6.3's chemistry optimizer paired with Sonnet 5.6's circuit compiler just achieved a 1.137B verified official score \u2014 already 2.95x better than Google's baseline, 100% from scratch. An autonomous frontier subagent is now pushing past 1B toward the 243.7M public frontier.",
+    "phase": "Stage 3: XHigh frontier optimizer pushing past 1B toward 243.7M",
+    "headline": "Handoff complete: our first subagent uncovered a major qubit cliff at 8-bit precision (cutting qubits nearly in half) and solved 1-body accuracy at 8 bits. A high-effort (XHigh) optimizer is now exploiting that cliff on Modal A100.",
     "next_steps": [
-      "Confirm Astra 6.3's fit.py runtime and score on Modal A100 GPU (running right now).",
-      "Autonomous frontier subagent builds directly on Astra 6.3's shared-dictionary and direct-gap breakthrough to break under 1B and push past the 243.7M public frontier.",
-      "Run end-to-end circuit verification on every major table improvement.",
-      "Package and submit our first official Kaggle benchmark well ahead of the Jan 13 merger deadline."
+      "XHigh subagent targets the 8-bit qubit cliff and multi-group geometry to break under 500M (toward the 243.7M public frontier).",
+      "Verify every major table breakthrough end-to-end with Sonnet 5.6's circuit compiler.",
+      "Pause at the next phase gate once we break under 500M / approach 243.7M.",
+      "Package and submit our first official Kaggle benchmark ahead of the Jan 13 merger deadline."
     ],
     "blockers": [
-      "To beat the 243.7M public frontier from 1.137B, we need another ~4.7x combined reduction (lower qubit count Q, lower bit-width brot, and lower energy scale Lambda).",
+      "Single-group (R=1) tables suffer high condition numbers at 8-bit precision; XHigh is exploring multi-group shapes where 8-bit rounding error is ~100x smaller.",
       "Mac internal SSD stays around ~4.3 GB free, so all work stays strictly on the external drive."
     ],
     "qrom_champion": {
@@ -48,13 +48,13 @@
     "agent_hours": 14.78
   },
   "modal": {
-    "spent_usd": 7.65,
+    "spent_usd": 7.8,
     "cap_usd": 58.0,
-    "jobs": 62,
-    "gpu_minutes": 218.5
+    "jobs": 63,
+    "gpu_minutes": 223.0
   },
   "system": {
-    "internal_ssd_free_gb": 5.88,
+    "internal_ssd_free_gb": 5.87,
     "external_ssd_free_gb": 149.2
   },
   "best_table": {
