@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T22:21:21Z",
-  "updated_epoch": 1798410081,
+  "updated_at": "2026-12-27T22:28:21Z",
+  "updated_epoch": 1798410502,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 166,
+    "proposals": 170,
     "accepted": 21,
     "scored": 58,
-    "empty": 85,
+    "empty": 89,
     "llm_cost_usd": 16.04,
     "tokens_in_m": 166.9,
     "tokens_out_m": 7.33,
-    "agent_hours": 22.51
+    "agent_hours": 22.91
   },
   "modal": {
     "spent_usd": 9.58,
@@ -65,7 +65,7 @@
     "gpu_minutes": 273.8
   },
   "system": {
-    "internal_ssd_free_gb": 4.15,
+    "internal_ssd_free_gb": 4.24,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -501,51 +501,51 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 32,
+      "proposals": 36,
       "budget": 48,
       "round": 5,
       "rounds_total": 6,
       "accepted": 4,
       "scored": 5,
       "invalid": 3,
-      "empty": 24,
+      "empty": 28,
       "cost_usd": 1.153,
       "best_score": 962190364.4398329,
-      "last_time": 1798409981.39
+      "last_time": 1798410384.274
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 75,
+      "proposals": 77,
       "accepted": 10,
       "rejected": 20,
       "invalid": 11,
-      "empty": 34,
+      "empty": 36,
       "cost_usd": 7.08,
-      "usd_per_prop": 0.0944,
+      "usd_per_prop": 0.0919,
       "tokens_m": 102.63
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 41,
+      "proposals": 42,
       "accepted": 4,
       "rejected": 7,
       "invalid": 5,
-      "empty": 25,
+      "empty": 26,
       "cost_usd": 0.996,
-      "usd_per_prop": 0.0243,
+      "usd_per_prop": 0.0237,
       "tokens_m": 30.41
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 34,
+      "proposals": 35,
       "accepted": 7,
       "rejected": 6,
       "invalid": 4,
-      "empty": 17,
+      "empty": 18,
       "cost_usd": 2.154,
-      "usd_per_prop": 0.0633,
+      "usd_per_prop": 0.0615,
       "tokens_m": 33.37
     },
     {
@@ -572,6 +572,62 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 36,
+      "round": 5,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798410384.274,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 35,
+      "round": 5,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798410332.965,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 34,
+      "round": 5,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798410330.464,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 33,
+      "round": 5,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0,
+      "time": 1798410317.007,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -844,62 +900,6 @@
       "score": null,
       "cost_usd": 0.0765,
       "time": 1798407020.314,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 18,
-      "round": 3,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0534,
-      "time": 1798407020.085,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 17,
-      "round": 3,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0382,
-      "time": 1798406704.943,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 16,
-      "round": 2,
-      "agent": "agent1",
-      "model": "mistral-5-0-flash",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0389,
-      "time": 1798406478.708,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p2_overnight",
-      "loop": "Loop A",
-      "n": 15,
-      "round": 2,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0421,
-      "time": 1798406478.5,
       "summary": "",
       "metrics": {}
     }
