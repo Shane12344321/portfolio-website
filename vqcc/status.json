@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T19:28:43Z",
-  "updated_epoch": 1798399724,
+  "updated_at": "2026-12-27T19:31:14Z",
+  "updated_epoch": 1798399874,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 135,
+    "proposals": 138,
     "accepted": 17,
     "scored": 53,
-    "empty": 62,
-    "llm_cost_usd": 14.9,
-    "tokens_in_m": 149.74,
+    "empty": 65,
+    "llm_cost_usd": 14.92,
+    "tokens_in_m": 150.04,
     "tokens_out_m": 6.54,
-    "agent_hours": 15.33
+    "agent_hours": 17.03
   },
   "modal": {
     "spent_usd": 9.03,
@@ -65,7 +65,7 @@
     "gpu_minutes": 257.9
   },
   "system": {
-    "internal_ssd_free_gb": 5.06,
+    "internal_ssd_free_gb": 4.84,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -451,52 +451,52 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 1,
+      "proposals": 4,
       "budget": 48,
       "round": 1,
       "rounds_total": 6,
       "accepted": 0,
       "scored": 0,
       "invalid": 0,
-      "empty": 1,
-      "cost_usd": 0.011,
+      "empty": 4,
+      "cost_usd": 0.03,
       "best_score": null,
-      "last_time": 1798399715.39
+      "last_time": 1798399809.77
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 60,
+      "proposals": 61,
       "accepted": 7,
       "rejected": 20,
       "invalid": 9,
-      "empty": 24,
-      "cost_usd": 6.365,
-      "usd_per_prop": 0.1061,
-      "tokens_m": 92.23
+      "empty": 25,
+      "cost_usd": 6.378,
+      "usd_per_prop": 0.1046,
+      "tokens_m": 92.36
     },
     {
       "model": "muse-ember-1.1",
-      "proposals": 33,
+      "proposals": 34,
       "accepted": 3,
       "rejected": 6,
       "invalid": 5,
-      "empty": 19,
-      "cost_usd": 0.899,
-      "usd_per_prop": 0.0272,
-      "tokens_m": 28.18
+      "empty": 20,
+      "cost_usd": 0.902,
+      "usd_per_prop": 0.0265,
+      "tokens_m": 28.32
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 26,
+      "proposals": 27,
       "accepted": 7,
       "rejected": 6,
       "invalid": 3,
-      "empty": 10,
-      "cost_usd": 1.823,
-      "usd_per_prop": 0.0701,
-      "tokens_m": 28.05
+      "empty": 11,
+      "cost_usd": 1.827,
+      "usd_per_prop": 0.0677,
+      "tokens_m": 28.09
     },
     {
       "model": "muse-wonder-1.0",
@@ -522,6 +522,48 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 4,
+      "round": 1,
+      "agent": "agent3",
+      "model": "muse-ember-1.1",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0035,
+      "time": 1798399809.77,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 3,
+      "round": 1,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0122,
+      "time": 1798399725.632,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 2,
+      "round": 1,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0039,
+      "time": 1798399725.599,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -833,93 +875,6 @@
           140,
           52,
           15
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 7,
-      "round": 1,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "rejected",
-      "score": 2885536704854.858,
-      "cost_usd": 0.0108,
-      "time": 1798374722.751,
-      "summary": "Previous synthetic test hit the local Metal backend; rerunning the direct err\u2081 optimizer on CPU and testing an alternating-projection varian",
-      "metrics": {
-        "error_1": 0.036908,
-        "error_2": 0.021945,
-        "E_gap": 2324.67693,
-        "Lambda": 2406.884,
-        "lambda_eff": 2405.4801,
-        "T_prep": 8639.0,
-        "proj_score": 105000000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          14
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 6,
-      "round": 1,
-      "agent": "agent0",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "rejected",
-      "score": 4346165254383.5728,
-      "cost_usd": 0.1059,
-      "time": 1798374194.548,
-      "summary": "I have a validated picture now. Let me write the new `fit.py`: keep the proven stage-1 error_2 fit, add (a) exact min-L1 re-representation o",
-      "metrics": {
-        "error_1": 0.047121,
-        "error_2": 0.026339,
-        "E_gap": 174.649632,
-        "Lambda": 839.744,
-        "lambda_eff": 512.6592,
-        "T_prep": 8039.0,
-        "proj_score": 21800000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          12
-        ],
-        "feasible": false
-      }
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 5,
-      "round": 1,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "rejected",
-      "score": 96284545245683.62,
-      "cost_usd": 0.1689,
-      "time": 1798373769.318,
-      "summary": "Two issues surfaced: `error_2` in my synthetic test is unexpectedly large, and the Pareto solver stalls. Let me debug both.",
-      "metrics": {
-        "error_1": 0.743772,
-        "error_2": 0.249071,
-        "E_gap": 72.982227,
-        "Lambda": 738.233,
-        "lambda_eff": 320.0458,
-        "T_prep": 8523.0,
-        "proj_score": 7770000000.0,
-        "shape": [
-          11,
-          140,
-          52,
-          7
         ],
         "feasible": false
       }
