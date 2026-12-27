@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:20:21Z",
-  "updated_epoch": 1798406421,
+  "updated_at": "2026-12-27T21:22:23Z",
+  "updated_epoch": 1798406544,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -49,14 +49,14 @@
     }
   },
   "totals": {
-    "proposals": 147,
+    "proposals": 150,
     "accepted": 17,
     "scored": 53,
-    "empty": 73,
-    "llm_cost_usd": 15.05,
-    "tokens_in_m": 151.33,
-    "tokens_out_m": 6.66,
-    "agent_hours": 19.9
+    "empty": 76,
+    "llm_cost_usd": 15.18,
+    "tokens_in_m": 153.47,
+    "tokens_out_m": 6.72,
+    "agent_hours": 20.35
   },
   "modal": {
     "spent_usd": 9.03,
@@ -451,30 +451,30 @@
       "name": "table_p2_overnight",
       "loop": "Loop A (Table)",
       "active": true,
-      "proposals": 13,
+      "proposals": 16,
       "budget": 48,
-      "round": 2,
+      "round": 3,
       "rounds_total": 6,
       "accepted": 0,
       "scored": 0,
       "invalid": 1,
-      "empty": 12,
-      "cost_usd": 0.167,
+      "empty": 15,
+      "cost_usd": 0.295,
       "best_score": null,
-      "last_time": 1798406320.819
+      "last_time": 1798406478.709
     }
   ],
   "models": [
     {
       "model": "deepseek-v4-1-flash-1017",
-      "proposals": 65,
+      "proposals": 67,
       "accepted": 7,
       "rejected": 20,
       "invalid": 10,
-      "empty": 28,
-      "cost_usd": 6.464,
-      "usd_per_prop": 0.0995,
-      "tokens_m": 93.06
+      "empty": 30,
+      "cost_usd": 6.554,
+      "usd_per_prop": 0.0978,
+      "tokens_m": 94.49
     },
     {
       "model": "muse-ember-1.1",
@@ -489,14 +489,14 @@
     },
     {
       "model": "mistral-5-0-flash",
-      "proposals": 29,
+      "proposals": 30,
       "accepted": 7,
       "rejected": 6,
       "invalid": 3,
-      "empty": 13,
-      "cost_usd": 1.856,
-      "usd_per_prop": 0.064,
-      "tokens_m": 28.51
+      "empty": 14,
+      "cost_usd": 1.895,
+      "usd_per_prop": 0.0632,
+      "tokens_m": 29.28
     },
     {
       "model": "muse-wonder-1.0",
@@ -522,6 +522,48 @@
     }
   ],
   "recent_events": [
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 16,
+      "round": 2,
+      "agent": "agent1",
+      "model": "mistral-5-0-flash",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0389,
+      "time": 1798406478.708,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 15,
+      "round": 2,
+      "agent": "agent2",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0421,
+      "time": 1798406478.5,
+      "summary": "",
+      "metrics": {}
+    },
+    {
+      "run": "table_p2_overnight",
+      "loop": "Loop A",
+      "n": 14,
+      "round": 2,
+      "agent": "agent0",
+      "model": "deepseek-v4-1-flash-1017",
+      "status": "empty",
+      "score": null,
+      "cost_usd": 0.0476,
+      "time": 1798406441.2,
+      "summary": "",
+      "metrics": {}
+    },
     {
       "run": "table_p2_overnight",
       "loop": "Loop A",
@@ -731,48 +773,6 @@
       "score": null,
       "cost_usd": 0.0873,
       "time": 1798379179.528,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 19,
-      "round": 3,
-      "agent": "agent2",
-      "model": "deepseek-v4-1-flash-1017",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.1392,
-      "time": 1798379096.381,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 18,
-      "round": 3,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0137,
-      "time": 1798379014.611,
-      "summary": "",
-      "metrics": {}
-    },
-    {
-      "run": "table_p1_b4",
-      "loop": "Loop A",
-      "n": 17,
-      "round": 3,
-      "agent": "agent3",
-      "model": "muse-ember-1.1",
-      "status": "empty",
-      "score": null,
-      "cost_usd": 0.0106,
-      "time": 1798378789.097,
       "summary": "",
       "metrics": {}
     }
