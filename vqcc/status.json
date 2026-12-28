@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T05:01:40Z",
-  "updated_epoch": 1798434100,
+  "updated_at": "2026-12-28T05:09:14Z",
+  "updated_epoch": 1798434555,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,25 +16,25 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Stage 3: 673.2M verified \u2014 XHigh building GF(2) circuit loader ($0 GPU) to break < 500M",
-    "headline": "Astra 6.3 v3 verified at 673.2M official (5x better than Google's baseline). A high-effort (XHigh) subagent is now building our GF(2) cached-AND transition loader compiler ($0 GPU) to pull that straight toward ~484M and unlock < 243M on 7-bit tables.",
+    "phase": "Stage 3: 554.7M verified official (6.05x better than baseline!) \u2014 closing in on 243.7M",
+    "headline": "Massive Loop B breakthrough ($0 GPU): our XHigh GF(2) cached-AND transition loader just slashed Astra 6.3 v3's verified official score from 673.2M down to 554.7M (-17.6%, 6.05x better than Google's baseline!) and grouped.npz by -25.8%. Now pushing even further while Sonnet 5.6 attacks Loop A.",
     "next_steps": [
-      "XHigh subagent builds and verifies our from-source GF(2) cached-AND transition loader (targeting 673.2M -> < 500M on our existing 8-bit table).",
-      "Astra 6.3 v6 attacks 7-bit quantization on 9x127x45 / 8x127x48 with Lambda regularized <= 320 before snapping.",
-      "Combine the 7-bit multi-group table with the GF(2) loader to cross below the 243.7M public frontier.",
+      "XHigh Loop B Round 2 pushes 7-bit J=5 loaders past the public 214-Toffoli record (currently 234 Tof on structured A=1219, brot=7) and trims 554.7M even closer to the 494M theoretical floor.",
+      "Sonnet 5.6 designs a Lambda-controlled 7-bit Loop A solver (9x127x44 / 8x127x48) for our Modal A100 GPU.",
+      "Multiply our verified GF(2) loader onto the upcoming 7-bit multi-group table to break below the 243.7M public frontier into prize territory.",
       "Pack and test our first official Kaggle submission ahead of the Jan 13 merger deadline."
     ],
     "blockers": [
-      "Current 673.2M official score still uses plain unary QROM (7,980 lookup Toffolis); XHigh is building the GF(2) cached-AND loader right now.",
-      "Astra v5 hit (9,127,45,15) on A100 but Lambda climbed to 602.5 before 7-bit snapping; controlling Lambda <= 320 before quantization is the key Loop A unlock."
+      "To cross below 243.7M from 554.7M, Loop A needs a passing 7-bit multi-group table (9x127x44 or 8x127x48 with Lambda <= 284-323).",
+      "Mac internal SSD steady (~3.6-4.1 GB free); all work remains strictly on the external drive."
     ],
     "qrom_champion": {
-      "TQ": 13003772.0,
-      "official_score": 673166843.42,
-      "angles_toffoli": 7980.0,
-      "Q": 526,
-      "model": "astra-6.3-v3 + claude-sonnet-5.6",
-      "note": "End-to-end verified 673.17M official score (4.98x better than Google's 3.356B baseline, Lambda=344.2, all salts passed)"
+      "TQ": 10715308.0,
+      "official_score": 554699825.8,
+      "angles_toffoli": 6860.0,
+      "Q": 454,
+      "model": "astra-6.3-v3 + xhigh-gf2-loader",
+      "note": "Multi-salt verified 554.70M official score (-17.6% vs plain QROM, 6.05x better than Google's 3.356B baseline, 13.8s build, within 5% of depth-2 Shannon bound)"
     }
   },
   "totals": {
@@ -54,7 +54,7 @@
     "gpu_minutes": 295.1
   },
   "system": {
-    "internal_ssd_free_gb": 4.33,
+    "internal_ssd_free_gb": 4.32,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -83,12 +83,12 @@
     }
   },
   "best_qrom": {
-    "TQ": 13003772.0,
-    "official_score": 673166843.42,
-    "angles_toffoli": 7980.0,
-    "Q": 526,
-    "model": "astra-6.3-v3 + claude-sonnet-5.6",
-    "note": "End-to-end verified 673.17M official score (4.98x better than Google's 3.356B baseline, Lambda=344.2, all salts passed)"
+    "TQ": 10715308.0,
+    "official_score": 554699825.8,
+    "angles_toffoli": 6860.0,
+    "Q": 454,
+    "model": "astra-6.3-v3 + xhigh-gf2-loader",
+    "note": "Multi-salt verified 554.70M official score (-17.6% vs plain QROM, 6.05x better than Google's 3.356B baseline, 13.8s build, within 5% of depth-2 Shannon bound)"
   },
   "table_milestones": [
     {
