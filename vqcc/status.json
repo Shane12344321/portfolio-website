@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T02:26:11Z",
-  "updated_epoch": 1798424771,
+  "updated_at": "2026-12-28T02:30:13Z",
+  "updated_epoch": 1798425013,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,25 +16,25 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Morning summary: 962.2M A100-verified (738.6M official) \u2014 ready for next leap",
-    "headline": "Overnight swarm finished cleanly ($1.27 LLM, $0.61 GPU): beat Astra 6.3 v2's 8-bit seed on A100 (964.5M -> 962.2M in 188s) and pushed Lambda down to 400.5. Paused cleanly awaiting your morning call.",
+    "phase": "Stage 3: 673.2M verified official (5x better than baseline!) \u2014 building GF(2) loader + 9x127x45",
+    "headline": "Astra 6.3 v3 slashed Lambda from 414 to 344.2, dropping our verified official score to 673.2M (4.98x better than Google's baseline!) and landing our first passing 8-bit 4-group solution. Sonnet 5.6 is next on the GF(2) cached-AND loader to pull this straight toward ~484M.",
     "next_steps": [
-      "Fix macOS Keychain lock for future unattended runs (store Mistral key in external env file like Meta).",
-      "Push Loop B (compile_qrom.py) on our 8-bit table to stack another 20%-40% reduction (targeting ~500M-600M official).",
-      "Target the 243.7M public frontier by breaking below R=1's 401M preparation floor (multi-group R>1 at 7/8 bits + lower Lambda).",
-      "Pack and test our first official Kaggle submission well ahead of the Jan 13 merger deadline."
+      "Sonnet 5.6 builds a from-source GF(2) cached-AND transition loader to cut 673.2M -> ~484M on our existing table (and unlock 243M+ on 7-bit tables).",
+      "Verify Astra 6.3 v3's fit.py on Modal A100 GPU and push 9x127x45 (already 0.0239 continuous on CPU) through 7-bit quantization on A100.",
+      "Combine our 7-bit multi-group table with Sonnet 5.6's GF(2) loader to cross below the 243.7M public frontier.",
+      "Pack and submit our first official Kaggle benchmark well ahead of the Jan 13 merger deadline."
     ],
     "blockers": [
-      "macOS Keychain locked during screen lock in Rounds 1-2 and 5-6 (caused harmless $0 empty turns; easy fix via external env file).",
-      "Closing the remaining ~3x gap to the 243.7M frontier needs multi-group shapes (or tighter QROM + 7-bit precision) below R=1's 401M prep floor."
+      "Current 673.2M official score uses plain unary QROM (7,980 lookup Toffolis); GF(2) cached-AND synthesis is required to reach ~484M today and < 243M on 7-bit tables.",
+      "Multi-group 9x127x45 reached 0.02388 Ha continuous on CPU; breaking 7-bit quantization on A100 is the key Loop A milestone."
     ],
     "qrom_champion": {
       "TQ": 13003772.0,
-      "official_score": 738648877.29,
+      "official_score": 673166843.42,
       "angles_toffoli": 7980.0,
       "Q": 526,
-      "model": "astra-6.3-v2 + claude-sonnet-5.6",
-      "note": "8-bit end-to-end verified 738.65M official score (4.54x better than Google's 3.356B baseline, 0.24s build, all salts passed)"
+      "model": "astra-6.3-v3 + claude-sonnet-5.6",
+      "note": "End-to-end verified 673.17M official score (4.98x better than Google's 3.356B baseline, Lambda=344.2, all salts passed)"
     }
   },
   "totals": {
@@ -84,11 +84,11 @@
   },
   "best_qrom": {
     "TQ": 13003772.0,
-    "official_score": 738648877.29,
+    "official_score": 673166843.42,
     "angles_toffoli": 7980.0,
     "Q": 526,
-    "model": "astra-6.3-v2 + claude-sonnet-5.6",
-    "note": "8-bit end-to-end verified 738.65M official score (4.54x better than Google's 3.356B baseline, 0.24s build, all salts passed)"
+    "model": "astra-6.3-v3 + claude-sonnet-5.6",
+    "note": "End-to-end verified 673.17M official score (4.98x better than Google's 3.356B baseline, Lambda=344.2, all salts passed)"
   },
   "table_milestones": [
     {
