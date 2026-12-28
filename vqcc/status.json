@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T09:06:47Z",
-  "updated_epoch": 1798448807,
+  "updated_at": "2026-12-28T09:07:13Z",
+  "updated_epoch": 1798448833,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,8 +16,8 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Stage 3: 459.45M verified official (7.30x better than baseline!) \u2014 closing in on 243.7M",
-    "headline": "New verified official champion: Astra 6.3 v6 ((9,159,50, brot=8), Lambda=359.7, T_prep=8,119) compiled with our GF(2) cached-AND loader just smashed our record from 554.70M down to 459.45M (-17.2%, 7.30x better than Google's 3.356B baseline!) across all 4 randomized salts.",
+    "phase": "Stage 3: 459.28M verified official (7.31x better than baseline!) \u2014 closing in on 243.7M",
+    "headline": "New verified official champion: Astra 6.3 v6 ((9,159,50, brot=8), Lambda=359.7, T_prep=8,119) paired with our promoted Loop B Round 2 GF(2) cached-AND loader hit 459.28M (7.31x better than Google's 3.356B baseline!) across all 4 randomized salts. Also pushed structured 7-bit J=5 loaders down to 225.9 Tof/ckt (min 224).",
     "next_steps": [
       "Loop B Round 2 (XHigh, $0 GPU) finishes verification to trim 459.45M even further and push 7-bit J=5 loaders closer to 214 Tof/ckt.",
       "Feed Astra 6.3 v6's full A100 telemetry (15.65 mHa continuous -> 19.60 mHa at 3.2% locked -> 30.73 mHa at 100% locked) into v7 to crack brot=7 and break below 243.7M.",
@@ -29,12 +29,12 @@
       "Mac internal SSD steady (~2.2 GB free); all work remains strictly on the external drive (149 GB free)."
     ],
     "qrom_champion": {
-      "TQ": 8681385.0,
-      "official_score": 459453083.36,
-      "angles_toffoli": 12800.0,
+      "TQ": 8678065.0,
+      "official_score": 459277375.9,
+      "angles_toffoli": 12792.0,
       "Q": 415,
-      "model": "astra-6.3-v6 + xhigh-gf2-loader",
-      "note": "Multi-salt verified 459.45M official score on (9,159,50, brot=8) (-17.2% vs 554.70M, 7.30x better than Google's 3.356B baseline, 26.0s build, 4 salts PASS)"
+      "model": "astra-6.3-v6 + xhigh-gf2-loader-r2",
+      "note": "Multi-salt verified 459.28M official score on (9,159,50, brot=8) (7.31x better than Google's 3.356B baseline, 4 salts PASS, Round 2 promoted)"
     }
   },
   "totals": {
@@ -54,7 +54,7 @@
     "gpu_minutes": 323.0
   },
   "system": {
-    "internal_ssd_free_gb": 2.57,
+    "internal_ssd_free_gb": 2.56,
     "external_ssd_free_gb": 149.0
   },
   "best_table": {
@@ -83,12 +83,12 @@
     }
   },
   "best_qrom": {
-    "TQ": 8681385.0,
-    "official_score": 459453083.36,
-    "angles_toffoli": 12800.0,
+    "TQ": 8678065.0,
+    "official_score": 459277375.9,
+    "angles_toffoli": 12792.0,
     "Q": 415,
-    "model": "astra-6.3-v6 + xhigh-gf2-loader",
-    "note": "Multi-salt verified 459.45M official score on (9,159,50, brot=8) (-17.2% vs 554.70M, 7.30x better than Google's 3.356B baseline, 26.0s build, 4 salts PASS)"
+    "model": "astra-6.3-v6 + xhigh-gf2-loader-r2",
+    "note": "Multi-salt verified 459.28M official score on (9,159,50, brot=8) (7.31x better than Google's 3.356B baseline, 4 salts PASS, Round 2 promoted)"
   },
   "table_milestones": [
     {
