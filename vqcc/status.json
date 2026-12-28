@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T12:44:17Z",
-  "updated_epoch": 1798461894,
+  "updated_at": "2026-12-28T12:45:40Z",
+  "updated_epoch": 1798461941,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,8 +16,8 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Stage 3: 411.01M verified official 7-bit PASS (8.16x better than baseline!) \u2014 breaking toward <243M",
-    "headline": "Historic 7-bit breakthrough: Astra 6.3 v7 just landed our first-ever from-source 7-bit (brot=7) PASS on (9,159,50,7), compiling with our promoted Loop B Round 2 GF(2) loader to 411.01M verified official (-48.3M / -10.5% vs 459.28M, 8.16x better than Google's 3.356B baseline!) across all 4 randomized salts.",
+    "phase": "Stage 3: 403.90M verified official 7-bit PASS (8.31x better than baseline!) \u2014 testing B=63 & B=95",
+    "headline": "New verified official champion: lossless column-reordered Astra V7 7-bit ((9,159,50,7)) + Loop B Round 2 GF(2) loader hit 403.90M (-7.1M free gain, 8.31x better than Google's 3.356B baseline!) across all 4 randomized salts. V9 B=63 feasibility gate running live on A100 now.",
     "next_steps": [
       "Launch Astra v8 targeting compact B=95 / B=127 (Lambda ~285-320) using v7's proven 7-bit quantization engine to break below the 243.7M public frontier.",
       "Run a fast continuous falsification gate on B=63 overcomplete isometric factorization for a direct shot at < 200M prize territory.",
@@ -29,12 +29,12 @@
       "Mac internal SSD steady (~2.2 GB free); all work remains strictly on the external drive (149 GB free)."
     ],
     "qrom_champion": {
-      "TQ": 7715524.0,
-      "official_score": 411012281.41,
-      "angles_toffoli": 10908.0,
+      "TQ": 7582036.0,
+      "official_score": 403901266.34,
+      "angles_toffoli": 10584.0,
       "Q": 412,
-      "model": "astra-6.3-v7 (7-bit) + xhigh-gf2-loader-r2",
-      "note": "First-ever from-source 7-bit PASS: 411.01M official on (9,159,50, brot=7) (-10.5% vs 459.28M, 8.16x better than Google's 3.356B baseline, 28.9s build, 4 salts PASS)"
+      "model": "astra-6.3-v7-reordered (7-bit) + xhigh-gf2-loader-r2",
+      "note": "Verified 403.90M official on (9,159,50, brot=7) (-7.1M via lossless repack.py, 8.31x better than Google's 3.356B baseline, 4 salts PASS)"
     }
   },
   "totals": {
@@ -54,8 +54,8 @@
     "gpu_minutes": 393.3
   },
   "system": {
-    "internal_ssd_free_gb": 1.78,
-    "external_ssd_free_gb": 148.9
+    "internal_ssd_free_gb": 1.77,
+    "external_ssd_free_gb": 149.0
   },
   "best_table": {
     "run": "table_p2_overnight",
@@ -83,12 +83,12 @@
     }
   },
   "best_qrom": {
-    "TQ": 7715524.0,
-    "official_score": 411012281.41,
-    "angles_toffoli": 10908.0,
+    "TQ": 7582036.0,
+    "official_score": 403901266.34,
+    "angles_toffoli": 10584.0,
     "Q": 412,
-    "model": "astra-6.3-v7 (7-bit) + xhigh-gf2-loader-r2",
-    "note": "First-ever from-source 7-bit PASS: 411.01M official on (9,159,50, brot=7) (-10.5% vs 459.28M, 8.16x better than Google's 3.356B baseline, 28.9s build, 4 salts PASS)"
+    "model": "astra-6.3-v7-reordered (7-bit) + xhigh-gf2-loader-r2",
+    "note": "Verified 403.90M official on (9,159,50, brot=7) (-7.1M via lossless repack.py, 8.31x better than Google's 3.356B baseline, 4 salts PASS)"
   },
   "table_milestones": [
     {
