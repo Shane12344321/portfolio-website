@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T10:39:48Z",
-  "updated_epoch": 1798454388,
+  "updated_at": "2026-12-28T10:42:52Z",
+  "updated_epoch": 1798454572,
   "competition": {
     "name": "Google Quantum AI \u2014 VQCC (dfthcsos)",
     "target_molecule": "FeMoCo76o113e (N=76, eta=113)",
@@ -16,25 +16,25 @@
   },
   "active_runs": [],
   "steering": {
-    "phase": "Stage 3: 459.28M verified official (7.31x better than baseline!) \u2014 closing in on 243.7M",
-    "headline": "New verified official champion: Astra 6.3 v6 ((9,159,50, brot=8), Lambda=359.7, T_prep=8,119) paired with our promoted Loop B Round 2 GF(2) cached-AND loader hit 459.28M (7.31x better than Google's 3.356B baseline!) across all 4 randomized salts. Also pushed structured 7-bit J=5 loaders down to 225.9 Tof/ckt (min 224).",
+    "phase": "Stage 3: 411.01M verified official 7-bit PASS (8.16x better than baseline!) \u2014 breaking toward <243M",
+    "headline": "Historic 7-bit breakthrough: Astra 6.3 v7 just landed our first-ever from-source 7-bit (brot=7) PASS on (9,159,50,7), compiling with our promoted Loop B Round 2 GF(2) loader to 411.01M verified official (-48.3M / -10.5% vs 459.28M, 8.16x better than Google's 3.356B baseline!) across all 4 randomized salts.",
     "next_steps": [
-      "Loop B Round 2 (XHigh, $0 GPU) finishes verification to trim 459.45M even further and push 7-bit J=5 loaders closer to 214 Tof/ckt.",
-      "Feed Astra 6.3 v6's full A100 telemetry (15.65 mHa continuous -> 19.60 mHa at 3.2% locked -> 30.73 mHa at 100% locked) into v7 to crack brot=7 and break below 243.7M.",
-      "Test v6's new overlapping-group initialization on compact B=95 / B=63 geometries for a direct shot at < 200M prize territory.",
-      "Pack and verify our first full end-to-end Kaggle submission ahead of the Jan 13 merger deadline."
+      "Launch Astra v8 targeting compact B=95 / B=127 (Lambda ~285-320) using v7's proven 7-bit quantization engine to break below the 243.7M public frontier.",
+      "Run a fast continuous falsification gate on B=63 overcomplete isometric factorization for a direct shot at < 200M prize territory.",
+      "Benchmark Sonnet 5.6's independent Gauss-Newton solver on Modal A100 (~$0.50) to test whether 2nd-order curvature reaches ~12-13 mHa continuous on compact shapes.",
+      "Pack and test our first official end-to-end Kaggle submission ahead of the Jan 13 merger deadline."
     ],
     "blockers": [
-      "To cross below 243.7M from 459.45M, Loop A needs to close the 3.2% -> 100% quantization rise on brot=7 (and push continuous error_2 from 15.65 mHa toward ~13 mHa with Lambda <= 285-320).",
+      "v7 proved our 7-bit quantization engine works cleanly once continuous error_2 <= ~12-13 mHa; next step is hitting that continuous floor at smaller B (127 / 95 / 63) and lower Lambda (285-320) to cross < 243.7M and < 200M.",
       "Mac internal SSD steady (~2.2 GB free); all work remains strictly on the external drive (149 GB free)."
     ],
     "qrom_champion": {
-      "TQ": 8678065.0,
-      "official_score": 459277375.9,
-      "angles_toffoli": 12792.0,
-      "Q": 415,
-      "model": "astra-6.3-v6 + xhigh-gf2-loader-r2",
-      "note": "Multi-salt verified 459.28M official score on (9,159,50, brot=8) (7.31x better than Google's 3.356B baseline, 4 salts PASS, Round 2 promoted)"
+      "TQ": 7715524.0,
+      "official_score": 411012281.41,
+      "angles_toffoli": 10908.0,
+      "Q": 412,
+      "model": "astra-6.3-v7 (7-bit) + xhigh-gf2-loader-r2",
+      "note": "First-ever from-source 7-bit PASS: 411.01M official on (9,159,50, brot=7) (-10.5% vs 459.28M, 8.16x better than Google's 3.356B baseline, 28.9s build, 4 salts PASS)"
     }
   },
   "totals": {
@@ -83,12 +83,12 @@
     }
   },
   "best_qrom": {
-    "TQ": 8678065.0,
-    "official_score": 459277375.9,
-    "angles_toffoli": 12792.0,
-    "Q": 415,
-    "model": "astra-6.3-v6 + xhigh-gf2-loader-r2",
-    "note": "Multi-salt verified 459.28M official score on (9,159,50, brot=8) (7.31x better than Google's 3.356B baseline, 4 salts PASS, Round 2 promoted)"
+    "TQ": 7715524.0,
+    "official_score": 411012281.41,
+    "angles_toffoli": 10908.0,
+    "Q": 412,
+    "model": "astra-6.3-v7 (7-bit) + xhigh-gf2-loader-r2",
+    "note": "First-ever from-source 7-bit PASS: 411.01M official on (9,159,50, brot=7) (-10.5% vs 459.28M, 8.16x better than Google's 3.356B baseline, 28.9s build, 4 salts PASS)"
   },
   "table_milestones": [
     {
